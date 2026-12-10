@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Myanmar Ai — Studio</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #111827;
+      --card-2: #182234;
+      --border: rgba(56, 189, 248, 0.22);
+      --teal: #00f0d8;
+      --cyan: #0ea5e9;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Padauk", "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: #0b1220;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .credit-pill {
+      background: rgba(0, 240, 216, 0.12);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 14px auto;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--teal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    textarea, input[type="range"], select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .calc-box {
+      margin-top: 10px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .calc-highlight {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .voice-item {
+      background: var(--card-2);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .voice-item.active {
+      border-color: var(--teal);
+      background: rgba(0, 240, 216, 0.12);
+    }
+
+    .voice-name { font-size: 0.88rem; font-weight: 700; }
+    .voice-tag { font-size: 0.75rem; color: var(--muted); }
+
+    .play-btn {
+      background: var(--cyan);
+      color: #041019;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .font-btn {
+      background: var(--card-2);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--text);
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .font-btn.active {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 440px;
+      background: #020408;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .blur-box {
+      position: absolute;
+      left: 10%;
+      top: 72%;
+      width: 80%;
+      height: 10%;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px dashed var(--teal);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--teal);
+      cursor: move;
+      user-select: none;
+    }
+
+    .karaoke-box {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 8%;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-shadow: 0 2px 8px #000;
+      pointer-events: none;
+    }
+
+    .karaoke-word {
+      display: inline-block;
+      margin: 0 3px;
+      color: #ffffff;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .karaoke-word.spoken {
+      color: var(--gold);
+      transform: scale(1.06);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--teal), var(--cyan));
+      color: #041019;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--teal);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🎬 Movie Myanmar Ai</div>
+    <div class="credit-pill" id="balanceBadge">Credit: --</div>
+  </div>
+
+  <div class="container">
+    <!-- ၁။ စာသားမှ အသံပြောင်းခြင်း + Credit တွက်ချက်မှု -->
+    <div class="card">
+      <div class="card-title">
+        <span>✍️ စာသားမှ အသံပြောင်းခြင်း (TTS)</span>
+        <span style="font-size:0.78rem; color:var(--gold);">၂၀ လုံး = 1 Cr (၁ လုံး = 0.05 Cr)</span>
+      </div>
+      <textarea id="scriptInput" rows="4" placeholder="မြန်မာစာသား (သို့မဟုတ် ဇာတ်ကြောင်း) ရိုက်ထည့်ပါ..."></textarea>
+      <div class="calc-box">
+        • စာလုံးအရေအတွက်: <span class="calc-highlight" id="charCount">0</span> လုံး<br/>
+        • စာတစ်လုံး ကျသင့်နှုန်း: <span class="calc-highlight">0.05 Credit</span> (စာလုံး ၂၀ = 1 Credit)<br/>
+        • ခန့်မှန်းကျသင့် Credit: <span class="calc-highlight" id="estCredit">0.00 Credits</span>
+      </div>
+    </div>
+
+    <!-- ၂။ အသံ ၆ မျိုး ရွေးချယ်ခြင်း (မိန်းကလေး ၂ + ယောက်ျားလေး ၄) -->
+    <div class="card">
+      <div class="card-title"><span>🎙 အသံရွေးချယ်ရန် (၆ မျိုး)</span></div>
+      <div class="voice-grid" id="voiceList"></div>
+    </div>
+
+    <!-- ၃။ ကိုယ်ပိုင်အသံတူပွားခြင်း (Voice Cloning) -->
+    <div class="card">
+      <div class="card-title"><span>🧬 ကိုယ်ပိုင်အသံတူပွားခြင်း (Voice Clone)</span></div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
+        ကိုယ်ပိုင်အသံ နမူနာ (MP3 / MP4 / WAV) တင်ပြီး ကိုယ်ပိုင်အသံဖြင့် ဖန်တီးနိုင်ပါသည်။
+      </p>
+      <input type="file" id="cloneAudioInput" accept="audio/*,video/mp4" />
+      <div id="cloneStatus" class="status-msg"></div>
+    </div>
+
+    <!-- ၄။ Video Upload + Blur Box ဆွဲရွှေ့ခြင်း + Karaoke စာတန်းပြေး -->
+    <div class="card">
+      <div class="card-title">
+        <span>🎥 Video (အများဆုံး 5 မိနစ်) & Blur Box / Karaoke</span>
+      </div>
+      <input type="file" id="videoInput" accept="video/mp4,video/quicktime" />
+      <div id="videoDurationMsg" class="status-msg"></div>
+
+      <label style="display:block; margin-top:8px; font-size:0.85rem;">
+        Blur ဖုံးအုပ်မှု အတိုင်းအတာ: <span id="blurVal">12</span>px
+      </label>
+      <input type="range" id="blurStrength" min="4" max="24" value="12" />
+
+      <div class="stage" id="previewStage">
+        <video id="videoPreview" controls playsinline></video>
+        <div class="blur-box" id="blurBox">Blur ဖုံးရန် ဆွဲရွှေ့ပါ</div>
+        <div class="karaoke-box" id="karaokeBox"></div>
+      </div>
+    </div>
+
+    <!-- ၅။ စာတန်းဖောင့်ဒီဇိုင်း ၈ မျိုး -->
+    <div class="card">
+      <div class="card-title"><span>🔤 စာတန်းဖောင့် ဒီဇိုင်း (၈ မျိုး)</span></div>
+      <div class="font-grid" id="fontList"></div>
+    </div>
+
+    <!-- ၆။ ထုတ်လုပ်မှု စတင်ခြင်း -->
+    <div class="card">
+      <button class="btn-primary" id="generateBtn">🚀 အသံ / Video ထုတ်လုပ်မယ်</button>
+      <div class="status-msg" id="finalStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+
+    // မိန်းကလေး ၂ မျိုး + ယောက်ျားလေး ၄ မျိုး (သီဟ / နီလာ မပါဝင်သော သီးသန့်အသံ ၆ မျိုး)
+    const VOICES = [
+      { id: "f_story", name: "ဇာတ်လမ်းပြော မိန်းကလေး (၁)", tag: "အမျိုးသမီး • ကြည်လင်" },
+      { id: "f_calm", name: "သဘာဝကျ မိန်းကလေး (၂)", tag: "အမျိုးသမီး • နူးညံ့" },
+      { id: "m_recap", name: "ရုပ်ရှင်သုံးသပ် ယောက်ျားလေး (၁)", tag: "အမျိုးသား • ရှင်းလင်း" },
+      { id: "m_deep", name: "ဇာတ်လမ်းပြော ယောက်ျားလေး (၂)", tag: "အမျိုးသား • ခန့်ညား" },
+      { id: "m_energetic", name: "တက်ကြွသော ယောက်ျားလေး (၃)", tag: "အမျိုးသား • သွက်လက်" },
+      { id: "m_narrator", name: "အစီအစဉ်တင်ဆက် ယောက်ျားလေး (၄)", tag: "အမျိုးသား • တည်ငြိမ်" },
+    ];
+
+    const FONTS = [
+      { id: "style1", label: "၁။ ရှင်းလင်း ရိုးရိုး", css: "sans-serif" },
+      { id: "style2", label: "၂။ ခေတ်မီ ထူထဲ", css: "'Trebuchet MS', sans-serif" },
+      { id: "style3", label: "၃။ ရုပ်ရှင် ဇာတ်ဝင်", css: "Georgia, serif" },
+      { id: "style4", label: "၄။ လုံးဝန်း ချောမွေ့", css: "'Arial Rounded MT Bold', sans-serif" },
+      { id: "style5", label: "၅။ အလင်းတန်း (Glow)", css: "Verdana, sans-serif" },
+      { id: "style6", label: "၆။ Box နောက်ခံထင်ရှား", css: "Tahoma, sans-serif" },
+      { id: "style7", label: "၇။ ရွှေရောင် ထင်းလင်း", css: "'Palatino Linotype', serif" },
+      { id: "style8", label: "၈။ ညဘက် ကြည်လင်စာလုံး", css: "'Segoe UI', sans-serif" },
+    ];
+
+    let selectedVoice = VOICES[0].id;
+    let selectedFont = FONTS[0].id;
+
+    // Render Voices
+    const voiceListEl = document.getElementById("voiceList");
+    VOICES.forEach((v, idx) => {
+      const div = document.createElement("div");
+      div.className = "voice-item" + (idx === 0 ? " active" : "");
+      div.innerHTML = `
+        <div>
+          <div class="voice-name">${v.name}</div>
+          <div class="voice-tag">${v.tag}</div>
+        </div>
+        <button type="button" class="play-btn" data-voice="${v.id}">▶ နားထောင်</button>
+      `;
+      div.addEventListener("click", (e) => {
+        if (e.target.classList.contains("play-btn")) {
+          e.stopPropagation();
+          alert("နမူနာအသံ ဖွင့်နေပါသည်: " + v.name);
+          return;
+        }
+        document.querySelectorAll(".voice-item").forEach(el => el.classList.remove("active"));
+        div.classList.add("active");
+        selectedVoice = v.id;
+      });
+      voiceListEl.appendChild(div);
+    });
+
+    // Render 8 Fonts
+    const fontListEl = document.getElementById("fontList");
+    FONTS.forEach((f, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "font-btn" + (idx === 0 ? " active" : "");
+      btn.style.fontFamily = f.css;
+      btn.textContent = f.label;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFont = f.id;
+        document.getElementById("karaokeBox").style.fontFamily = f.css;
+      });
+      fontListEl.appendChild(btn);
+    });
+
+    // Credit Calculator: စာလုံး ၂၀ = 1 Credit (စာတစ်လုံး = 0.05 Credit)
+    const scriptInput = document.getElementById("scriptInput");
+    const charCountEl = document.getElementById("charCount");
+    const estCreditEl = document.getElementById("estCredit");
+    const karaokeBox = document.getElementById("karaokeBox");
+
+    function updateCalculation() {
+      const text = scriptInput.value || "";
+      const cleanLen = text.replace(/\s+/g, "").length;
+      const creditNeeded = cleanLen * 0.05;
+      charCountEl.textContent = cleanLen.toLocaleString();
+      estCreditEl.textContent = creditNeeded.toFixed(2) + " Credits";
+
+      // Karaoke word spans
+      const words = text.trim() ? text.trim().split(/\s+/) : ["စာတန်း", "အရောင်", "ပြေးနေမည့်", "နမူနာ"];
+      karaokeBox.innerHTML = words.map((w, i) => `<span class="karaoke-word" data-idx="${i}">${w}</span>`).join(" ");
+    }
+
+    scriptInput.addEventListener("input", updateCalculation);
+    updateCalculation();
+
+    // Karaoke color progression simulation
+    let karaokeTimer = null;
+    function startKaraokeAnimation() {
+      clearInterval(karaokeTimer);
+      const spans = document.querySelectorAll(".karaoke-word");
+      if (!spans.length) return;
+      let i = 0;
+      spans.forEach(s => s.classList.remove("spoken"));
+      karaokeTimer = setInterval(() => {
+        if (i > 0) spans[i - 1].classList.remove("spoken");
+        if (i < spans.length) {
+          spans[i].classList.add("spoken");
+          i++;
+        } else {
+          i = 0;
+          spans.forEach(s => s.classList.remove("spoken"));
+        }
+      }, 450);
+    }
+    startKaraokeAnimation();
+
+    // Video upload & 5-min duration check
+    const videoInput = document.getElementById("videoInput");
+    const videoPreview = document.getElementById("videoPreview");
+    const videoDurationMsg = document.getElementById("videoDurationMsg");
+
+    videoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      videoPreview.src = url;
+      videoPreview.onloadedmetadata = () => {
+        const sec = videoPreview.duration;
+        if (sec > 300) {
+          videoDurationMsg.textContent = "⚠️ ဗီဒီယိုကြာချိန် 5 မိနစ်ထက် ကျော်လွန်နေပါသည်။ 5 မိနစ်အတွင်း ဗီဒီယိုကို ရွေးချယ်ပါ။";
+        } else {
+          videoDurationMsg.textContent = `✅ ဗီဒီယိုကြာချိန်: ${sec.toFixed(1)} စက္ကန့် (အချိန်ကိုက် ထုတ်လုပ်ရန် အသင့်ဖြစ်ပါပြီ)`;
+        }
+      };
+    });
+
+    // Blur box drag & strength
+    const blurBox = document.getElementById("blurBox");
+    const stage = document.getElementById("previewStage");
+    const blurStrength = document.getElementById("blurStrength");
+    const blurVal = document.getElementById("blurVal");
+
+    blurStrength.addEventListener("input", () => {
+      blurVal.textContent = blurStrength.value;
+      blurBox.style.backdropFilter = `blur(${blurStrength.value}px)`;
+      blurBox.style.webkitBackdropFilter = `blur(${blurStrength.value}px)`;
+    });
+
+    let dragging = false, offsetX = 0, offsetY = 0;
+    blurBox.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      const rect = blurBox.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      blurBox.setPointerCapture(e.pointerId);
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const stageRect = stage.getBoundingClientRect();
+      let x = e.clientX - stageRect.left - offsetX;
+      let y = e.clientY - stageRect.top - offsetY;
+      x = Math.max(0, Math.min(x, stageRect.width - blurBox.offsetWidth));
+      y = Math.max(0, Math.min(y, stageRect.height - blurBox.offsetHeight));
+      blurBox.style.left = x + "px";
+      blurBox.style.top = y + "px";
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    // Clone audio upload status
+    document.getElementById("cloneAudioInput").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      document.getElementById("cloneStatus").textContent = f ? `✅ ကိုယ်ပိုင်အသံဖိုင် ရွေးချယ်ပြီးပါပြီ: ${f.name}` : "";
+    });
+
+    // Generate button
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const cleanLen = (scriptInput.value || "").replace(/\s+/g, "").length;
+      const cost = (cleanLen * 0.05).toFixed(2);
+      document.getElementById("finalStatus").textContent =
+        `⏳ လုပ်ဆောင်နေပါသည်... (Voice: ${selectedVoice}, Font: ${selectedFont}, ကျသင့် Credit: ${cost})`;
+      if (tg) {
+        tg.sendData(JSON.stringify({
+          action: "generate_studio",
+          char_count: cleanLen,
+          credit_cost: parseFloat(cost),
+          voice: selectedVoice,
+          font: selectedFont
+        }));
+      }
+    });
+  </script>
+</body>
+</html>
