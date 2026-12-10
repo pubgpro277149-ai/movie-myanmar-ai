@@ -274,12 +274,10 @@
       transition: width 0.2s ease;
     }
 
-    /* Hidden until video is uploaded and analyzed */
     #postUploadWorkspace {
       display: none;
     }
 
-    /* Stage */
     .stage-box {
       position: relative;
       width: 100%;
@@ -445,7 +443,6 @@
       box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
     }
 
-    /* Yellow sweeping highlight on Clean style word */
     .clean-yellow-sweep {
       display: inline-block;
       padding: 1px 6px;
@@ -652,21 +649,248 @@
       color: #38bdf8;
     }
 
+    .nav-icon-svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    .pkg-box {
+    /* Credit Packages Card Design */
+    .pkg-card {
+      background: #f4f5f7;
+      color: #1f2937;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pkg-card.selected {
+      border-color: #7c5dfa;
+      box-shadow: 0 0 0 2px rgba(124, 93, 250, 0.25);
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pkg-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pkg-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #9ca3af;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pkg-card.selected .pkg-radio {
+      border-color: #7c5dfa;
+    }
+
+    .pkg-card.selected .pkg-radio::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #7c5dfa;
+    }
+
+    .pkg-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .pkg-pop-badge {
+      background: #1f2433;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pkg-bonus-badge {
+      background: #d1fae5;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pkg-right {
+      text-align: right;
+    }
+
+    .pkg-kyat {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.15;
+    }
+
+    .pkg-baht {
+      font-size: 11.5px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .pkg-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pkg-metric-box {
+      background: #eceef2;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .pkg-m-label {
+      font-size: 11px;
+      color: #4b5563;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pkg-m-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #059669;
+      margin: 2px 0;
+      line-height: 1.25;
+    }
+
+    .pkg-m-sub {
+      font-size: 10.5px;
+      color: #4b5563;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .pkg-footnote {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    /* Earn & Referral Styling */
+    .ref-banner {
+      background: linear-gradient(135deg, rgba(124, 93, 250, 0.2), rgba(45, 212, 191, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ref-bonus-highlight {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .ref-link-box {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      color: #5eead4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--grad-btn);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ref-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .ref-stat-card {
       background: var(--bg-input);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 10px 6px;
+      text-align: center;
     }
 
-    .pkg-price {
-      color: var(--gold);
+    .ref-stat-val {
+      font-size: 15px;
       font-weight: 800;
-      font-size: 14px;
+      color: var(--mint);
+    }
+
+    .ref-stat-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .step-list-item {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e5e7eb;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: #2c2647;
+      color: #c4b5fd;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
     }
 
     .build-tag {
@@ -764,7 +988,6 @@
 
         <!-- HIDDEN UNTIL VIDEO IS UPLOADED & ANALYZED -->
         <div id="postUploadWorkspace">
-          <!-- Preview & Controls Card -->
           <div class="card">
             <div class="section-title">
               <span>မူရင်း Video စာသား/Logo ကို ဖုံးရန် Box ဆွဲပါ</span>
@@ -785,13 +1008,11 @@
               </div>
             </div>
 
-            <!-- Subtitle Preview -->
             <div class="sub-preview-box">
               <div class="sub-preview-text" id="liveSubPreview">ဒီနေ့ ကြည့်ရမယ့် ဇာတ်လမ်းလေးက တကယ် ကောင်းပါတယ်နော်</div>
               <div class="sub-preview-note">↑ ထွက်လာမယ့် စာတန်း ပုံစံ နမူနာ</div>
             </div>
 
-            <!-- Subtitle Size -->
             <div class="sub-label-bar">
               <span>စာတန်း အရွယ်အစား: <span id="fontSizeVal">ပုံမှန်</span></span>
             </div>
@@ -803,7 +1024,6 @@
               <button class="pill-btn" data-val="21px" data-label="အကြီး 1.3x" onclick="pickOption('size', this)">အကြီး<br/>1.3x</button>
             </div>
 
-            <!-- Letter / Word Spacing -->
             <div class="sub-label-bar">
               <span>စာ ၂ ကြောင်းကြား အကွာ: <span id="spacingVal">ပုံမှန်</span></span>
             </div>
@@ -815,7 +1035,6 @@
               <button class="pill-btn" data-val="2.5px" data-label="ကျယ် 1.4x" onclick="pickOption('spacing', this)">ကျယ်<br/>1.4x</button>
             </div>
 
-            <!-- Video Aspect Ratio -->
             <div class="sub-label-bar">
               <span>Video အချိုးအစား (ratio)</span>
             </div>
@@ -826,7 +1045,6 @@
               <button class="pill-btn" onclick="pickOption('ratio', this)">16:9</button>
             </div>
 
-            <!-- Resolution -->
             <div class="sub-label-bar">
               <span>Resolution (ကြည်လင်ပြတ်သားမှု)</span>
             </div>
@@ -838,7 +1056,6 @@
               <button class="pill-btn" onclick="pickOption('res', this)">1080p</button>
             </div>
 
-            <!-- Subtitle On/Off -->
             <div class="sub-label-bar">
               <span>စာတန်း (subtitle) ထည့်မလား?</span>
             </div>
@@ -847,9 +1064,7 @@
               <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
             </div>
 
-            <!-- Shown ONLY when Subtitle is ON -->
             <div id="subtitleStylingPanel">
-              <!-- Font Family -->
               <div class="sub-label-bar">
                 <span>စာတန်း ဖောင့် စတိုင်</span>
               </div>
@@ -859,7 +1074,6 @@
                 <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
               </div>
 
-              <!-- Style Presets -->
               <div class="sub-label-bar">
                 <span>စာတန်း အရောင်စတိုင် — ပြောနေတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</span>
               </div>
@@ -867,7 +1081,6 @@
             </div>
           </div>
 
-          <!-- Transcript Segments Editor -->
           <div class="card">
             <div class="sub-label-bar" style="margin-top:0;">
               <span>✎ မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
@@ -945,26 +1158,110 @@
           <button class="btn-secondary" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 62</div>
+        <div class="build-tag">build 65</div>
       </div>
     </div>
 
     <!-- PLANS TAB -->
     <div id="view-plans" class="page-view">
-      <div class="card">
-        <div class="section-title"><span>Credit Packages</span></div>
-        <div class="pkg-box">
-          <div><b>Starter</b> — 10,000 Credits</div>
-          <div class="pkg-price">10,000 ကျပ်</div>
+      <div class="card" style="background: #141220; border-color: rgba(167,139,250,0.18);">
+        <div class="pkg-card" id="pkg-starter" onclick="selectPackage('starter')">
+          <div class="pkg-top">
+            <div class="pkg-left">
+              <span class="pkg-radio"></span>
+              <span class="pkg-name">Starter</span>
+            </div>
+            <div class="pkg-right">
+              <div class="pkg-kyat">10,000 ကျပ်</div>
+              <div class="pkg-baht">≈ 80 บาท</div>
+            </div>
+          </div>
+          <div class="pkg-metrics">
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">ရမယ့် Credit</div>
+              <div class="pkg-m-val">10,000</div>
+              <div class="pkg-m-sub">ကျပ်</div>
+            </div>
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">5 မိနစ် video</div>
+              <div class="pkg-m-val">≈ 29</div>
+              <div class="pkg-m-sub">တစ်ပုဒ် ~340 ကျပ်</div>
+            </div>
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">10 မိနစ် video</div>
+              <div class="pkg-m-val">≈ 15</div>
+              <div class="pkg-m-sub">တစ်ပုဒ် ~630 ကျပ်</div>
+            </div>
+          </div>
         </div>
-        <div class="pkg-box">
-          <div><b>Standard (+15%)</b> — 34,500 Credits</div>
-          <div class="pkg-price">30,000 ကျပ်</div>
+
+        <div class="pkg-card selected" id="pkg-standard" onclick="selectPackage('standard')">
+          <div class="pkg-top">
+            <div class="pkg-left">
+              <span class="pkg-radio"></span>
+              <span class="pkg-name">Standard</span>
+              <span class="pkg-pop-badge">လူကြိုက်အများဆုံး</span>
+              <span class="pkg-bonus-badge">+15% Bonus</span>
+            </div>
+            <div class="pkg-right">
+              <div class="pkg-kyat">30,000 ကျပ်</div>
+              <div class="pkg-baht">≈ 240 บาท</div>
+            </div>
+          </div>
+          <div class="pkg-metrics">
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">ရမယ့် Credit</div>
+              <div class="pkg-m-val">34,500</div>
+              <div class="pkg-m-sub">ကျပ်</div>
+            </div>
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">5 မိနစ် video</div>
+              <div class="pkg-m-val">≈ 101</div>
+              <div class="pkg-m-sub">တစ်ပုဒ် ~295 ကျပ်</div>
+            </div>
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">10 မိနစ် video</div>
+              <div class="pkg-m-val">≈ 54</div>
+              <div class="pkg-m-sub">တစ်ပုဒ် ~550 ကျပ်</div>
+            </div>
+          </div>
         </div>
-        <div class="pkg-box">
-          <div><b>Pro (+20%)</b> — 60,000 Credits</div>
-          <div class="pkg-price">50,000 ကျပ်</div>
+
+        <div class="pkg-card" id="pkg-pro" onclick="selectPackage('pro')">
+          <div class="pkg-top">
+            <div class="pkg-left">
+              <span class="pkg-radio"></span>
+              <span class="pkg-name">Pro</span>
+              <span class="pkg-bonus-badge">+20% Bonus</span>
+            </div>
+            <div class="pkg-right">
+              <div class="pkg-kyat">50,000 ကျပ်</div>
+              <div class="pkg-baht">≈ 400 บาท</div>
+            </div>
+          </div>
+          <div class="pkg-metrics">
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">ရမယ့် Credit</div>
+              <div class="pkg-m-val">60,000</div>
+              <div class="pkg-m-sub">ကျပ်</div>
+            </div>
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">5 မိနစ် video</div>
+              <div class="pkg-m-val">≈ 176</div>
+              <div class="pkg-m-sub">တစ်ပုဒ် ~285 ကျပ်</div>
+            </div>
+            <div class="pkg-metric-box">
+              <div class="pkg-m-label">10 မိနစ် video</div>
+              <div class="pkg-m-val">≈ 95</div>
+              <div class="pkg-m-sub">တစ်ပုဒ် ~525 ကျပ်</div>
+            </div>
+          </div>
         </div>
+
+        <p class="pkg-footnote">
+          * ဗီဒီယို အရေအတွက်က ခန့်မှန်းချက်ပါ — ဘာသာပြန်ခ + Post Kit (Caption + Thumbnail) ပါပြီးသား ဗီဒီယို အပေါ် မူတည်ပြီး အနည်းငယ် ကွာနိုင်ပါတယ်။
+        </p>
+
         <button class="btn-primary" onclick="openBotTopup()">Bot ထဲတွင် ငွေလွှဲပြေစာ ပို့မယ်</button>
       </div>
     </div>
@@ -978,11 +1275,60 @@
       </div>
     </div>
 
-    <!-- EARN TAB -->
+    <!-- EARN & REFERRAL TAB -->
     <div id="view-earn" class="page-view">
       <div class="card">
-        <div class="section-title"><span>Earn & Referral</span></div>
-        <p class="hint-text">မိတ်ဆွေများကို ဖိတ်ခေါ်ပြီး Movie Myanmar Ai Studio ကို အတူတူ အသုံးပြုနိုင်ပါသည်။</p>
+        <div class="section-title">
+          <span>Earn & Referral</span>
+          <span style="font-size:12px; color:#fbbf24;">+300 Credit / Friend</span>
+        </div>
+        <p class="hint-text">
+          မိတ်ဆွေများကို ဖိတ်ခေါ်ပြီး ဖိတ်ခံရသူဘက်က Bot မှတစ်ဆင့် ဝင်ရောက်ကြည့်ရှု၍ Credit ဝယ်ယူဖြည့်သွင်းပြီး ပိုင်ရှင်ဘက်မှ အမှန်ခြစ် (✓) နှိပ် အတည်ပြုလိုက်သည်နှင့် ဖိတ်ခေါ်ပေးသူအကောင့်ထဲသို့ <b style="color:#34d399;">300 Credit</b> အလိုအလျောက် ဝင်ရောက်လာပါမည်။
+        </p>
+
+        <div class="ref-banner">
+          <div style="font-size:12.5px; font-weight:700; color:#ffffff;">
+            🎁 ဖိတ်ခေါ်သူ Bonus: <span class="ref-bonus-highlight">+300 Credit</span> (မိတ်ဆွေ Credit ဖြည့်သွင်းပြီး အတည်ပြုချိန်)
+          </div>
+          <div class="ref-link-row">
+            <div class="ref-link-box" id="referralLinkText">https://t.me/MovieMyanmarAi9_Bot?start=ref_KSP</div>
+            <button class="copy-btn" type="button" onclick="copyReferralLink()">Copy Link</button>
+          </div>
+          <button class="btn-secondary" type="button" style="margin-top:8px;" onclick="shareReferralLink()">✈ မိတ်ဆွေထံ Link ပို့မယ် (@MovieMyanmarAi9_Bot)</button>
+        </div>
+
+        <div class="ref-stats-grid">
+          <div class="ref-stat-card">
+            <div class="ref-stat-val" id="refInvitedCount">0</div>
+            <div class="ref-stat-lbl">ဖိတ်ခေါ်ပြီးသူ</div>
+          </div>
+          <div class="ref-stat-card">
+            <div class="ref-stat-val" id="refApprovedCount">0</div>
+            <div class="ref-stat-lbl">Credit ဖြည့်/အတည်ပြု</div>
+          </div>
+          <div class="ref-stat-card">
+            <div class="ref-stat-val" id="refEarnedCredits">0</div>
+            <div class="ref-stat-lbl">ရရှိ Bonus Credit</div>
+          </div>
+        </div>
+
+        <div class="sub-label-bar"><span>အလုပ်လုပ်ပုံ အဆင့်ဆင့်</span></div>
+        <div class="step-list-item">
+          <span class="step-badge">အဆင့် ၁</span>
+          အပေါ်က <b>Copy Link</b> ကို နှိပ်၍ ကိုယ့်ဖိတ်ခေါ်လင့်ခ်ကို ကူးယူပြီး မိတ်ဆွေများထံ ပို့ပေးပါ။
+        </div>
+        <div class="step-list-item">
+          <span class="step-badge">အဆင့် ၂</span>
+          မိတ်ဆွေက Link မှတစ်ဆင့် <b>@MovieMyanmarAi9_Bot</b> ထဲ ဝင်ကြည့်ပြီး ကြိုက်နှစ်သက်၍ Credit ဝယ်ယူဖြည့်သွင်းပါ။
+        </div>
+        <div class="step-list-item">
+          <span class="step-badge">အဆင့် ၃</span>
+          ပိုင်ရှင်ဘက်မှ အမှန်ခြစ် (<b>✓</b>) နှိပ် အတည်ပြုလိုက်သည်နှင့် ဖိတ်ခေါ်သူထံ <b>300 Credit</b> အလိုအလျောက် ရောက်ရှိလာပါမည်။
+        </div>
+
+        <p class="hint-text" style="margin-top:8px; margin-bottom:0; color:#cbd5e1;">
+          * မှတ်ချက်: ကိုယ့်အကောင့်ကိုယ် ပြန်ဖိတ်ခြင်းမျိုး မပါဝင်ပါ။ ဖိတ်ခံရသူသစ် Credit ဖြည့်သွင်းပြီး အတည်ပြုပြီးမှသာ 300 Credit ဝင်ပါမည်။
+        </p>
       </div>
     </div>
   </div>
@@ -994,7 +1340,13 @@
       <span>Studio</span>
     </button>
     <button class="nav-item" id="nav-plans" onclick="switchPage('plans')">
-      <span>⭐</span>
+      <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 7L14 3L16 7" />
+        <path d="M11 7L19 4L20 7" />
+        <rect x="3" y="7" width="18" height="14" rx="2.5" />
+        <path d="M15.5 11.5H21V16.5H15.5a2.5 2.5 0 0 1 0-5z" />
+        <circle cx="16.5" cy="14" r="1" fill="currentColor" stroke="none" />
+      </svg>
       <span>Plans</span>
     </button>
     <button class="nav-item" id="nav-profile" onclick="switchPage('profile')">
@@ -1009,6 +1361,9 @@
 
   <script>
     const tg = window.Telegram?.WebApp;
+    const BOT_USERNAME = "MovieMyanmarAi9_Bot";
+    let refCodeId = "KSP";
+
     if (tg) {
       tg.ready();
       tg.expand();
@@ -1016,7 +1371,13 @@
       if (u?.first_name) {
         document.getElementById("greetingText").textContent = `Hi, ${u.first_name}`;
       }
+      if (u?.id) {
+        refCodeId = String(u.id);
+      }
     }
+
+    const referralUrl = `https://t.me/${BOT_USERNAME}?start=ref_${refCodeId}`;
+    document.getElementById("referralLinkText").textContent = referralUrl;
 
     // Continuous Live Wave Visualizer
     const waveEl = document.getElementById("waveBars");
@@ -1061,87 +1422,97 @@
       styleGrid.appendChild(btn);
     });
 
-    // 10 Voice Presets with character-matched short Burmese spoken phrases
+    // 10 Voice Presets with character-specific Burmese speech lines & Myanmar TTS voice mapping
     const voices = [
       {
         name: "ဘောလုံး သတင်း တင်ဆက်သူ",
         sub: "Football News",
         icon: "⚽",
+        voiceId: "my-MM-ThihaNeural",
         pitch: 1.0,
-        rateBonus: 1.05,
-        phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ပါ။"
+        rate: 1.05,
+        phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။"
       },
       {
         name: "ဘောလုံး ဝေဖန်သူ",
         sub: "Commentary",
         icon: "🎙",
+        voiceId: "my-MM-ThihaNeural",
         pitch: 1.12,
-        rateBonus: 1.12,
-        phrase: "ရှယ်ပဲဗျာ၊ ဒီကန်ချက်က အရမ်းထိတယ်။"
+        rate: 1.15,
+        phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။"
       },
       {
         name: "ပုံပြင်ပြောသူ",
         sub: "Storytelling",
         icon: "📖",
+        voiceId: "my-MM-NilarNeural",
         pitch: 0.96,
-        rateBonus: 0.92,
-        phrase: "ဟိုးရှေးရှေးတုန်းကပေါ့၊ ဇာတ်လမ်းလေး စပြီ။"
+        rate: 0.92,
+        phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။"
       },
       {
         name: "ဇာတ်လမ်း ပြောသူ",
         sub: "Narration",
         icon: "🎬",
-        pitch: 0.92,
-        rateBonus: 0.96,
-        phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်ရအောင်။"
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 0.94,
+        rate: 0.98,
+        phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။"
       },
       {
         name: "ဟာသ ပြောသူ",
         sub: "Comedy",
         icon: "😂",
-        pitch: 1.22,
-        rateBonus: 1.15,
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 1.2,
+        rate: 1.14,
         phrase: "ဟားဟား၊ အဲ့ဒါတော့ တကယ်ရယ်ရတယ်ဗျာ။"
       },
       {
         name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ",
         sub: "Comedy story",
         icon: "🎭",
-        pitch: 1.14,
-        rateBonus: 1.06,
-        phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်။"
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.12,
+        rate: 1.06,
+        phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်နော်။"
       },
       {
         name: "အမျိုးသမီး",
         sub: "Ai voice",
         icon: "👩",
-        pitch: 1.05,
-        rateBonus: 1.0,
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.06,
+        rate: 1.0,
         phrase: "မင်္ဂလာပါရှင်၊ အဆင်သင့် ဖြစ်ပါပြီ။"
       },
       {
         name: "အမျိုးသား",
         sub: "Ai voice",
         icon: "👨",
-        pitch: 0.95,
-        rateBonus: 1.0,
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 0.96,
+        rate: 1.0,
         phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု စတင်ပါပြီ။"
       },
       {
         name: "ကလေး",
         sub: "Ai voice",
         icon: "🧒",
-        pitch: 1.45,
-        rateBonus: 1.1,
-        phrase: "ဟေး... ပျော်စရာကြီးနော်။"
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.38,
+        rate: 1.1,
+        phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။"
       },
       {
         name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ",
         sub: "NEW",
         icon: "🎓",
+        voiceId: "my-MM-NilarNeural",
         pitch: 1.0,
-        rateBonus: 0.98,
-        phrase: "ဒီအချက်လေးက အရမ်းအသုံးဝင်ပါတယ်။"
+        rate: 0.98,
+        phrase: "ဒီဗဟုသုတလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။"
       },
     ];
 
@@ -1149,12 +1520,18 @@
     let playingVoiceIdx = null;
     let playingSpeed = false;
     let currentSpeed = 1.0;
+    let currentAudioEl = null;
     let speechTimer = null;
 
-    function stopVoiceSpeech() {
+    function stopVoicePlayback() {
       if (speechTimer) {
         clearTimeout(speechTimer);
         speechTimer = null;
+      }
+      if (currentAudioEl) {
+        currentAudioEl.pause();
+        currentAudioEl.currentTime = 0;
+        currentAudioEl = null;
       }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -1168,94 +1545,124 @@
       document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
     }
 
-    function speakVoiceCharacterSample(voiceObj, speedFactor, onDone) {
-      const effectiveRate = Math.max(0.6, Math.min(1.8, speedFactor * (voiceObj.rateBonus || 1.0)));
+    function tryPlayAudioUrl(url, playbackRateVal, onSuccessStart, onFail) {
+      const audio = new Audio(url);
+      audio.playbackRate = playbackRateVal;
+      currentAudioEl = audio;
 
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
-        utter.lang = "my-MM";
-        utter.rate = effectiveRate;
-        utter.pitch = voiceObj.pitch;
-
-        const allVoices = window.speechSynthesis.getVoices();
-        const mmVoice = allVoices.find((v) => v.lang && v.lang.toLowerCase().includes("my"));
-        if (mmVoice) {
-          utter.voice = mmVoice;
+      let started = false;
+      const guard = setTimeout(() => {
+        if (!started) {
+          audio.pause();
+          onFail();
         }
+      }, 2400);
 
-        let finished = false;
-        const finishOnce = () => {
-          if (finished) return;
-          finished = true;
-          stopVoiceSpeech();
-          if (onDone) onDone();
-        };
+      audio.onplaying = () => {
+        started = true;
+        clearTimeout(guard);
+        if (onSuccessStart) onSuccessStart();
+      };
 
-        utter.onend = finishOnce;
-        utter.onerror = () => {
-          // If speechSynthesis has no Myanmar voice or fails on device, play gentle vocal-like speech syllables
-          playVocalSyllableFallback(voiceObj, effectiveRate, onDone);
-        };
+      audio.onended = () => {
+        clearTimeout(guard);
+        stopVoicePlayback();
+      };
 
-        window.speechSynthesis.speak(utter);
+      audio.onerror = () => {
+        clearTimeout(guard);
+        onFail();
+      };
 
-        // Safety timer in case onend never fires on certain Android WebViews
-        speechTimer = setTimeout(() => {
-          finishOnce();
-        }, Math.max(1800, Math.round(3200 / effectiveRate)));
-      } else {
-        playVocalSyllableFallback(voiceObj, effectiveRate, onDone);
-      }
+      audio.play().catch(() => {
+        clearTimeout(guard);
+        onFail();
+      });
     }
 
-    function playVocalSyllableFallback(voiceObj, rateVal, onDone) {
+    function playBurmeseSpeechForVoice(voiceObj, speedFactor) {
+      const rate = Math.max(0.65, Math.min(1.6, speedFactor * (voiceObj.rate || 1.0)));
+      const ratePct = Math.round((rate - 1) * 100);
+      const rateParam = (ratePct >= 0 ? "+" : "") + ratePct + "%";
+
+      const edgeUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(voiceObj.phrase)}&voice=${voiceObj.voiceId}&rate=${encodeURIComponent(rateParam)}`;
+
+      tryPlayAudioUrl(
+        edgeUrl,
+        rate,
+        null,
+        () => {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
+            utter.lang = "my-MM";
+            utter.rate = rate;
+            utter.pitch = voiceObj.pitch;
+            const mmVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().includes("my"));
+            if (mmVoice) utter.voice = mmVoice;
+
+            let ended = false;
+            const done = () => {
+              if (ended) return;
+              ended = true;
+              stopVoicePlayback();
+            };
+            utter.onend = done;
+            utter.onerror = () => playSoftSpeechCadence(voiceObj, rate);
+            window.speechSynthesis.speak(utter);
+
+            speechTimer = setTimeout(done, 3400);
+          } else {
+            playSoftSpeechCadence(voiceObj, rate);
+          }
+        }
+      );
+    }
+
+    function playSoftSpeechCadence(voiceObj, rateVal) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) {
-        stopVoiceSpeech();
-        if (onDone) onDone();
+        stopVoicePlayback();
         return;
       }
       try {
         const ctx = new AudioCtx();
-        const baseFreq = 120 * voiceObj.pitch;
-        const syllableCount = 5;
-        const stepSec = 0.24 / rateVal;
+        const baseFreq = 165 * voiceObj.pitch;
+        const step = 0.22 / rateVal;
+        const syllables = 6;
 
-        for (let i = 0; i < syllableCount; i++) {
-          const t0 = ctx.currentTime + i * stepSec;
+        for (let i = 0; i < syllables; i++) {
+          const t0 = ctx.currentTime + i * step;
           const osc = ctx.createOscillator();
           const filter = ctx.createBiquadFilter();
           const gain = ctx.createGain();
 
-          osc.type = "sawtooth";
-          const contour = [1.0, 1.12, 0.94, 1.08, 0.88][i % 5];
-          osc.frequency.setValueAtTime(baseFreq * contour, t0);
+          osc.type = "triangle";
+          const pitchWave = [1.0, 1.15, 0.92, 1.1, 0.96, 0.85][i % 6];
+          osc.frequency.setValueAtTime(baseFreq * pitchWave, t0);
 
           filter.type = "bandpass";
-          filter.frequency.setValueAtTime(480 * voiceObj.pitch, t0);
-          filter.Q.setValueAtTime(2.5, t0);
+          filter.frequency.setValueAtTime(620 * voiceObj.pitch, t0);
+          filter.Q.setValueAtTime(1.8, t0);
 
           gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.linearRampToValueAtTime(0.14, t0 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + stepSec * 0.88);
+          gain.gain.linearRampToValueAtTime(0.11, t0 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + step * 0.85);
 
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(ctx.destination);
 
           osc.start(t0);
-          osc.stop(t0 + stepSec * 0.92);
+          osc.stop(t0 + step * 0.9);
         }
 
         speechTimer = setTimeout(() => {
           ctx.close().catch(() => {});
-          stopVoiceSpeech();
-          if (onDone) onDone();
-        }, Math.ceil(syllableCount * stepSec * 1000) + 120);
-      } catch (e) {
-        stopVoiceSpeech();
-        if (onDone) onDone();
+          stopVoicePlayback();
+        }, Math.ceil(syllables * step * 1000) + 120);
+      } catch (err) {
+        stopVoicePlayback();
       }
     }
 
@@ -1264,9 +1671,9 @@
     }
 
     function toggleVoiceSample(idx) {
-      const wasPlayingThis = playingVoiceIdx === idx;
-      stopVoiceSpeech();
-      if (wasPlayingThis) return;
+      const sameIdx = playingVoiceIdx === idx;
+      stopVoicePlayback();
+      if (sameIdx) return;
 
       const v = voices[idx];
       playingVoiceIdx = idx;
@@ -1277,18 +1684,18 @@
       }
       const prevEl = document.getElementById("liveSubPreview");
       if (prevEl) prevEl.textContent = v.phrase;
-      speakVoiceCharacterSample(v, currentSpeed);
+      playBurmeseSpeechForVoice(v, currentSpeed);
     }
 
     function toggleSpeedPreview() {
       const wasPlaying = playingSpeed;
-      stopVoiceSpeech();
+      stopVoicePlayback();
       if (wasPlaying) return;
 
       playingSpeed = true;
       document.getElementById("speedPreviewBtn").textContent = "❚❚ ရပ်မယ်";
       const v = voices[selectedVoiceIdx];
-      speakVoiceCharacterSample(v, currentSpeed);
+      playBurmeseSpeechForVoice(v, currentSpeed);
     }
 
     const voiceGrid = document.getElementById("voiceGrid");
@@ -1383,7 +1790,7 @@
     }
 
     function resetVideoWorkspace() {
-      stopVoiceSpeech();
+      stopVoicePlayback();
       const vid = document.getElementById("previewVideo");
       vid.pause();
       vid.removeAttribute("src");
@@ -1651,6 +2058,31 @@
       }
     }
 
+    let selectedPlanId = "standard";
+    function selectPackage(planId) {
+      selectedPlanId = planId;
+      ["starter", "standard", "pro"].forEach((id) => {
+        document.getElementById("pkg-" + id).classList.toggle("selected", id === planId);
+      });
+    }
+
+    function copyReferralLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(referralUrl).catch(() => {});
+      }
+      alert("ဖိတ်ခေါ်လင့်ခ် ကူးယူပြီးပါပြီ:\n" + referralUrl);
+    }
+
+    function shareReferralLink() {
+      const shareText = "Movie Myanmar Ai Studio မှာ ဗီဒီယိုတွေကို မြန်မာအသံနဲ့ စာတန်းထိုး အလွယ်တကူ ထုတ်ကြည့်ရအောင် — Credit ဖြည့်သွင်းပြီး အတည်ပြုပြီးတာနဲ့ ဖိတ်ခေါ်သူကို +300 Credit ရရှိစေမယ့် Link ပါ:\n" + referralUrl;
+      const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(referralUrl)}&text=${encodeURIComponent(shareText)}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(tgShareUrl);
+      } else {
+        window.open(tgShareUrl, "_blank");
+      }
+    }
+
     function switchPage(page) {
       ["studio", "plans", "profile", "earn"].forEach((p) => {
         document.getElementById("view-" + p).classList.toggle("active", p === page);
@@ -1659,8 +2091,11 @@
     }
 
     function openBotTopup() {
-      if (tg) tg.close();
-      else alert("Telegram ထဲမှ @MovieMyanmarAi9_Bot ကို ဖွင့်ပြီး Credit ဝယ်ယူမယ် ခလုတ်ကို နှိပ်ပါ။");
+      if (tg) {
+        tg.sendData(JSON.stringify({ action: "topup_plan", plan: selectedPlanId }));
+      } else {
+        window.open(`https://t.me/${BOT_USERNAME}`, "_blank");
+      }
     }
   </script>
 </body>
