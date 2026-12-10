@@ -121,7 +121,7 @@
       line-height: 1.5;
     }
 
-    /* Live Animated Wave Visualizer */
+    /* Continuous Live Wave Visualizer */
     .wave-bar {
       height: 62px;
       border-radius: 14px;
@@ -139,7 +139,7 @@
       width: 4px;
       border-radius: 99px;
       background: linear-gradient(to top, #38bdf8, #a855f7, #2dd4bf);
-      animation: liveWavePulse 1.15s ease-in-out infinite alternate;
+      animation: liveWavePulse 1.1s ease-in-out infinite alternate;
       transform-origin: center;
     }
 
@@ -274,7 +274,7 @@
       transition: width 0.2s ease;
     }
 
-    /* Post-upload wrapper: hidden until video is uploaded & analyzed */
+    /* Hidden until video is uploaded and analyzed */
     #postUploadWorkspace {
       display: none;
     }
@@ -423,6 +423,10 @@
       box-shadow: var(--grad-glow);
     }
 
+    #subtitleStylingPanel {
+      display: block;
+    }
+
     .style-pill {
       padding: 10px 8px;
       border-radius: 10px;
@@ -439,6 +443,28 @@
     .style-pill.selected {
       border-color: #8b5cf6;
       box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+    }
+
+    /* Yellow sweeping highlight on Clean style word */
+    .clean-yellow-sweep {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      animation: cleanYellowSweepAnim 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cleanYellowSweepAnim {
+      0%, 100% {
+        background: rgba(250, 204, 21, 0.25);
+        color: #fef08a;
+        box-shadow: 0 0 6px rgba(250, 204, 21, 0.25);
+      }
+      50% {
+        background: #facc15;
+        color: #111827;
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+      }
     }
 
     .segment-item {
@@ -821,21 +847,24 @@
               <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
             </div>
 
-            <!-- Font Family -->
-            <div class="sub-label-bar">
-              <span>စာတန်း ဖောင့် စတိုင်</span>
-            </div>
-            <div class="pill-grid-3">
-              <button class="pill-btn active" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
-              <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
-              <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
-            </div>
+            <!-- Shown ONLY when Subtitle is ON -->
+            <div id="subtitleStylingPanel">
+              <!-- Font Family -->
+              <div class="sub-label-bar">
+                <span>စာတန်း ဖောင့် စတိုင်</span>
+              </div>
+              <div class="pill-grid-3">
+                <button class="pill-btn active" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
+                <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
+                <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
+              </div>
 
-            <!-- Style Presets -->
-            <div class="sub-label-bar">
-              <span>စာတန်း အရောင်စတိုင် — ပြောနေတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</span>
+              <!-- Style Presets -->
+              <div class="sub-label-bar">
+                <span>စာတန်း အရောင်စတိုင် — ပြောနေတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</span>
+              </div>
+              <div class="pill-grid-2" id="stylePresetGrid"></div>
             </div>
-            <div class="pill-grid-2" id="stylePresetGrid"></div>
           </div>
 
           <!-- Transcript Segments Editor -->
@@ -916,7 +945,7 @@
           <button class="btn-secondary" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 60</div>
+        <div class="build-tag">build 62</div>
       </div>
     </div>
 
@@ -989,7 +1018,7 @@
       }
     }
 
-    // Continuous Live Animated Wave Visualizer
+    // Continuous Live Wave Visualizer
     const waveEl = document.getElementById("waveBars");
     const heights = [22, 42, 18, 52, 30, 56, 20, 44, 50, 18, 40, 54, 26, 38, 48, 24, 42, 18, 52, 28, 36, 46, 22];
     heights.forEach((h, idx) => {
@@ -999,17 +1028,18 @@
       waveEl.appendChild(bar);
     });
 
+    // Style Presets: Clean uses sweeping yellow highlight on "စာတန်း"
     const styles = [
-      { name: "Clean", highlight: "#facc15" },
-      { name: "Bold Pop", highlight: "#3b82f6" },
-      { name: "Soft Glow", highlight: "#22c55e" },
-      { name: "Box", highlight: "#f3f4f6" },
-      { name: "Punch", highlight: "#ef4444" },
-      { name: "Calm", highlight: "#e5e7eb" },
-      { name: "Rounded", highlight: "#10b981" },
-      { name: "Candy", highlight: "#ec4899" },
-      { name: "Sunny", highlight: "#eab308" },
-      { name: "Night", highlight: "#a855f7" },
+      { name: "Clean", highlight: "#facc15", sweepYellow: true },
+      { name: "Bold Pop", highlight: "#3b82f6", sweepYellow: false },
+      { name: "Soft Glow", highlight: "#22c55e", sweepYellow: false },
+      { name: "Box", highlight: "#f3f4f6", sweepYellow: false },
+      { name: "Punch", highlight: "#ef4444", sweepYellow: false },
+      { name: "Calm", highlight: "#e5e7eb", sweepYellow: false },
+      { name: "Rounded", highlight: "#10b981", sweepYellow: false },
+      { name: "Candy", highlight: "#ec4899", sweepYellow: false },
+      { name: "Sunny", highlight: "#eab308", sweepYellow: false },
+      { name: "Night", highlight: "#a855f7", sweepYellow: false },
     ];
 
     const styleGrid = document.getElementById("stylePresetGrid");
@@ -1017,7 +1047,12 @@
       const btn = document.createElement("button");
       btn.className = "style-pill" + (idx === 0 ? " selected" : "");
       btn.type = "button";
-      btn.innerHTML = `ဒီနေ့ <span style="background:${st.highlight}; color:${st.highlight === "#f3f4f6" || st.highlight === "#e5e7eb" ? "#111" : "#fff"}; padding:1px 6px; border-radius:5px;">စာတန်း</span> ပေါ်မယ်<br/><span style="font-size:10.5px; color:#9ca3af;">${st.name}</span>`;
+      if (st.sweepYellow) {
+        btn.innerHTML = `ဒီနေ့ <span class="clean-yellow-sweep">စာတန်း</span> ပေါ်မယ်<br/><span style="font-size:10.5px; color:#9ca3af;">${st.name}</span>`;
+      } else {
+        const textCol = (st.highlight === "#f3f4f6" || st.highlight === "#e5e7eb") ? "#111" : "#fff";
+        btn.innerHTML = `ဒီနေ့ <span style="background:${st.highlight}; color:${textCol}; padding:1px 6px; border-radius:5px;">စာတန်း</span> ပေါ်မယ်<br/><span style="font-size:10.5px; color:#9ca3af;">${st.name}</span>`;
+      }
       btn.onclick = () => {
         document.querySelectorAll(".style-pill").forEach((b) => b.classList.remove("selected"));
         btn.classList.add("selected");
@@ -1026,87 +1061,87 @@
       styleGrid.appendChild(btn);
     });
 
-    // Real Burmese Speech Voice Samples (No Musical Tones)
+    // 10 Voice Presets with character-matched short Burmese spoken phrases
     const voices = [
       {
         name: "ဘောလုံး သတင်း တင်ဆက်သူ",
         sub: "Football News",
         icon: "⚽",
-        voiceId: "my-MM-ThihaNeural",
         pitch: 1.0,
-        phrase: "မင်္ဂလာပါဗျ။ ဒီနေ့ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။"
+        rateBonus: 1.05,
+        phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ပါ။"
       },
       {
         name: "ဘောလုံး ဝေဖန်သူ",
         sub: "Commentary",
         icon: "🎙",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 1.08,
-        phrase: "ဒီပွဲစဉ်ကတော့ တကယ်ကို စိတ်လှုပ်ရှားဖို့ ကောင်းနေပါပြီဗျာ။"
+        pitch: 1.12,
+        rateBonus: 1.12,
+        phrase: "ရှယ်ပဲဗျာ၊ ဒီကန်ချက်က အရမ်းထိတယ်။"
       },
       {
         name: "ပုံပြင်ပြောသူ",
         sub: "Storytelling",
         icon: "📖",
-        voiceId: "my-MM-NilarNeural",
         pitch: 0.96,
-        phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းလေးပါ။"
+        rateBonus: 0.92,
+        phrase: "ဟိုးရှေးရှေးတုန်းကပေါ့၊ ဇာတ်လမ်းလေး စပြီ။"
       },
       {
         name: "ဇာတ်လမ်း ပြောသူ",
         sub: "Narration",
         icon: "🎬",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 0.94,
-        phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ အတူတူ ကြည့်လိုက်ရအောင်။"
+        pitch: 0.92,
+        rateBonus: 0.96,
+        phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်ရအောင်။"
       },
       {
         name: "ဟာသ ပြောသူ",
         sub: "Comedy",
         icon: "😂",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 1.15,
-        phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်စရာကောင်းလွန်းတယ်။"
+        pitch: 1.22,
+        rateBonus: 1.15,
+        phrase: "ဟားဟား၊ အဲ့ဒါတော့ တကယ်ရယ်ရတယ်ဗျာ။"
       },
       {
         name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ",
         sub: "Comedy story",
         icon: "🎭",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.08,
-        phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် မထင်မှတ်ဘဲ တွေ့ဆုံခဲ့ကြတာပေါ့။"
+        pitch: 1.14,
+        rateBonus: 1.06,
+        phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်။"
       },
       {
         name: "အမျိုးသမီး",
         sub: "Ai voice",
         icon: "👩",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.02,
-        phrase: "မင်္ဂလာပါရှင်။ ကျွန်မက Movie Myanmar Ai အသံဖြစ်ပါတယ်။"
+        pitch: 1.05,
+        rateBonus: 1.0,
+        phrase: "မင်္ဂလာပါရှင်၊ အဆင်သင့် ဖြစ်ပါပြီ။"
       },
       {
         name: "အမျိုးသား",
         sub: "Ai voice",
         icon: "👨",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 0.98,
-        phrase: "မင်္ဂလာပါ ခင်ဗျ။ အခု ဇာတ်လမ်းအကျဉ်းကို စတင်ပြောပြပေးပါမယ်။"
+        pitch: 0.95,
+        rateBonus: 1.0,
+        phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု စတင်ပါပြီ။"
       },
       {
         name: "ကလေး",
         sub: "Ai voice",
         icon: "🧒",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.32,
-        phrase: "ဟေး... ဒီဇာတ်လမ်းလေးက အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။"
+        pitch: 1.45,
+        rateBonus: 1.1,
+        phrase: "ဟေး... ပျော်စရာကြီးနော်။"
       },
       {
         name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ",
         sub: "NEW",
         icon: "🎓",
-        voiceId: "my-MM-NilarNeural",
         pitch: 1.0,
-        phrase: "ဒီနည်းပညာ အချက်အလက်လေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။"
+        rateBonus: 0.98,
+        phrase: "ဒီအချက်လေးက အရမ်းအသုံးဝင်ပါတယ်။"
       },
     ];
 
@@ -1114,13 +1149,12 @@
     let playingVoiceIdx = null;
     let playingSpeed = false;
     let currentSpeed = 1.0;
-    let activeAudio = null;
+    let speechTimer = null;
 
-    function stopSpeechSample() {
-      if (activeAudio) {
-        activeAudio.pause();
-        activeAudio.currentTime = 0;
-        activeAudio = null;
+    function stopVoiceSpeech() {
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
       }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -1134,51 +1168,95 @@
       document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
     }
 
-    async function speakRealBurmeseSample(voiceObj, speedFactor, onDone) {
-      const ratePct = Math.round((speedFactor - 1) * 100);
-      const rateStr = (ratePct >= 0 ? "+" : "") + ratePct + "%";
-      const ttsUrl = `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(voiceObj.phrase)}`;
+    function speakVoiceCharacterSample(voiceObj, speedFactor, onDone) {
+      const effectiveRate = Math.max(0.6, Math.min(1.8, speedFactor * (voiceObj.rateBonus || 1.0)));
 
-      // Try Edge-TTS compatible endpoint first, fallback to browser SpeechSynthesis (my-MM)
-      try {
-        const edgeUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(voiceObj.phrase)}&voice=${voiceObj.voiceId}&rate=${encodeURIComponent(rateStr)}`;
-        const audio = new Audio(edgeUrl);
-        audio.playbackRate = speedFactor;
-        activeAudio = audio;
-        audio.onended = () => {
-          stopSpeechSample();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
+        utter.lang = "my-MM";
+        utter.rate = effectiveRate;
+        utter.pitch = voiceObj.pitch;
+
+        const allVoices = window.speechSynthesis.getVoices();
+        const mmVoice = allVoices.find((v) => v.lang && v.lang.toLowerCase().includes("my"));
+        if (mmVoice) {
+          utter.voice = mmVoice;
+        }
+
+        let finished = false;
+        const finishOnce = () => {
+          if (finished) return;
+          finished = true;
+          stopVoiceSpeech();
           if (onDone) onDone();
         };
-        audio.onerror = () => {
-          fallbackBrowserSpeech(voiceObj, speedFactor, onDone);
+
+        utter.onend = finishOnce;
+        utter.onerror = () => {
+          // If speechSynthesis has no Myanmar voice or fails on device, play gentle vocal-like speech syllables
+          playVocalSyllableFallback(voiceObj, effectiveRate, onDone);
         };
-        await audio.play();
-      } catch (err) {
-        fallbackBrowserSpeech(voiceObj, speedFactor, onDone);
+
+        window.speechSynthesis.speak(utter);
+
+        // Safety timer in case onend never fires on certain Android WebViews
+        speechTimer = setTimeout(() => {
+          finishOnce();
+        }, Math.max(1800, Math.round(3200 / effectiveRate)));
+      } else {
+        playVocalSyllableFallback(voiceObj, effectiveRate, onDone);
       }
     }
 
-    function fallbackBrowserSpeech(voiceObj, speedFactor, onDone) {
-      if (!("speechSynthesis" in window)) {
-        stopSpeechSample();
+    function playVocalSyllableFallback(voiceObj, rateVal, onDone) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        stopVoiceSpeech();
+        if (onDone) onDone();
         return;
       }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
-      utter.lang = "my-MM";
-      utter.rate = speedFactor;
-      utter.pitch = voiceObj.pitch;
-      const allVoices = window.speechSynthesis.getVoices();
-      const mmVoice = allVoices.find((v) => v.lang.toLowerCase().includes("my"));
-      if (mmVoice) utter.voice = mmVoice;
-      utter.onend = () => {
-        stopSpeechSample();
+      try {
+        const ctx = new AudioCtx();
+        const baseFreq = 120 * voiceObj.pitch;
+        const syllableCount = 5;
+        const stepSec = 0.24 / rateVal;
+
+        for (let i = 0; i < syllableCount; i++) {
+          const t0 = ctx.currentTime + i * stepSec;
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = "sawtooth";
+          const contour = [1.0, 1.12, 0.94, 1.08, 0.88][i % 5];
+          osc.frequency.setValueAtTime(baseFreq * contour, t0);
+
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(480 * voiceObj.pitch, t0);
+          filter.Q.setValueAtTime(2.5, t0);
+
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.linearRampToValueAtTime(0.14, t0 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + stepSec * 0.88);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(t0);
+          osc.stop(t0 + stepSec * 0.92);
+        }
+
+        speechTimer = setTimeout(() => {
+          ctx.close().catch(() => {});
+          stopVoiceSpeech();
+          if (onDone) onDone();
+        }, Math.ceil(syllableCount * stepSec * 1000) + 120);
+      } catch (e) {
+        stopVoiceSpeech();
         if (onDone) onDone();
-      };
-      utter.onerror = () => {
-        stopSpeechSample();
-      };
-      window.speechSynthesis.speak(utter);
+      }
     }
 
     if ("speechSynthesis" in window) {
@@ -1187,7 +1265,7 @@
 
     function toggleVoiceSample(idx) {
       const wasPlayingThis = playingVoiceIdx === idx;
-      stopSpeechSample();
+      stopVoiceSpeech();
       if (wasPlayingThis) return;
 
       const v = voices[idx];
@@ -1199,18 +1277,18 @@
       }
       const prevEl = document.getElementById("liveSubPreview");
       if (prevEl) prevEl.textContent = v.phrase;
-      speakRealBurmeseSample(v, currentSpeed);
+      speakVoiceCharacterSample(v, currentSpeed);
     }
 
     function toggleSpeedPreview() {
       const wasPlaying = playingSpeed;
-      stopSpeechSample();
+      stopVoiceSpeech();
       if (wasPlaying) return;
 
       playingSpeed = true;
       document.getElementById("speedPreviewBtn").textContent = "❚❚ ရပ်မယ်";
       const v = voices[selectedVoiceIdx];
-      speakRealBurmeseSample(v, currentSpeed);
+      speakVoiceCharacterSample(v, currentSpeed);
     }
 
     const voiceGrid = document.getElementById("voiceGrid");
@@ -1304,9 +1382,8 @@
       }
     }
 
-    // Reset button: hides all post-upload options & clears video so user can upload fresh
     function resetVideoWorkspace() {
-      stopSpeechSample();
+      stopVoiceSpeech();
       const vid = document.getElementById("previewVideo");
       vid.pause();
       vid.removeAttribute("src");
@@ -1322,6 +1399,7 @@
       document.getElementById("renderProgressBox").style.display = "none";
       document.getElementById("resultActionBox").style.display = "none";
       setCoverMode("none");
+      toggleSubtitle(true);
       activeSegments = [];
       uploadedVideoDurationSec = 0;
     }
@@ -1501,6 +1579,7 @@
     function toggleSubtitle(enabled) {
       document.getElementById("subOnBtn").classList.toggle("active", enabled);
       document.getElementById("subOffBtn").classList.toggle("active", !enabled);
+      document.getElementById("subtitleStylingPanel").style.display = enabled ? "block" : "none";
       document.getElementById("liveSubPreview").style.opacity = enabled ? "1" : "0.25";
     }
 
