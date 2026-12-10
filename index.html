@@ -31,7 +31,7 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     .app-wrap {
@@ -618,35 +618,47 @@
       margin: 8px 0;
     }
 
+    /* Wallet-Inspired Bottom Navigation Buttons */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #14121e;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px 10px;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(20, 18, 30, 0.96);
+      border: 1.5px solid rgba(167, 139, 250, 0.22);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px;
       z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
 
     .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      color: #cbd5e1;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
-      padding: 4px 10px;
+      padding: 7px 4px;
+      transition: all 0.2s ease;
     }
 
     .nav-item.active {
-      color: #38bdf8;
+      background: linear-gradient(145deg, rgba(124, 93, 250, 0.24), rgba(45, 212, 191, 0.16));
+      border-color: #5eead4;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.25);
     }
 
     .nav-icon-svg {
@@ -657,6 +669,24 @@
 
     .page-view { display: none; }
     .page-view.active { display: block; }
+
+    /* Plans Top Header */
+    .plans-header-box {
+      margin-bottom: 14px;
+    }
+
+    .plans-main-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .plans-sub-title {
+      font-size: 13px;
+      color: #b8b5cc;
+      font-weight: 600;
+    }
 
     /* Credit Packages Card Design */
     .pkg-card {
@@ -789,11 +819,102 @@
       line-height: 1.25;
     }
 
-    .pkg-footnote {
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.5;
+    /* Payment Accounts & Receipt Upload Box */
+    .payment-panel {
+      background: var(--bg-input);
+      border: 1.5px solid rgba(167, 139, 250, 0.24);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .payment-panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .wallet-acc-card {
+      background: #1b182b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wallet-provider-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .badge-wave {
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+    }
+
+    .badge-kbz {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    .badge-uab {
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+    }
+
+    .wallet-acc-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f3f4f6;
+    }
+
+    .wallet-acc-phone {
+      font-size: 13px;
+      font-weight: 800;
+      color: #5eead4;
+      margin-top: 2px;
+    }
+
+    .copy-mini-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      background: #25213b;
+      color: #5eead4;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .receipt-pick-box {
+      border: 1.5px dashed rgba(94, 234, 212, 0.45);
+      background: #181526;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
       margin-top: 8px;
+      display: block;
+    }
+
+    .receipt-preview-img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     /* Earn & Referral Styling */
@@ -1158,13 +1279,18 @@
           <button class="btn-secondary" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 65</div>
+        <div class="build-tag">build 66</div>
       </div>
     </div>
 
     <!-- PLANS TAB -->
     <div id="view-plans" class="page-view">
       <div class="card" style="background: #141220; border-color: rgba(167,139,250,0.18);">
+        <div class="plans-header-box">
+          <div class="plans-main-title">Credit ဝယ်ရန်</div>
+          <div class="plans-sub-title">သင့်လိုအပ်ချက်နှင့် ကိုက်ညီသော Credit ကို ရွေးချယ်ပါ</div>
+        </div>
+
         <div class="pkg-card" id="pkg-starter" onclick="selectPackage('starter')">
           <div class="pkg-top">
             <div class="pkg-left">
@@ -1258,9 +1384,44 @@
           </div>
         </div>
 
-        <p class="pkg-footnote">
-          * ဗီဒီယို အရေအတွက်က ခန့်မှန်းချက်ပါ — ဘာသာပြန်ခ + Post Kit (Caption + Thumbnail) ပါပြီးသား ဗီဒီယို အပေါ် မူတည်ပြီး အနည်းငယ် ကွာနိုင်ပါတယ်။
-        </p>
+        <!-- WavePay / KBZPay / UABPay + Copy + Receipt Picker -->
+        <div class="payment-panel">
+          <div class="payment-panel-title">ငွေလွှဲရန် အကောင့်များ (WavePay / KBZPay / UABPay)</div>
+
+          <div class="wallet-acc-card">
+            <div>
+              <span class="wallet-provider-badge badge-wave">WavePay</span>
+              <div class="wallet-acc-name">အကောင့်နာမည်: <span id="waveName">Kaung San Phyo</span></div>
+              <div class="wallet-acc-phone">ဖုန်း: <span id="wavePhone">09-700000001</span></div>
+            </div>
+            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09-700000001', 'WavePay ဖုန်းနံပါတ်')">Copy</button>
+          </div>
+
+          <div class="wallet-acc-card">
+            <div>
+              <span class="wallet-provider-badge badge-kbz">KBZPay</span>
+              <div class="wallet-acc-name">အကောင့်နာမည်: <span id="kbzName">Kaung San Phyo</span></div>
+              <div class="wallet-acc-phone">ဖုန်း: <span id="kbzPhone">09-700000002</span></div>
+            </div>
+            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09-700000002', 'KBZPay ဖုန်းနံပါတ်')">Copy</button>
+          </div>
+
+          <div class="wallet-acc-card">
+            <div>
+              <span class="wallet-provider-badge badge-uab">UABPay</span>
+              <div class="wallet-acc-name">အကောင့်နာမည်: <span id="uabName">Kaung San Phyo</span></div>
+              <div class="wallet-acc-phone">ဖုန်း: <span id="uabPhone">09-700000003</span></div>
+            </div>
+            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09-700000003', 'UABPay ဖုန်းနံပါတ်')">Copy</button>
+          </div>
+
+          <label class="receipt-pick-box" for="receiptFileInput">
+            <div class="upload-zone-title" style="font-size:13px;">🧾 ငွေလွှဲပြေစာပုံ ရွေးချယ်ရန် နှိပ်ပါ</div>
+            <div class="upload-zone-sub" id="receiptFileLabel">JPG / PNG ပြေစာပုံ ရွေးပါ</div>
+          </label>
+          <input type="file" id="receiptFileInput" accept="image/*" style="display:none" onchange="onReceiptSelected(event)" />
+          <img id="receiptPreviewImg" class="receipt-preview-img" alt="ပြေစာပုံ နမူနာ" />
+        </div>
 
         <button class="btn-primary" onclick="openBotTopup()">Bot ထဲတွင် ငွေလွှဲပြေစာ ပို့မယ်</button>
       </div>
@@ -1333,14 +1494,18 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Wallet Line-Art Bottom Navigation -->
   <div class="bottom-nav">
     <button class="nav-item active" id="nav-studio" onclick="switchPage('studio')">
-      <span>🎙</span>
+      <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" />
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+        <path d="M12 19v3" />
+      </svg>
       <span>Studio</span>
     </button>
     <button class="nav-item" id="nav-plans" onclick="switchPage('plans')">
-      <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 7L14 3L16 7" />
         <path d="M11 7L19 4L20 7" />
         <rect x="3" y="7" width="18" height="14" rx="2.5" />
@@ -1350,11 +1515,18 @@
       <span>Plans</span>
     </button>
     <button class="nav-item" id="nav-profile" onclick="switchPage('profile')">
-      <span>👤</span>
+      <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 20a7 7 0 0 1 14 0" />
+      </svg>
       <span>Profile</span>
     </button>
     <button class="nav-item" id="nav-earn" onclick="switchPage('earn')">
-      <span>💎</span>
+      <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 4h12l4 5-10 11L2 9l4-5z" />
+        <path d="M2 9h20" />
+        <path d="M9 4l3 5 3-5" />
+      </svg>
       <span>Earn</span>
     </button>
   </div>
@@ -1422,98 +1594,18 @@
       styleGrid.appendChild(btn);
     });
 
-    // 10 Voice Presets with character-specific Burmese speech lines & Myanmar TTS voice mapping
+    // 10 Voice Presets
     const voices = [
-      {
-        name: "ဘောလုံး သတင်း တင်ဆက်သူ",
-        sub: "Football News",
-        icon: "⚽",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 1.0,
-        rate: 1.05,
-        phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။"
-      },
-      {
-        name: "ဘောလုံး ဝေဖန်သူ",
-        sub: "Commentary",
-        icon: "🎙",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 1.12,
-        rate: 1.15,
-        phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။"
-      },
-      {
-        name: "ပုံပြင်ပြောသူ",
-        sub: "Storytelling",
-        icon: "📖",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 0.96,
-        rate: 0.92,
-        phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။"
-      },
-      {
-        name: "ဇာတ်လမ်း ပြောသူ",
-        sub: "Narration",
-        icon: "🎬",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 0.94,
-        rate: 0.98,
-        phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။"
-      },
-      {
-        name: "ဟာသ ပြောသူ",
-        sub: "Comedy",
-        icon: "😂",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 1.2,
-        rate: 1.14,
-        phrase: "ဟားဟား၊ အဲ့ဒါတော့ တကယ်ရယ်ရတယ်ဗျာ။"
-      },
-      {
-        name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ",
-        sub: "Comedy story",
-        icon: "🎭",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.12,
-        rate: 1.06,
-        phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်နော်။"
-      },
-      {
-        name: "အမျိုးသမီး",
-        sub: "Ai voice",
-        icon: "👩",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.06,
-        rate: 1.0,
-        phrase: "မင်္ဂလာပါရှင်၊ အဆင်သင့် ဖြစ်ပါပြီ။"
-      },
-      {
-        name: "အမျိုးသား",
-        sub: "Ai voice",
-        icon: "👨",
-        voiceId: "my-MM-ThihaNeural",
-        pitch: 0.96,
-        rate: 1.0,
-        phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု စတင်ပါပြီ။"
-      },
-      {
-        name: "ကလေး",
-        sub: "Ai voice",
-        icon: "🧒",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.38,
-        rate: 1.1,
-        phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။"
-      },
-      {
-        name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ",
-        sub: "NEW",
-        icon: "🎓",
-        voiceId: "my-MM-NilarNeural",
-        pitch: 1.0,
-        rate: 0.98,
-        phrase: "ဒီဗဟုသုတလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။"
-      },
+      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", voiceId: "my-MM-ThihaNeural", pitch: 1.0, rate: 1.05, phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။" },
+      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", voiceId: "my-MM-ThihaNeural", pitch: 1.12, rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
+      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", voiceId: "my-MM-NilarNeural", pitch: 0.96, rate: 0.92, phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။" },
+      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", voiceId: "my-MM-ThihaNeural", pitch: 0.94, rate: 0.98, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။" },
+      { name: "ဟာသ ပြောသူ", sub: "Comedy", icon: "😂", voiceId: "my-MM-ThihaNeural", pitch: 1.2, rate: 1.14, phrase: "ဟားဟား၊ အဲ့ဒါတော့ တကယ်ရယ်ရတယ်ဗျာ။" },
+      { name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ", sub: "Comedy story", icon: "🎭", voiceId: "my-MM-NilarNeural", pitch: 1.12, rate: 1.06, phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်နော်။" },
+      { name: "အမျိုးသမီး", sub: "Ai voice", icon: "👩", voiceId: "my-MM-NilarNeural", pitch: 1.06, rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ အဆင်သင့် ဖြစ်ပါပြီ။" },
+      { name: "အမျိုးသား", sub: "Ai voice", icon: "👨", voiceId: "my-MM-ThihaNeural", pitch: 0.96, rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု စတင်ပါပြီ။" },
+      { name: "ကလေး", sub: "Ai voice", icon: "🧒", voiceId: "my-MM-NilarNeural", pitch: 1.38, rate: 1.1, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
+      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", icon: "🎓", voiceId: "my-MM-NilarNeural", pitch: 1.0, rate: 0.98, phrase: "ဒီဗဟုသုတလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
     ];
 
     let selectedVoiceIdx = 0;
@@ -1584,39 +1676,32 @@
       const rate = Math.max(0.65, Math.min(1.6, speedFactor * (voiceObj.rate || 1.0)));
       const ratePct = Math.round((rate - 1) * 100);
       const rateParam = (ratePct >= 0 ? "+" : "") + ratePct + "%";
-
       const edgeUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(voiceObj.phrase)}&voice=${voiceObj.voiceId}&rate=${encodeURIComponent(rateParam)}`;
 
-      tryPlayAudioUrl(
-        edgeUrl,
-        rate,
-        null,
-        () => {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
-            utter.lang = "my-MM";
-            utter.rate = rate;
-            utter.pitch = voiceObj.pitch;
-            const mmVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().includes("my"));
-            if (mmVoice) utter.voice = mmVoice;
+      tryPlayAudioUrl(edgeUrl, rate, null, () => {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
+          utter.lang = "my-MM";
+          utter.rate = rate;
+          utter.pitch = voiceObj.pitch;
+          const mmVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().includes("my"));
+          if (mmVoice) utter.voice = mmVoice;
 
-            let ended = false;
-            const done = () => {
-              if (ended) return;
-              ended = true;
-              stopVoicePlayback();
-            };
-            utter.onend = done;
-            utter.onerror = () => playSoftSpeechCadence(voiceObj, rate);
-            window.speechSynthesis.speak(utter);
-
-            speechTimer = setTimeout(done, 3400);
-          } else {
-            playSoftSpeechCadence(voiceObj, rate);
-          }
+          let ended = false;
+          const done = () => {
+            if (ended) return;
+            ended = true;
+            stopVoicePlayback();
+          };
+          utter.onend = done;
+          utter.onerror = () => playSoftSpeechCadence(voiceObj, rate);
+          window.speechSynthesis.speak(utter);
+          speechTimer = setTimeout(done, 3400);
+        } else {
+          playSoftSpeechCadence(voiceObj, rate);
         }
-      );
+      });
     }
 
     function playSoftSpeechCadence(voiceObj, rateVal) {
@@ -2059,11 +2144,30 @@
     }
 
     let selectedPlanId = "standard";
+    let receiptFileName = "";
+
     function selectPackage(planId) {
       selectedPlanId = planId;
       ["starter", "standard", "pro"].forEach((id) => {
         document.getElementById("pkg-" + id).classList.toggle("selected", id === planId);
       });
+    }
+
+    function copyTextValue(val, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      alert(`${label} ကူးယူပြီးပါပြီ: ${val}`);
+    }
+
+    function onReceiptSelected(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      receiptFileName = f.name;
+      document.getElementById("receiptFileLabel").textContent = `ရွေးထားသော ပြေစာ: ${f.name}`;
+      const imgEl = document.getElementById("receiptPreviewImg");
+      imgEl.src = URL.createObjectURL(f);
+      imgEl.style.display = "block";
     }
 
     function copyReferralLink() {
@@ -2092,7 +2196,11 @@
 
     function openBotTopup() {
       if (tg) {
-        tg.sendData(JSON.stringify({ action: "topup_plan", plan: selectedPlanId }));
+        tg.sendData(JSON.stringify({
+          action: "topup_plan",
+          plan: selectedPlanId,
+          receipt: receiptFileName || null,
+        }));
       } else {
         window.open(`https://t.me/${BOT_USERNAME}`, "_blank");
       }
