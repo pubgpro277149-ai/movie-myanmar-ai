@@ -7,20 +7,20 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-main: #060b14;
-      --bg-card: #0d1726;
-      --bg-card-2: #122036;
-      --bg-input: #08111e;
-      --border-soft: rgba(34, 211, 238, 0.18);
-      --border-active: #22d3ee;
-      --teal: #06b6d4;
-      --cyan: #22d3ee;
-      --teal-glow: rgba(34, 211, 238, 0.25);
-      --gold: #f5b942;
-      --text-main: #eef6ff;
-      --text-muted: #8fa6c4;
-      --danger: #ef4444;
-      --success: #10b981;
+      --bg-main: #111218;
+      --bg-card: #181a24;
+      --bg-card-2: #1f2230;
+      --bg-input: #13151e;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --purple: #8b5cf6;
+      --purple-deep: #6d28d9;
+      --purple-glow: rgba(139, 92, 246, 0.35);
+      --cyan: #38bdf8;
+      --mint: #34d399;
+      --gold: #fbbf24;
+      --pink: #f472b6;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
     }
 
     * {
@@ -31,7 +31,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #0d2138 0%, var(--bg-main) 55%);
+      background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
       padding-bottom: 84px;
@@ -40,7 +40,7 @@
     .app-wrap {
       max-width: 520px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 12px 12px 24px;
     }
 
     /* Top Header */
@@ -49,11 +49,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 12px;
-      background: rgba(13, 23, 38, 0.9);
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
+      border-radius: 16px;
       margin-bottom: 12px;
-      backdrop-filter: blur(10px);
     }
 
     .brand-box {
@@ -63,23 +62,23 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      color: #04101c;
-      font-size: 16px;
-      box-shadow: 0 0 14px var(--teal-glow);
+      color: #ffffff;
+      font-size: 17px;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
     }
 
     .brand-title {
       font-size: 15px;
       font-weight: 700;
-      color: var(--cyan);
+      color: #ffffff;
     }
 
     .brand-sub {
@@ -87,10 +86,10 @@
       color: var(--text-muted);
     }
 
-    .credit-pill {
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      color: var(--cyan);
+    .points-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--mint);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -98,19 +97,19 @@
       white-space: nowrap;
     }
 
-    /* Banner Card */
+    /* Hero & Wave Card */
     .hero-card {
-      background: linear-gradient(145deg, #0d1d33, #091322);
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--cyan);
+      color: #ffffff;
       margin-bottom: 4px;
     }
 
@@ -122,10 +121,10 @@
     }
 
     .wave-bar {
-      height: 54px;
+      height: 56px;
       border-radius: 12px;
       background: var(--bg-input);
-      border: 1px solid rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -137,42 +136,49 @@
     .wave-bar span {
       width: 4px;
       border-radius: 99px;
-      background: linear-gradient(to top, var(--teal), var(--cyan));
-      opacity: 0.75;
+      background: linear-gradient(to top, #3b82f6, #a855f7, #ec4899);
+      opacity: 0.9;
     }
 
-    /* Mode Tabs */
+    /* Mode Switch Tabs */
     .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .mode-btn {
       padding: 12px 10px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border-soft);
       background: var(--bg-card);
-      color: var(--text-main);
+      color: #e5e7eb;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .mode-btn.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(34, 211, 238, 0.12));
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 16px var(--teal-glow);
+    .mode-btn.tts-active {
+      background: linear-gradient(135deg, #f59e0b, #8b5cf6);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
     }
 
-    /* Section Card */
+    .mode-btn.video-active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #a78bfa;
+      box-shadow: 0 4px 16px var(--purple-glow);
+    }
+
+    /* Card */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
     }
@@ -180,8 +186,8 @@
     .section-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--cyan);
-      margin-bottom: 10px;
+      color: #ffffff;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -195,19 +201,20 @@
     }
 
     .upload-zone {
-      border: 1.5px dashed rgba(34, 211, 238, 0.45);
+      border: 1.5px dashed rgba(139, 92, 246, 0.55);
       background: var(--bg-input);
       border-radius: 14px;
       padding: 16px;
       text-align: center;
       cursor: pointer;
       margin-bottom: 10px;
+      display: block;
     }
 
     .upload-zone-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--cyan);
+      color: #c4b5fd;
       margin-bottom: 4px;
     }
 
@@ -221,14 +228,13 @@
       align-items: center;
       gap: 8px;
       font-size: 12.5px;
-      color: var(--text-main);
+      color: #d1d5db;
       margin-top: 8px;
     }
 
-    /* Progress Box */
     .progress-box {
       background: var(--bg-input);
-      border: 1px solid rgba(34, 211, 238, 0.28);
+      border: 1px solid rgba(139, 92, 246, 0.35);
       border-radius: 12px;
       padding: 12px;
       margin-top: 10px;
@@ -237,7 +243,7 @@
 
     .progress-label {
       font-size: 12.5px;
-      color: var(--cyan);
+      color: #e9d5ff;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -246,7 +252,7 @@
     .progress-track {
       width: 100%;
       height: 8px;
-      background: #13233a;
+      background: #242736;
       border-radius: 99px;
       overflow: hidden;
     }
@@ -254,27 +260,26 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--teal), var(--cyan));
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
       transition: width 0.25s ease;
     }
 
-    /* Video Preview Stage */
+    /* Stage */
     .stage-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #04080f;
+      background: #0c0e14;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      border: 1px solid var(--border-soft);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .stage-box video,
-    .stage-placeholder-img {
+    .stage-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -286,8 +291,8 @@
       top: 58%;
       width: 76%;
       height: 22%;
-      border: 1.5px solid var(--cyan);
-      background: rgba(6, 182, 212, 0.22);
+      border: 1.5px solid #a78bfa;
+      background: rgba(139, 92, 246, 0.25);
       backdrop-filter: blur(8px);
       border-radius: 8px;
       display: none;
@@ -295,7 +300,7 @@
       justify-content: center;
       font-size: 11px;
       font-weight: 700;
-      color: #e0faff;
+      color: #ffffff;
       cursor: move;
       user-select: none;
       touch-action: none;
@@ -303,7 +308,7 @@
 
     .cover-overlay.cover-solid {
       backdrop-filter: none;
-      background: #060b14;
+      background: #111218;
     }
 
     .resize-handle {
@@ -313,14 +318,14 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: var(--cyan);
-      border: 2px solid #060b14;
+      background: #a78bfa;
+      border: 2px solid #111218;
       cursor: nwse-resize;
     }
 
     .sub-preview-box {
-      background: #050a12;
-      border: 1px solid rgba(34, 211, 238, 0.22);
+      background: #10121a;
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 14px 12px;
       text-align: center;
@@ -346,12 +351,16 @@
       color: var(--text-muted);
     }
 
-    /* Option Pill Grids */
     .sub-label {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-main);
+      color: #e5e7eb;
       margin: 10px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .pill-grid-5 {
@@ -381,9 +390,9 @@
     .pill-btn {
       padding: 8px 6px;
       border-radius: 10px;
-      border: 1px solid rgba(34, 211, 238, 0.2);
+      border: 1px solid var(--border-soft);
       background: var(--bg-input);
-      color: var(--text-main);
+      color: #e5e7eb;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
@@ -391,12 +400,11 @@
     }
 
     .pill-btn.active {
-      border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.18);
-      color: var(--cyan);
+      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.24);
+      color: #ffffff;
     }
 
-    /* Style Preset Pills */
     .style-pill {
       padding: 9px 8px;
       border-radius: 10px;
@@ -404,18 +412,17 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      border: 1.5px solid transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
     }
 
     .style-pill.selected {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px var(--teal-glow);
+      border-color: #c4b5fd;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
     }
 
-    /* Segment Cards */
     .segment-item {
       background: var(--bg-input);
-      border: 1px solid rgba(34, 211, 238, 0.16);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 8px;
@@ -424,7 +431,7 @@
     .segment-time {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--cyan);
+      color: #a78bfa;
       margin-bottom: 4px;
     }
 
@@ -436,8 +443,8 @@
 
     textarea, input[type="text"] {
       width: 100%;
-      background: #050b14;
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: #0e1017;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       padding: 9px 10px;
       color: var(--text-main);
@@ -446,10 +453,9 @@
     }
 
     textarea:focus, input[type="text"]:focus {
-      border-color: var(--cyan);
+      border-color: var(--purple);
     }
 
-    /* Voice Cards */
     .voice-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -458,7 +464,7 @@
 
     .voice-card {
       background: var(--bg-input);
-      border: 1.5px solid rgba(34, 211, 238, 0.18);
+      border: 1.5px solid var(--border-soft);
       border-radius: 12px;
       padding: 10px;
       cursor: pointer;
@@ -469,14 +475,14 @@
     }
 
     .voice-card.active {
-      border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.18);
     }
 
     .voice-name {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-main);
+      color: #ffffff;
       line-height: 1.35;
     }
 
@@ -487,30 +493,43 @@
     }
 
     .play-circle {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #05111d;
+      background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+      color: #ffffff;
       font-weight: 800;
       font-size: 11px;
       cursor: pointer;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Primary Buttons */
+    .preview-audio-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: rgba(139, 92, 246, 0.2);
+      color: #e9d5ff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 13px 16px;
       border: none;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #04101c;
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      color: #ffffff;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 0 18px var(--teal-glow);
+      box-shadow: 0 4px 18px var(--purple-glow);
       margin-top: 8px;
     }
 
@@ -518,9 +537,9 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      background: rgba(34, 211, 238, 0.1);
-      color: var(--cyan);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: rgba(139, 92, 246, 0.14);
+      color: #e9d5ff;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -533,17 +552,16 @@
       align-items: center;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--mint);
       margin: 8px 0;
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(8, 15, 28, 0.96);
+      background: #14161f;
       border-top: 1px solid var(--border-soft);
       display: flex;
       justify-content: space-around;
@@ -566,7 +584,7 @@
     }
 
     .nav-item.active {
-      color: var(--cyan);
+      color: #a78bfa;
     }
 
     .page-view { display: none; }
@@ -574,7 +592,7 @@
 
     .pkg-box {
       background: var(--bg-input);
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
@@ -598,7 +616,7 @@
           <div class="brand-sub" id="greetingText">Hi, K S P</div>
         </div>
       </div>
-      <div class="credit-pill" id="headerCredits">20.00 Credits</div>
+      <div class="points-pill" id="headerPoints">● 20 points</div>
     </div>
 
     <!-- STUDIO TAB -->
@@ -612,7 +630,7 @@
       <!-- Mode Switch -->
       <div class="mode-tabs">
         <button class="mode-btn" id="tabTts" onclick="switchMode('tts')">စာ → အသံ</button>
-        <button class="mode-btn active" id="tabVideo" onclick="switchMode('video')">Video → မြန်မာအသံ</button>
+        <button class="mode-btn video-active" id="tabVideo" onclick="switchMode('video')">🎬 Video → မြန်မာအသံ</button>
       </div>
 
       <!-- TTS MODE -->
@@ -634,14 +652,14 @@
       <div id="section-video">
         <div class="card">
           <div class="section-title">
-            <span>Video → မြန်မာအသံ</span>
+            <span>🎬 Video → မြန်မာအသံ</span>
           </div>
           <p class="hint-text">
             English • 中文 • 한국어 • ထိုင်း စတဲ့ ဘာသာစကားနဲ့ video ကို တင်လိုက်ပါ။ AI က နားထောင်ပြီး မြန်မာ ဘာသာပြန် အသံနဲ့ စာတန်းကို ထုတ်ပေးပါတယ်။
           </p>
 
           <label class="upload-zone" for="videoFileInput">
-            <div class="upload-zone-title">Video တင်ရန် နှိပ်ပါ</div>
+            <div class="upload-zone-title">🎬 Video တင်ရန် နှိပ်ပါ</div>
             <div class="upload-zone-sub" id="videoFileLabel">အများဆုံး ၅ မိနစ် • MP4 / MOV / MP3</div>
           </label>
           <input type="file" id="videoFileInput" accept="video/*,audio/*" style="display:none" onchange="onVideoSelected(event)" />
@@ -689,7 +707,7 @@
             <video id="previewVideo" controls playsinline style="display:none;"></video>
             <div id="stageFallback" style="text-align:center; color:var(--text-muted); font-size:12px;">
               THROUGH THE STRING<br/>
-              <span style="font-size:11px; color:var(--cyan);">ဗီဒီယိုတင်ပြီးနောက် Box ကို ဆွဲရွှေ့နိုင်ပါသည်</span>
+              <span style="font-size:11px; color:#c4b5fd;">ဗီဒီယိုတင်ပြီးနောက် Box ကို ဆွဲရွှေ့နိုင်ပါသည်</span>
             </div>
             <div class="cover-overlay" id="coverBox">
               <span id="coverBoxLabel">BLUR</span>
@@ -771,7 +789,7 @@
 
           <div class="summary-bar">
             <span id="segmentSummary">6 ကြောင်း</span>
-            <span id="segmentCostSummary">15.3 Credits</span>
+            <span id="segmentCostSummary">15.3 points</span>
           </div>
 
           <button class="btn-primary" onclick="confirmTranscript()">✓ မယ်ပြီး အသံတင်မယ်</button>
@@ -782,7 +800,7 @@
         </div>
       </div>
 
-      <!-- VOICE SELECTION CARD (Shared) -->
+      <!-- VOICE SELECTION CARD -->
       <div class="card">
         <div class="section-title">
           <span>Voice</span>
@@ -797,7 +815,10 @@
         </label>
         <input type="file" id="cloneFileInput" accept="audio/*" style="display:none" onchange="onCloneSelected(event)" />
 
-        <div class="sub-label">အသံ အမြန်နှုန်း: <span id="speedVal">1x</span></div>
+        <div class="sub-label">
+          <span>အသံ အမြန်နှုန်း: <span id="speedVal">1x</span></span>
+          <button class="preview-audio-btn" id="speedPreviewBtn" type="button" onclick="toggleSpeedPreview()">▶ နားထောင်ကြည့်မယ်</button>
+        </div>
         <div class="pill-grid-5" id="speedGroup">
           <button class="pill-btn" data-speed="0.8" onclick="pickSpeed(this)">0.8x</button>
           <button class="pill-btn" data-speed="0.9" onclick="pickSpeed(this)">0.9x</button>
@@ -824,7 +845,7 @@
 
         <div id="resultActionBox" style="display:none; margin-top:12px;">
           <div class="summary-bar">
-            <span id="resultTitle">✓ ပြီးပြီ!</span>
+            <span id="resultTitle">✓ ပြီးပြီ! — 15.3 points</span>
             <span id="resultMeta">HD • 17MB</span>
           </div>
           <button class="btn-primary" onclick="downloadSimulatedVideo()">⬇ HD ဒေါင်း (အရည်အသွေးအပြည့်) ယူမယ်</button>
@@ -902,9 +923,8 @@
       }
     }
 
-    // Wave bars init
     const waveEl = document.getElementById("waveBars");
-    const heights = [22, 38, 18, 44, 28, 48, 20, 36, 42, 16, 34, 46, 24, 30, 40, 22, 35, 18, 42, 26];
+    const heights = [20, 38, 16, 46, 26, 50, 18, 36, 44, 14, 34, 48, 22, 32, 42, 20, 36, 16, 44, 24];
     heights.forEach((h) => {
       const bar = document.createElement("span");
       bar.style.height = h + "px";
@@ -912,16 +932,16 @@
     });
 
     const styles = [
-      { name: "Clean", bg: "#102a43", color: "#e0f7ff" },
-      { name: "Bold Pop", bg: "#083344", color: "#22d3ee" },
-      { name: "Soft Glow", bg: "#0f2942", color: "#67e8f9" },
-      { name: "Box", bg: "#16243b", color: "#ffffff" },
-      { name: "Punch", bg: "#1e1b4b", color: "#f5b942" },
-      { name: "Calm", bg: "#0c2d38", color: "#bae6fd" },
-      { name: "Rounded", bg: "#112840", color: "#5eead4" },
-      { name: "Candy", bg: "#2b1636", color: "#f9a8d4" },
-      { name: "Sunny", bg: "#2e230d", color: "#fde047" },
-      { name: "Night", bg: "#071324", color: "#38bdf8" },
+      { name: "Clean", bg: "#1c2030", color: "#f3f4f6" },
+      { name: "Bold Pop", bg: "#13293d", color: "#38bdf8" },
+      { name: "Soft Glow", bg: "#1a2538", color: "#7dd3fc" },
+      { name: "Box", bg: "#222638", color: "#ffffff" },
+      { name: "Punch", bg: "#4c1d24", color: "#fda4af" },
+      { name: "Calm", bg: "#162b36", color: "#bae6fd" },
+      { name: "Rounded", bg: "#1c2838", color: "#6ee7b7" },
+      { name: "Candy", bg: "#4a1936", color: "#f9a8d4" },
+      { name: "Sunny", bg: "#3b2f13", color: "#fde047" },
+      { name: "Night", bg: "#131b2e", color: "#93c5fd" },
     ];
 
     const styleGrid = document.getElementById("stylePresetGrid");
@@ -944,19 +964,101 @@
     });
 
     const voices = [
-      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", phrase: "မင်္ဂလာပါဗျ။ ဘောလုံးသတင်း အစီအစဉ်မှ ကြိုဆိုပါတယ်။" },
-      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", phrase: "ဒီပွဲက အရမ်းစိတ်လှုပ်ရှားဖို့ ကောင်းပါတယ်ဗျာ။" },
-      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းပါ။" },
-      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ ကြည့်ရအောင်။" },
-      { name: "ဟာသ", sub: "Comedy", phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်ရတယ်။" },
-      { name: "ဟာသ ဇာတ်လမ်း ဇာတ်ဆက်သူ", sub: "Comedy story", phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် တွေ့ဆုံခဲ့ကြတာပေါ့။" },
-      { name: "အမျိုးသမီး", sub: "Ai voice", phrase: "မင်္ဂလာပါရှင်၊ ကျွန်မက Movie Myanmar Ai ပါ။" },
-      { name: "အမျိုးသား", sub: "Ai voice", phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု ဇာတ်လမ်းကို စတင်ပါတော့မယ်။" },
-      { name: "ကလေး", sub: "Ai voice", phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
-      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", phrase: "ဒီနည်းပညာလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
+      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", freq: 145, phrase: "မင်္ဂလာပါဗျ။ ဘောလုံးသတင်း အစီအစဉ်မှ ကြိုဆိုပါတယ်။" },
+      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", freq: 165, phrase: "ဒီပွဲက အရမ်းစိတ်လှုပ်ရှားဖို့ ကောင်းပါတယ်ဗျာ။" },
+      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", freq: 185, phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းပါ။" },
+      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", freq: 155, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ ကြည့်ရအောင်။" },
+      { name: "ဟာသ", sub: "Comedy", freq: 230, phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်ရတယ်။" },
+      { name: "ဟာသ ဇာတ်လမ်း ဇာတ်ဆက်သူ", sub: "Comedy story", freq: 210, phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် တွေ့ဆုံခဲ့ကြတာပေါ့။" },
+      { name: "အမျိုးသမီး", sub: "Ai voice", freq: 255, phrase: "မင်္ဂလာပါရှင်၊ ကျွန်မက Movie Myanmar Ai ပါ။" },
+      { name: "အမျိုးသား", sub: "Ai voice", freq: 135, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု ဇာတ်လမ်းကို စတင်ပါတော့မယ်။" },
+      { name: "ကလေး", sub: "Ai voice", freq: 310, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
+      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", freq: 175, phrase: "ဒီနည်းပညာလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
     ];
 
     let selectedVoiceIdx = 0;
+    let playingVoiceIdx = null;
+    let playingSpeed = false;
+    let audioCtx = null;
+    let playTimer = null;
+    let currentSpeed = 1.0;
+
+    function stopAudioSample() {
+      if (playTimer) {
+        clearTimeout(playTimer);
+        playTimer = null;
+      }
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+        audioCtx = null;
+      }
+      playingVoiceIdx = null;
+      playingSpeed = false;
+      document.querySelectorAll(".play-circle").forEach((b) => (b.textContent = "▶"));
+      document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
+    }
+
+    function playToneSample(baseFreq, speedFactor, onDone) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        if (onDone) onDone();
+        return;
+      }
+      audioCtx = new AudioContextClass();
+      const notes = [1, 1.15, 0.95, 1.22, 1.05, 0.9];
+      const stepMs = Math.max(140, Math.round(280 / speedFactor));
+      let idx = 0;
+
+      function playNextNote() {
+        if (!audioCtx) return;
+        if (idx >= notes.length) {
+          stopAudioSample();
+          if (onDone) onDone();
+          return;
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = baseFreq * notes[idx];
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + stepMs / 1000 - 0.02);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + stepMs / 1000);
+        idx++;
+        playTimer = setTimeout(playNextNote, stepMs);
+      }
+
+      playNextNote();
+    }
+
+    function toggleVoiceSample(idx) {
+      const wasPlayingThis = playingVoiceIdx === idx;
+      stopAudioSample();
+      if (wasPlayingThis) return;
+
+      const v = voices[idx];
+      playingVoiceIdx = idx;
+      const btns = document.querySelectorAll(".play-circle");
+      if (btns[idx]) btns[idx].textContent = "❚❚";
+      document.getElementById("liveSubPreview").textContent = v.phrase;
+
+      playToneSample(v.freq, currentSpeed);
+    }
+
+    function toggleSpeedPreview() {
+      const wasPlaying = playingSpeed;
+      stopAudioSample();
+      if (wasPlaying) return;
+
+      playingSpeed = true;
+      document.getElementById("speedPreviewBtn").textContent = "❚❚ ရပ်မယ်";
+      const v = voices[selectedVoiceIdx];
+      playToneSample(v.freq, currentSpeed);
+    }
+
     const voiceGrid = document.getElementById("voiceGrid");
     voices.forEach((v, i) => {
       const card = document.createElement("div");
@@ -966,7 +1068,7 @@
           <div class="voice-name">${v.name}</div>
           <div class="voice-tag">${v.sub}</div>
         </div>
-        <button class="play-circle" type="button" onclick="event.stopPropagation(); playVoiceSample(${i})">▶</button>
+        <button class="play-circle" type="button" onclick="event.stopPropagation(); toggleVoiceSample(${i})">▶</button>
       `;
       card.onclick = () => {
         document.querySelectorAll(".voice-card").forEach((c) => c.classList.remove("active"));
@@ -975,17 +1077,6 @@
       };
       voiceGrid.appendChild(card);
     });
-
-    function playVoiceSample(idx) {
-      const v = voices[idx];
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(v.phrase);
-        utter.lang = "my-MM";
-        window.speechSynthesis.speak(utter);
-      }
-      document.getElementById("liveSubPreview").textContent = v.phrase;
-    }
 
     const defaultSegments = [
       { time: "0:00 - 0:03", orig: "The man hung the rifle upside down from a tree,", mm: "သူက သေနတ်ကို သစ်ပင်မှာ ဇောက်ထိုး ချိတ်ဆွဲထားပြီး၊" },
@@ -1023,12 +1114,14 @@
     function confirmTranscript() {
       const totalChars = defaultSegments.reduce((sum, s) => sum + s.mm.trim().length, 0);
       const cost = (totalChars * 0.05).toFixed(2);
-      alert(`စာတန်း ${defaultSegments.length} ကြောင်း အတည်ပြုပြီးပါပြီ။\nခန့်မှန်း Credit: ${cost} Cr`);
+      alert(`စာတန်း ${defaultSegments.length} ကြောင်း အတည်ပြုပြီးပါပြီ။\nခန့်မှန်း points: ${cost}`);
     }
 
     function switchMode(mode) {
-      document.getElementById("tabTts").classList.toggle("active", mode === "tts");
-      document.getElementById("tabVideo").classList.toggle("active", mode === "video");
+      const tBtn = document.getElementById("tabTts");
+      const vBtn = document.getElementById("tabVideo");
+      tBtn.className = "mode-btn" + (mode === "tts" ? " tts-active" : "");
+      vBtn.className = "mode-btn" + (mode === "video" ? " video-active" : "");
       document.getElementById("section-tts").style.display = mode === "tts" ? "block" : "none";
       document.getElementById("section-video").style.display = mode === "video" ? "block" : "none";
     }
@@ -1115,7 +1208,6 @@
       }
     }
 
-    // Drag & resize cover box
     const coverBox = document.getElementById("coverBox");
     const stageBox = document.getElementById("videoStage");
     const resizeHandle = document.getElementById("resizeHandle");
@@ -1195,6 +1287,7 @@
     function pickSpeed(btn) {
       btn.parentElement.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      currentSpeed = parseFloat(btn.dataset.speed) || 1.0;
       document.getElementById("speedVal").textContent = btn.dataset.speed + "x";
     }
 
