@@ -570,6 +570,8 @@
     }
 
     .btn-primary {
+      position: relative;
+      z-index: 5;
       width: 100%;
       padding: 13px 16px;
       border: none;
@@ -583,7 +585,13 @@
       margin-top: 8px;
     }
 
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
     .btn-secondary {
+      position: relative;
+      z-index: 5;
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -915,6 +923,14 @@
       margin-top: 8px;
       display: none;
       border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .topup-status-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #6ee7b7;
+      line-height: 1.5;
+      display: none;
     }
 
     /* Earn & Referral Styling */
@@ -1251,7 +1267,7 @@
         </div>
         <p class="hint-text" style="margin-top:8px;">အသံအနိမ့်အမြင့် မပြောင်းပါဘူး။ အမြန်နှုန်းပဲ ပြောင်းပါတယ်။ Video/SRT မှာ စာကြောင်းက သူ့အချိန်ထက် ကျော်နေရင် အလိုအလျောက် ထပ်မြန်ပေးပါတယ်။</p>
 
-        <button class="btn-primary" onclick="startGenerateRecap()">🎬 Recap Video ထုတ်မယ်</button>
+        <button class="btn-primary" type="button" onclick="startGenerateRecap()">🎬 Recap Video ထုတ်မယ်</button>
 
         <div class="progress-box" id="renderProgressBox">
           <div class="section-title" style="font-size:12px; color:#c4b5fd; margin-bottom:6px;">🎬 RECAP VIDEO</div>
@@ -1275,11 +1291,11 @@
           <div class="summary-bar" style="color:#ffffff;">
             <span id="resultTitle">✓ ပြီးပါပြီ • အောက်က ခလုတ်ကို နှိပ်ပါ</span>
           </div>
-          <button class="btn-primary" onclick="downloadSimulatedVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
-          <button class="btn-secondary" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
+          <button class="btn-primary" type="button" onclick="downloadSimulatedVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
+          <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 66</div>
+        <div class="build-tag">build 67</div>
       </div>
     </div>
 
@@ -1392,27 +1408,27 @@
             <div>
               <span class="wallet-provider-badge badge-wave">WavePay</span>
               <div class="wallet-acc-name">အကောင့်နာမည်: <span id="waveName">Kaung San Phyo</span></div>
-              <div class="wallet-acc-phone">ဖုန်း: <span id="wavePhone">09-700000001</span></div>
+              <div class="wallet-acc-phone">ဖုန်း: <span id="wavePhone">09409700002</span></div>
             </div>
-            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09-700000001', 'WavePay ဖုန်းနံပါတ်')">Copy</button>
+            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09409700002', 'WavePay ဖုန်းနံပါတ်')">Copy</button>
           </div>
 
           <div class="wallet-acc-card">
             <div>
               <span class="wallet-provider-badge badge-kbz">KBZPay</span>
               <div class="wallet-acc-name">အကောင့်နာမည်: <span id="kbzName">Kaung San Phyo</span></div>
-              <div class="wallet-acc-phone">ဖုန်း: <span id="kbzPhone">09-700000002</span></div>
+              <div class="wallet-acc-phone">ဖုန်း: <span id="kbzPhone">09409700002</span></div>
             </div>
-            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09-700000002', 'KBZPay ဖုန်းနံပါတ်')">Copy</button>
+            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09409700002', 'KBZPay ဖုန်းနံပါတ်')">Copy</button>
           </div>
 
           <div class="wallet-acc-card">
             <div>
               <span class="wallet-provider-badge badge-uab">UABPay</span>
               <div class="wallet-acc-name">အကောင့်နာမည်: <span id="uabName">Kaung San Phyo</span></div>
-              <div class="wallet-acc-phone">ဖုန်း: <span id="uabPhone">09-700000003</span></div>
+              <div class="wallet-acc-phone">ဖုန်း: <span id="uabPhone">09409700002</span></div>
             </div>
-            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09-700000003', 'UABPay ဖုန်းနံပါတ်')">Copy</button>
+            <button class="copy-mini-btn" type="button" onclick="copyTextValue('09409700002', 'UABPay ဖုန်းနံပါတ်')">Copy</button>
           </div>
 
           <label class="receipt-pick-box" for="receiptFileInput">
@@ -1423,7 +1439,8 @@
           <img id="receiptPreviewImg" class="receipt-preview-img" alt="ပြေစာပုံ နမူနာ" />
         </div>
 
-        <button class="btn-primary" onclick="openBotTopup()">Bot ထဲတွင် ငွေလွှဲပြေစာ ပို့မယ်</button>
+        <button class="btn-primary" id="sendReceiptBotBtn" type="button" onclick="openBotTopup()">Bot ထဲတွင် ငွေလွှဲပြေစာ ပို့မယ်</button>
+        <div class="topup-status-note" id="topupStatusNote"></div>
       </div>
     </div>
 
@@ -1496,7 +1513,7 @@
 
   <!-- Wallet Line-Art Bottom Navigation -->
   <div class="bottom-nav">
-    <button class="nav-item active" id="nav-studio" onclick="switchPage('studio')">
+    <button class="nav-item active" id="nav-studio" type="button" onclick="switchPage('studio')">
       <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" />
         <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
@@ -1504,7 +1521,7 @@
       </svg>
       <span>Studio</span>
     </button>
-    <button class="nav-item" id="nav-plans" onclick="switchPage('plans')">
+    <button class="nav-item" id="nav-plans" type="button" onclick="switchPage('plans')">
       <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 7L14 3L16 7" />
         <path d="M11 7L19 4L20 7" />
@@ -1514,14 +1531,14 @@
       </svg>
       <span>Plans</span>
     </button>
-    <button class="nav-item" id="nav-profile" onclick="switchPage('profile')">
+    <button class="nav-item" id="nav-profile" type="button" onclick="switchPage('profile')">
       <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="8" r="3.5" />
         <path d="M5 20a7 7 0 0 1 14 0" />
       </svg>
       <span>Profile</span>
     </button>
-    <button class="nav-item" id="nav-earn" onclick="switchPage('earn')">
+    <button class="nav-item" id="nav-earn" type="button" onclick="switchPage('earn')">
       <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 4h12l4 5-10 11L2 9l4-5z" />
         <path d="M2 9h20" />
@@ -1537,8 +1554,10 @@
     let refCodeId = "KSP";
 
     if (tg) {
-      tg.ready();
-      tg.expand();
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
       const u = tg.initDataUnsafe?.user;
       if (u?.first_name) {
         document.getElementById("greetingText").textContent = `Hi, ${u.first_name}`;
@@ -2132,19 +2151,33 @@
     }
 
     function sendToTelegramChat() {
-      if (tg) {
-        tg.sendData(JSON.stringify({
-          action: "send_telegram",
-          voice: voices[selectedVoiceIdx].name,
-          duration: Math.round(uploadedVideoDurationSec),
-        }));
+      const msg = `🎬 Recap Video (${voices[selectedVoiceIdx].name})`;
+      if (tg && tg.initData && typeof tg.sendData === "function") {
+        try {
+          tg.sendData(JSON.stringify({
+            action: "send_telegram",
+            voice: voices[selectedVoiceIdx].name,
+            duration: Math.round(uploadedVideoDurationSec),
+          }));
+          return;
+        } catch (_) {}
+      }
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent("https://t.me/" + BOT_USERNAME)}&text=${encodeURIComponent(msg)}`;
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(shareUrl);
       } else {
-        alert("Telegram chat ထဲ ပို့ရန် လုပ်ဆောင်ပြီးပါပြီ။");
+        window.open(shareUrl, "_blank");
       }
     }
 
     let selectedPlanId = "standard";
     let receiptFileName = "";
+
+    const planDetailsMap = {
+      starter: "Starter (10,000 ကျပ် / 10,000 Credit)",
+      standard: "Standard (30,000 ကျပ် / 34,500 Credit)",
+      pro: "Pro (50,000 ကျပ် / 60,000 Credit)",
+    };
 
     function selectPackage(planId) {
       selectedPlanId = planId;
@@ -2180,7 +2213,7 @@
     function shareReferralLink() {
       const shareText = "Movie Myanmar Ai Studio မှာ ဗီဒီယိုတွေကို မြန်မာအသံနဲ့ စာတန်းထိုး အလွယ်တကူ ထုတ်ကြည့်ရအောင် — Credit ဖြည့်သွင်းပြီး အတည်ပြုပြီးတာနဲ့ ဖိတ်ခေါ်သူကို +300 Credit ရရှိစေမယ့် Link ပါ:\n" + referralUrl;
       const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(referralUrl)}&text=${encodeURIComponent(shareText)}`;
-      if (tg && tg.openTelegramLink) {
+      if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(tgShareUrl);
       } else {
         window.open(tgShareUrl, "_blank");
@@ -2195,14 +2228,35 @@
     }
 
     function openBotTopup() {
-      if (tg) {
-        tg.sendData(JSON.stringify({
-          action: "topup_plan",
-          plan: selectedPlanId,
-          receipt: receiptFileName || null,
-        }));
+      const planLabel = planDetailsMap[selectedPlanId] || selectedPlanId;
+      const receiptLabel = receiptFileName ? receiptFileName : "ပြေစာပုံ မရွေးရသေးပါ";
+      const summaryText = `ငွေလွှဲပြေစာ ပို့လိုပါသည်\nPackage: ${planLabel}\nဖုန်းနံပါတ်: 09409700002\nပြေစာဖိုင်: ${receiptLabel}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).catch(() => {});
+      }
+
+      const statusNote = document.getElementById("topupStatusNote");
+      statusNote.style.display = "block";
+      statusNote.textContent = `✓ ${planLabel} (${receiptLabel}) အချက်အလက်ကို ကူးယူပြီး @${BOT_USERNAME} ကို ဖွင့်နေပါသည် — Bot chat ထဲတွင် ပြေစာပုံကို တိုက်ရိုက် ပို့ပေးပါ။`;
+
+      const botUrl = `https://t.me/${BOT_USERNAME}?text=${encodeURIComponent(summaryText)}`;
+
+      if (tg && tg.initData && typeof tg.sendData === "function") {
+        try {
+          tg.sendData(JSON.stringify({
+            action: "topup_plan",
+            plan: selectedPlanId,
+            phone: "09409700002",
+            receipt: receiptFileName || null,
+          }));
+        } catch (_) {}
+      }
+
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(botUrl);
       } else {
-        window.open(`https://t.me/${BOT_USERNAME}`, "_blank");
+        window.open(botUrl, "_blank");
       }
     }
   </script>
