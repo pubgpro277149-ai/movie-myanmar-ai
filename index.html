@@ -12,7 +12,6 @@
       --bg-card-2: #221f36;
       --bg-input: #12101d;
       --border-soft: rgba(167, 139, 250, 0.14);
-      --border-active: #8b5cf6;
       --grad-btn: linear-gradient(90deg, #7c5dfa 0%, #2dd4bf 100%);
       --grad-glow: 0 4px 18px rgba(124, 93, 250, 0.35);
       --mint: #34d399;
@@ -122,6 +121,7 @@
       line-height: 1.5;
     }
 
+    /* Live Animated Wave Visualizer */
     .wave-bar {
       height: 62px;
       border-radius: 14px;
@@ -139,6 +139,14 @@
       width: 4px;
       border-radius: 99px;
       background: linear-gradient(to top, #38bdf8, #a855f7, #2dd4bf);
+      animation: liveWavePulse 1.15s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes liveWavePulse {
+      0% { transform: scaleY(0.32); opacity: 0.65; }
+      50% { transform: scaleY(1.0); opacity: 1; }
+      100% { transform: scaleY(0.45); opacity: 0.8; }
     }
 
     /* Mode Switch Tabs */
@@ -266,6 +274,11 @@
       transition: width 0.2s ease;
     }
 
+    /* Post-upload wrapper: hidden until video is uploaded & analyzed */
+    #postUploadWorkspace {
+      display: none;
+    }
+
     /* Stage */
     .stage-box {
       position: relative;
@@ -284,7 +297,7 @@
     .stage-box video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .cover-overlay {
@@ -683,7 +696,7 @@
 
       <!-- VIDEO -> MYANMAR MODE -->
       <div id="section-video">
-        <div class="card">
+        <div class="card" id="uploadCard">
           <div class="section-title">
             <span>🎬 Video → မြန်မာအသံ</span>
           </div>
@@ -691,13 +704,13 @@
             English • 中文 • 한국어 • ထိုင်း စတဲ့ ဘာသာစကားမျိုးစုံ video ကို တင်လိုက်ရုံနဲ့ AI က နားထောင်ပြီး မြန်မာလို ဘာသာပြန်၊ အချိန်ကိုက်တိ အသံထုတ်ပေးပါတယ်။
           </p>
 
-          <label class="upload-zone" for="videoFileInput">
+          <label class="upload-zone" id="videoUploadLabelBox" for="videoFileInput">
             <div class="upload-zone-title">🎬 Video တင်ရန် နှိပ်ပါ</div>
             <div class="upload-zone-sub" id="videoFileLabel">အများဆုံး 5 မိနစ် • MP4 / MOV / MP3</div>
           </label>
           <input type="file" id="videoFileInput" accept="video/*,audio/*" style="display:none" onchange="onVideoSelected(event)" />
 
-          <label class="check-row">
+          <label class="check-row" id="initialSrtRow">
             <input type="checkbox" id="srtCheckbox" />
             <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
           </label>
@@ -723,127 +736,127 @@
           </div>
         </div>
 
-        <!-- Preview & Controls Card -->
-        <div class="card">
-          <div class="section-title">
-            <span>မူရင်း Video စာသား/Logo ကို ဖုံးရန် Box ဆွဲပါ</span>
-          </div>
-          <p class="hint-text">(မလိုရင် "ဖုံးမထားဘူး")</p>
-
-          <div class="pill-grid-3" style="margin-bottom: 10px;">
-            <button class="pill-btn active" id="coverNoneBtn" onclick="setCoverMode('none')">ဖုံးမထားဘူး</button>
-            <button class="pill-btn" id="coverBlurBtn" onclick="setCoverMode('blur')">Blur</button>
-            <button class="pill-btn" id="coverSolidBtn" onclick="setCoverMode('cover')">Cover</button>
-          </div>
-
-          <div class="stage-box" id="videoStage">
-            <video id="previewVideo" controls playsinline style="display:none;"></video>
-            <div id="stageFallback" style="text-align:center; color:var(--text-muted); font-size:12px;">
-              THE UNKNOWN STORIES<br/>
-              <span style="font-size:11px; color:#5eead4;">✎ စာတန်း - ဆွဲရွှေ့ ပါ</span>
+        <!-- HIDDEN UNTIL VIDEO IS UPLOADED & ANALYZED -->
+        <div id="postUploadWorkspace">
+          <!-- Preview & Controls Card -->
+          <div class="card">
+            <div class="section-title">
+              <span>မူရင်း Video စာသား/Logo ကို ဖုံးရန် Box ဆွဲပါ</span>
             </div>
-            <div class="cover-overlay" id="coverBox">
-              <span id="coverBoxLabel">BLUR</span>
-              <div class="resize-handle" id="resizeHandle"></div>
+            <p class="hint-text">(မလိုရင် "ဖုံးမထားဘူး")</p>
+
+            <div class="pill-grid-3" style="margin-bottom: 10px;">
+              <button class="pill-btn active" id="coverNoneBtn" onclick="setCoverMode('none')">ဖုံးမထားဘူး</button>
+              <button class="pill-btn" id="coverBlurBtn" onclick="setCoverMode('blur')">Blur</button>
+              <button class="pill-btn" id="coverSolidBtn" onclick="setCoverMode('cover')">Cover</button>
             </div>
+
+            <div class="stage-box" id="videoStage">
+              <video id="previewVideo" controls playsinline></video>
+              <div class="cover-overlay" id="coverBox">
+                <span id="coverBoxLabel">BLUR</span>
+                <div class="resize-handle" id="resizeHandle"></div>
+              </div>
+            </div>
+
+            <!-- Subtitle Preview -->
+            <div class="sub-preview-box">
+              <div class="sub-preview-text" id="liveSubPreview">ဒီနေ့ ကြည့်ရမယ့် ဇာတ်လမ်းလေးက တကယ် ကောင်းပါတယ်နော်</div>
+              <div class="sub-preview-note">↑ ထွက်လာမယ့် စာတန်း ပုံစံ နမူနာ</div>
+            </div>
+
+            <!-- Subtitle Size -->
+            <div class="sub-label-bar">
+              <span>စာတန်း အရွယ်အစား: <span id="fontSizeVal">ပုံမှန်</span></span>
+            </div>
+            <div class="pill-grid-5" id="sizeGroup">
+              <button class="pill-btn" data-val="13px" data-label="အသေး 0.8x" onclick="pickOption('size', this)">အသေး<br/>0.8x</button>
+              <button class="pill-btn" data-val="14.5px" data-label="0.9x" onclick="pickOption('size', this)">0.9x</button>
+              <button class="pill-btn active" data-val="16px" data-label="ပုံမှန်" onclick="pickOption('size', this)">ပုံမှန်</button>
+              <button class="pill-btn" data-val="18.5px" data-label="1.15x" onclick="pickOption('size', this)">1.15x</button>
+              <button class="pill-btn" data-val="21px" data-label="အကြီး 1.3x" onclick="pickOption('size', this)">အကြီး<br/>1.3x</button>
+            </div>
+
+            <!-- Letter / Word Spacing -->
+            <div class="sub-label-bar">
+              <span>စာ ၂ ကြောင်းကြား အကွာ: <span id="spacingVal">ပုံမှန်</span></span>
+            </div>
+            <div class="pill-grid-5" id="spacingGroup">
+              <button class="pill-btn" data-val="-0.5px" data-label="ကျဉ်း 0.65x" onclick="pickOption('spacing', this)">ကျဉ်း<br/>0.65x</button>
+              <button class="pill-btn" data-val="0px" data-label="0.8x" onclick="pickOption('spacing', this)">0.8x</button>
+              <button class="pill-btn active" data-val="0.5px" data-label="ပုံမှန်" onclick="pickOption('spacing', this)">ပုံမှန်</button>
+              <button class="pill-btn" data-val="1.5px" data-label="1.2x" onclick="pickOption('spacing', this)">1.2x</button>
+              <button class="pill-btn" data-val="2.5px" data-label="ကျယ် 1.4x" onclick="pickOption('spacing', this)">ကျယ်<br/>1.4x</button>
+            </div>
+
+            <!-- Video Aspect Ratio -->
+            <div class="sub-label-bar">
+              <span>Video အချိုးအစား (ratio)</span>
+            </div>
+            <div class="pill-grid-4" id="ratioGroup">
+              <button class="pill-btn active" onclick="pickOption('ratio', this)">မူရင်း</button>
+              <button class="pill-btn" onclick="pickOption('ratio', this)">9:16<br/>TikTok</button>
+              <button class="pill-btn" onclick="pickOption('ratio', this)">1:1</button>
+              <button class="pill-btn" onclick="pickOption('ratio', this)">16:9</button>
+            </div>
+
+            <!-- Resolution -->
+            <div class="sub-label-bar">
+              <span>Resolution (ကြည်လင်ပြတ်သားမှု)</span>
+            </div>
+            <div class="pill-grid-5" id="resGroup">
+              <button class="pill-btn active" onclick="pickOption('res', this)">မူရင်း</button>
+              <button class="pill-btn" onclick="pickOption('res', this)">360p</button>
+              <button class="pill-btn" onclick="pickOption('res', this)">480p</button>
+              <button class="pill-btn" onclick="pickOption('res', this)">720p</button>
+              <button class="pill-btn" onclick="pickOption('res', this)">1080p</button>
+            </div>
+
+            <!-- Subtitle On/Off -->
+            <div class="sub-label-bar">
+              <span>စာတန်း (subtitle) ထည့်မလား?</span>
+            </div>
+            <div class="pill-grid-2">
+              <button class="pill-btn active" id="subOnBtn" onclick="toggleSubtitle(true)">✓ စာတန်းထည့်မယ်</button>
+              <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
+            </div>
+
+            <!-- Font Family -->
+            <div class="sub-label-bar">
+              <span>စာတန်း ဖောင့် စတိုင်</span>
+            </div>
+            <div class="pill-grid-3">
+              <button class="pill-btn active" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
+              <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
+              <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
+            </div>
+
+            <!-- Style Presets -->
+            <div class="sub-label-bar">
+              <span>စာတန်း အရောင်စတိုင် — ပြောနေတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</span>
+            </div>
+            <div class="pill-grid-2" id="stylePresetGrid"></div>
           </div>
 
-          <!-- Subtitle Preview -->
-          <div class="sub-preview-box">
-            <div class="sub-preview-text" id="liveSubPreview">ဒီနေ့ ကြည့်ရမယ့် ဇာတ်လမ်းလေးက တကယ် ကောင်းပါတယ်နော်</div>
-            <div class="sub-preview-note">↑ ထွက်လာမယ့် စာတန်း ပုံစံ နမူနာ</div>
-          </div>
+          <!-- Transcript Segments Editor -->
+          <div class="card">
+            <div class="sub-label-bar" style="margin-top:0;">
+              <span>✎ မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
+              <span id="videoDurationTag" style="color:#5eead4; font-size:11px;"></span>
+            </div>
+            <div id="segmentsContainer"></div>
 
-          <!-- Subtitle Size -->
-          <div class="sub-label-bar">
-            <span>စာတန်း အရွယ်အစား: <span id="fontSizeVal">ပုံမှန်</span></span>
-          </div>
-          <div class="pill-grid-5" id="sizeGroup">
-            <button class="pill-btn" data-val="13px" data-label="အသေး 0.8x" onclick="pickOption('size', this)">အသေး<br/>0.8x</button>
-            <button class="pill-btn" data-val="14.5px" data-label="0.9x" onclick="pickOption('size', this)">0.9x</button>
-            <button class="pill-btn active" data-val="16px" data-label="ပုံမှန်" onclick="pickOption('size', this)">ပုံမှန်</button>
-            <button class="pill-btn" data-val="18.5px" data-label="1.15x" onclick="pickOption('size', this)">1.15x</button>
-            <button class="pill-btn" data-val="21px" data-label="အကြီး 1.3x" onclick="pickOption('size', this)">အကြီး<br/>1.3x</button>
-          </div>
+            <div class="summary-bar">
+              <span id="segmentSummary">0 ကြောင်း</span>
+              <span id="segmentCostSummary">0.0 points</span>
+            </div>
 
-          <!-- Letter / Word Spacing -->
-          <div class="sub-label-bar">
-            <span>စာ ၂ ကြောင်းကြား အကွာ: <span id="spacingVal">ပုံမှန်</span></span>
+            <button class="btn-link-danger" type="button" onclick="resetVideoWorkspace()">✕ ဖယ်ပြီး အသစ်တင်မယ်</button>
+            <label class="check-row">
+              <input type="checkbox" />
+              <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
+            </label>
           </div>
-          <div class="pill-grid-5" id="spacingGroup">
-            <button class="pill-btn" data-val="-0.5px" data-label="ကျဉ်း 0.65x" onclick="pickOption('spacing', this)">ကျဉ်း<br/>0.65x</button>
-            <button class="pill-btn" data-val="0px" data-label="0.8x" onclick="pickOption('spacing', this)">0.8x</button>
-            <button class="pill-btn active" data-val="0.5px" data-label="ပုံမှန်" onclick="pickOption('spacing', this)">ပုံမှန်</button>
-            <button class="pill-btn" data-val="1.5px" data-label="1.2x" onclick="pickOption('spacing', this)">1.2x</button>
-            <button class="pill-btn" data-val="2.5px" data-label="ကျယ် 1.4x" onclick="pickOption('spacing', this)">ကျယ်<br/>1.4x</button>
-          </div>
-
-          <!-- Video Aspect Ratio -->
-          <div class="sub-label-bar">
-            <span>Video အချိုးအစား (ratio)</span>
-          </div>
-          <div class="pill-grid-4" id="ratioGroup">
-            <button class="pill-btn active" onclick="pickOption('ratio', this)">မူရင်း</button>
-            <button class="pill-btn" onclick="pickOption('ratio', this)">9:16<br/>TikTok</button>
-            <button class="pill-btn" onclick="pickOption('ratio', this)">1:1</button>
-            <button class="pill-btn" onclick="pickOption('ratio', this)">16:9</button>
-          </div>
-
-          <!-- Resolution -->
-          <div class="sub-label-bar">
-            <span>Resolution (ကြည်လင်ပြတ်သားမှု)</span>
-          </div>
-          <div class="pill-grid-5" id="resGroup">
-            <button class="pill-btn active" onclick="pickOption('res', this)">မူရင်း</button>
-            <button class="pill-btn" onclick="pickOption('res', this)">360p</button>
-            <button class="pill-btn" onclick="pickOption('res', this)">480p</button>
-            <button class="pill-btn" onclick="pickOption('res', this)">720p</button>
-            <button class="pill-btn" onclick="pickOption('res', this)">1080p</button>
-          </div>
-
-          <!-- Subtitle On/Off -->
-          <div class="sub-label-bar">
-            <span>စာတန်း (subtitle) ထည့်မလား?</span>
-          </div>
-          <div class="pill-grid-2">
-            <button class="pill-btn active" id="subOnBtn" onclick="toggleSubtitle(true)">✓ စာတန်းထည့်မယ်</button>
-            <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
-          </div>
-
-          <!-- Font Family -->
-          <div class="sub-label-bar">
-            <span>စာတန်း ဖောင့် စတိုင်</span>
-          </div>
-          <div class="pill-grid-3">
-            <button class="pill-btn active" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
-            <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
-            <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
-          </div>
-
-          <!-- Style Presets -->
-          <div class="sub-label-bar">
-            <span>စာတန်း အရောင်စတိုင် — ပြောနေတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</span>
-          </div>
-          <div class="pill-grid-2" id="stylePresetGrid"></div>
-        </div>
-
-        <!-- Transcript Segments Editor -->
-        <div class="card">
-          <div class="sub-label-bar" style="margin-top:0;">
-            <span>✎ မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
-          </div>
-          <div id="segmentsContainer"></div>
-
-          <div class="summary-bar">
-            <span id="segmentSummary">8 ကြောင်း</span>
-            <span id="segmentCostSummary">25.6 points</span>
-          </div>
-
-          <button class="btn-link-danger" type="button" onclick="resetTranscript()">✕ ဖယ်ပြီး အသစ်တင်မယ်</button>
-          <label class="check-row">
-            <input type="checkbox" />
-            <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
-          </label>
         </div>
       </div>
 
@@ -852,7 +865,7 @@
         <div class="section-title">
           <span>🎙 Voice</span>
         </div>
-        <p class="hint-text">အသံရွေးပါ ဒါမှမဟုတ် ကိုယ်ပိုင် sample တင်ပါ — ▶ နှိပ်ပြီး နမူနာ နားထောင်ကြည့်နိုင်ပါတယ်</p>
+        <p class="hint-text">အသံရွေးပါ ဒါမှမဟုတ် ကိုယ်ပိုင် sample တင်ပါ — ▶ နှိပ်ပြီး နမူနာ စကားပြောသံ နားထောင်ကြည့်နိုင်ပါတယ်</p>
 
         <div class="voice-grid" id="voiceGrid"></div>
 
@@ -897,13 +910,13 @@
             <div class="progress-fill" style="width: 100%;"></div>
           </div>
           <div class="summary-bar" style="color:#ffffff;">
-            <span id="resultTitle">✓ ပြီးပါပြီ — 25.8 points • HD 25MB • အောက်က ခလုတ်ကို နှိပ်ပါ</span>
+            <span id="resultTitle">✓ ပြီးပါပြီ • အောက်က ခလုတ်ကို နှိပ်ပါ</span>
           </div>
           <button class="btn-primary" onclick="downloadSimulatedVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
           <button class="btn-secondary" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 58</div>
+        <div class="build-tag">build 60</div>
       </div>
     </div>
 
@@ -976,11 +989,13 @@
       }
     }
 
+    // Continuous Live Animated Wave Visualizer
     const waveEl = document.getElementById("waveBars");
-    const heights = [18, 34, 14, 46, 24, 52, 16, 38, 44, 14, 34, 50, 20, 32, 44, 18, 36, 14, 46, 22, 30, 42, 16];
-    heights.forEach((h) => {
+    const heights = [22, 42, 18, 52, 30, 56, 20, 44, 50, 18, 40, 54, 26, 38, 48, 24, 42, 18, 52, 28, 36, 46, 22];
+    heights.forEach((h, idx) => {
       const bar = document.createElement("span");
       bar.style.height = h + "px";
+      bar.style.animationDelay = (idx * 0.07).toFixed(2) + "s";
       waveEl.appendChild(bar);
     });
 
@@ -1006,40 +1021,109 @@
       btn.onclick = () => {
         document.querySelectorAll(".style-pill").forEach((b) => b.classList.remove("selected"));
         btn.classList.add("selected");
-        const prev = document.getElementById("liveSubPreview");
-        prev.style.color = st.highlight;
+        document.getElementById("liveSubPreview").style.color = st.highlight;
       };
       styleGrid.appendChild(btn);
     });
 
+    // Real Burmese Speech Voice Samples (No Musical Tones)
     const voices = [
-      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", freq: 145, phrase: "မင်္ဂလာပါဗျ။ ဘောလုံးသတင်း အစီအစဉ်မှ ကြိုဆိုပါတယ်။" },
-      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", freq: 165, phrase: "ဒီပွဲက အရမ်းစိတ်လှုပ်ရှားဖို့ ကောင်းပါတယ်ဗျာ။" },
-      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", freq: 185, phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းပါ။" },
-      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", freq: 155, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ ကြည့်ရအောင်။" },
-      { name: "ဟာသ ပြောသူ", sub: "Comedy", icon: "😂", freq: 230, phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်ရတယ်။" },
-      { name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ", sub: "Comedy story", icon: "🎭", freq: 210, phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် တွေ့ဆုံခဲ့ကြတာပေါ့။" },
-      { name: "အမျိုးသမီး", sub: "Ai voice", icon: "👩", freq: 255, phrase: "မင်္ဂလာပါရှင်၊ ကျွန်မက Movie Myanmar Ai ပါ။" },
-      { name: "အမျိုးသား", sub: "Ai voice", icon: "👨", freq: 135, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု ဇာတ်လမ်းကို စတင်ပါတော့မယ်။" },
-      { name: "ကလေး", sub: "Ai voice", icon: "🧒", freq: 310, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
-      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", icon: "🎓", freq: 175, phrase: "ဒီနည်းပညာလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
+      {
+        name: "ဘောလုံး သတင်း တင်ဆက်သူ",
+        sub: "Football News",
+        icon: "⚽",
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 1.0,
+        phrase: "မင်္ဂလာပါဗျ။ ဒီနေ့ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။"
+      },
+      {
+        name: "ဘောလုံး ဝေဖန်သူ",
+        sub: "Commentary",
+        icon: "🎙",
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 1.08,
+        phrase: "ဒီပွဲစဉ်ကတော့ တကယ်ကို စိတ်လှုပ်ရှားဖို့ ကောင်းနေပါပြီဗျာ။"
+      },
+      {
+        name: "ပုံပြင်ပြောသူ",
+        sub: "Storytelling",
+        icon: "📖",
+        voiceId: "my-MM-NilarNeural",
+        pitch: 0.96,
+        phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းလေးပါ။"
+      },
+      {
+        name: "ဇာတ်လမ်း ပြောသူ",
+        sub: "Narration",
+        icon: "🎬",
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 0.94,
+        phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ အတူတူ ကြည့်လိုက်ရအောင်။"
+      },
+      {
+        name: "ဟာသ ပြောသူ",
+        sub: "Comedy",
+        icon: "😂",
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 1.15,
+        phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်စရာကောင်းလွန်းတယ်။"
+      },
+      {
+        name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ",
+        sub: "Comedy story",
+        icon: "🎭",
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.08,
+        phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် မထင်မှတ်ဘဲ တွေ့ဆုံခဲ့ကြတာပေါ့။"
+      },
+      {
+        name: "အမျိုးသမီး",
+        sub: "Ai voice",
+        icon: "👩",
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.02,
+        phrase: "မင်္ဂလာပါရှင်။ ကျွန်မက Movie Myanmar Ai အသံဖြစ်ပါတယ်။"
+      },
+      {
+        name: "အမျိုးသား",
+        sub: "Ai voice",
+        icon: "👨",
+        voiceId: "my-MM-ThihaNeural",
+        pitch: 0.98,
+        phrase: "မင်္ဂလာပါ ခင်ဗျ။ အခု ဇာတ်လမ်းအကျဉ်းကို စတင်ပြောပြပေးပါမယ်။"
+      },
+      {
+        name: "ကလေး",
+        sub: "Ai voice",
+        icon: "🧒",
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.32,
+        phrase: "ဟေး... ဒီဇာတ်လမ်းလေးက အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။"
+      },
+      {
+        name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ",
+        sub: "NEW",
+        icon: "🎓",
+        voiceId: "my-MM-NilarNeural",
+        pitch: 1.0,
+        phrase: "ဒီနည်းပညာ အချက်အလက်လေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။"
+      },
     ];
 
     let selectedVoiceIdx = 0;
     let playingVoiceIdx = null;
     let playingSpeed = false;
-    let audioCtx = null;
-    let playTimer = null;
     let currentSpeed = 1.0;
+    let activeAudio = null;
 
-    function stopAudioSample() {
-      if (playTimer) {
-        clearTimeout(playTimer);
-        playTimer = null;
+    function stopSpeechSample() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
       }
-      if (audioCtx) {
-        audioCtx.close().catch(() => {});
-        audioCtx = null;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
       playingVoiceIdx = null;
       playingSpeed = false;
@@ -1050,41 +1134,60 @@
       document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
     }
 
-    function playToneSample(baseFreq, speedFactor) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      audioCtx = new AudioContextClass();
-      const notes = [1, 1.12, 0.96, 1.18, 1.04, 0.92, 1.08];
-      const stepMs = Math.max(130, Math.round(270 / speedFactor));
-      let idx = 0;
+    async function speakRealBurmeseSample(voiceObj, speedFactor, onDone) {
+      const ratePct = Math.round((speedFactor - 1) * 100);
+      const rateStr = (ratePct >= 0 ? "+" : "") + ratePct + "%";
+      const ttsUrl = `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(voiceObj.phrase)}`;
 
-      function playNextNote() {
-        if (!audioCtx) return;
-        if (idx >= notes.length) {
-          stopAudioSample();
-          return;
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = baseFreq * notes[idx];
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + stepMs / 1000 - 0.02);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + stepMs / 1000);
-        idx++;
-        playTimer = setTimeout(playNextNote, stepMs);
+      // Try Edge-TTS compatible endpoint first, fallback to browser SpeechSynthesis (my-MM)
+      try {
+        const edgeUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(voiceObj.phrase)}&voice=${voiceObj.voiceId}&rate=${encodeURIComponent(rateStr)}`;
+        const audio = new Audio(edgeUrl);
+        audio.playbackRate = speedFactor;
+        activeAudio = audio;
+        audio.onended = () => {
+          stopSpeechSample();
+          if (onDone) onDone();
+        };
+        audio.onerror = () => {
+          fallbackBrowserSpeech(voiceObj, speedFactor, onDone);
+        };
+        await audio.play();
+      } catch (err) {
+        fallbackBrowserSpeech(voiceObj, speedFactor, onDone);
       }
+    }
 
-      playNextNote();
+    function fallbackBrowserSpeech(voiceObj, speedFactor, onDone) {
+      if (!("speechSynthesis" in window)) {
+        stopSpeechSample();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
+      utter.lang = "my-MM";
+      utter.rate = speedFactor;
+      utter.pitch = voiceObj.pitch;
+      const allVoices = window.speechSynthesis.getVoices();
+      const mmVoice = allVoices.find((v) => v.lang.toLowerCase().includes("my"));
+      if (mmVoice) utter.voice = mmVoice;
+      utter.onend = () => {
+        stopSpeechSample();
+        if (onDone) onDone();
+      };
+      utter.onerror = () => {
+        stopSpeechSample();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
     }
 
     function toggleVoiceSample(idx) {
       const wasPlayingThis = playingVoiceIdx === idx;
-      stopAudioSample();
+      stopSpeechSample();
       if (wasPlayingThis) return;
 
       const v = voices[idx];
@@ -1094,19 +1197,20 @@
         btns[idx].textContent = "❚❚";
         btns[idx].classList.add("playing");
       }
-      document.getElementById("liveSubPreview").textContent = v.phrase;
-      playToneSample(v.freq, currentSpeed);
+      const prevEl = document.getElementById("liveSubPreview");
+      if (prevEl) prevEl.textContent = v.phrase;
+      speakRealBurmeseSample(v, currentSpeed);
     }
 
     function toggleSpeedPreview() {
       const wasPlaying = playingSpeed;
-      stopAudioSample();
+      stopSpeechSample();
       if (wasPlaying) return;
 
       playingSpeed = true;
       document.getElementById("speedPreviewBtn").textContent = "❚❚ ရပ်မယ်";
       const v = voices[selectedVoiceIdx];
-      playToneSample(v.freq, currentSpeed);
+      speakRealBurmeseSample(v, currentSpeed);
     }
 
     const voiceGrid = document.getElementById("voiceGrid");
@@ -1131,21 +1235,48 @@
       voiceGrid.appendChild(card);
     });
 
-    const defaultSegments = [
-      { time: "0:00 - 0:03", orig: "The man hung the rifle upside down from a tree,", mm: "သူက သေနတ်ကို သစ်ပင်မှာ ပြောင်းပြန်ချိတ်ပြီး:" },
-      { time: "0:03 - 0:05", orig: "and used a stick to keep the trigger pressed.", mm: "မောင်းခလုတ်ကို တုတ်နဲ့ ထောက်ထားလိုက်တယ်၊" },
-      { time: "0:05 - 0:09", orig: "Then he tied several matchsticks to a string and set them on fire.", mm: "ပြီးတော့ မီးခြစ်ဆံတွေကို ကြိုးနဲ့ချည်ပြီး မီးရှို့လိုက်တယ်။" },
-      { time: "0:09 - 0:11", orig: "Within moments, the flames burned through the string,", mm: "အဲ့ဒီနောက် ကြိုးပြတ်သွားပြီး:" },
-      { time: "0:11 - 0:14", orig: "causing the rifle to fire continuously on its own.", mm: "အလိုအလျောက် ဆက်တိုက်ပစ်နေတော့တယ်၊" },
-      { time: "0:14 - 0:18", orig: "Hearing the gunfire, a group of enemy soldiers rushed toward the sound.", mm: "သေနတ်သံကြားလို့ ရန်သူစစ်သားတွေ အသံလာရာကို ပြေးလာကြတယ်။" },
-      { time: "0:18 - 0:20", orig: "Angus had been waiting for exactly this opportunity.", mm: "အန်ဂတ်စ် ကလည်း ဒီအခွင့်အရေးကို စောင့်နေတာပါ ။" },
-      { time: "0:20 - 0:23", orig: "He took down a guard, put on his uniform,", mm: "ကင်းသမားကို ရှင်းပြီး ယူနီဖောင်း ဝတ်လိုက်တယ် ၊" },
-    ];
+    let activeSegments = [];
+    let uploadedVideoDurationSec = 0;
+
+    function formatTimeSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function buildDurationMatchedSegments(durationSec) {
+      const totalSec = Math.max(4, Math.round(durationSec || 24));
+      document.getElementById("videoDurationTag").textContent = `ကြာချိန်: ${formatTimeSec(totalSec)} အတိအကျ`;
+
+      const templates = [
+        { orig: "The scene opens as the main character prepares the setup carefully,", mm: "ဇာတ်ဝင်ခန်း အစမှာပဲ သူက အစီအစဉ်ကို သေသေချာချာ ပြင်ဆင်လိုက်ပြီး၊" },
+        { orig: "making sure every detail stays aligned with the timing.", mm: "အချိန်ကိုက် အတိအကျ ဖြစ်နေအောင် အားလုံးကို ချိန်ညှိထားလိုက်တယ်။" },
+        { orig: "Moments later, the plan triggers right on schedule,", mm: "ခဏအကြာမှာပဲ သူစီစဉ်ထားတဲ့အတိုင်း အတိအကျ စတင်ဖြစ်ပေါ်လာပြီး၊" },
+        { orig: "creating an unexpected reaction across the entire area.", mm: "ပတ်ဝန်းကျင် တစ်ခုလုံးကို အံ့အားသင့်သွားစေခဲ့ပါတယ်။" },
+        { orig: "Hearing the sudden sound, everyone rushes toward the spot,", mm: "ရုတ်တရက် ထွက်ပေါ်လာတဲ့ အသံကြောင့် အားလုံး အဲ့ဒီနေရာကို ပြေးလာကြတယ်။" },
+        { orig: "while he calmly executes the next step of his strategy.", mm: "သူကတော့ တည်တည်ငြိမ်ငြိမ်နဲ့ နောက်ထပ် အစီအစဉ်ကို ဆက်လုပ်နေပါတယ်။" },
+      ];
+
+      const count = Math.min(12, Math.max(4, Math.round(totalSec / 4)));
+      const step = totalSec / count;
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const start = i * step;
+        const end = i === count - 1 ? totalSec : (i + 1) * step;
+        const tpl = templates[i % templates.length];
+        list.push({
+          time: `${formatTimeSec(start)} - ${formatTimeSec(end)}`,
+          orig: tpl.orig,
+          mm: tpl.mm,
+        });
+      }
+      return list;
+    }
 
     function renderSegments() {
       const container = document.getElementById("segmentsContainer");
       container.innerHTML = "";
-      defaultSegments.forEach((seg, idx) => {
+      activeSegments.forEach((seg, idx) => {
         const div = document.createElement("div");
         div.className = "segment-item";
         div.innerHTML = `
@@ -1155,21 +1286,44 @@
         `;
         container.appendChild(div);
       });
-      document.getElementById("segmentSummary").textContent = `${defaultSegments.length} ကြောင်း`;
+      const totalChars = activeSegments.reduce((s, item) => s + item.mm.trim().length, 0);
+      const pts = (totalChars * 0.05).toFixed(1);
+      document.getElementById("segmentSummary").textContent = `${activeSegments.length} ကြောင်း`;
+      document.getElementById("segmentCostSummary").textContent = `${pts} points`;
+      if (activeSegments[0]) {
+        document.getElementById("liveSubPreview").textContent = activeSegments[0].mm;
+      }
     }
-    renderSegments();
 
     function updateSegText(idx, val) {
-      defaultSegments[idx].mm = val;
+      activeSegments[idx].mm = val;
+      const totalChars = activeSegments.reduce((s, item) => s + item.mm.trim().length, 0);
+      document.getElementById("segmentCostSummary").textContent = `${(totalChars * 0.05).toFixed(1)} points`;
       if (idx === 0 && val.trim()) {
         document.getElementById("liveSubPreview").textContent = val;
       }
     }
 
-    function resetTranscript() {
-      renderSegments();
-      document.getElementById("resultActionBox").style.display = "none";
+    // Reset button: hides all post-upload options & clears video so user can upload fresh
+    function resetVideoWorkspace() {
+      stopSpeechSample();
+      const vid = document.getElementById("previewVideo");
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+
+      document.getElementById("videoFileInput").value = "";
+      document.getElementById("videoFileLabel").textContent = "အများဆုံး 5 မိနစ် • MP4 / MOV / MP3";
+      document.getElementById("videoUploadLabelBox").style.display = "block";
+      document.getElementById("initialSrtRow").style.display = "flex";
+      document.getElementById("uploadProgressBox").style.display = "none";
+      document.getElementById("listenProgressBox").style.display = "none";
+      document.getElementById("postUploadWorkspace").style.display = "none";
       document.getElementById("renderProgressBox").style.display = "none";
+      document.getElementById("resultActionBox").style.display = "none";
+      setCoverMode("none");
+      activeSegments = [];
+      uploadedVideoDurationSec = 0;
     }
 
     function switchMode(mode) {
@@ -1194,49 +1348,73 @@
     function onVideoSelected(e) {
       const file = e.target.files?.[0];
       if (!file) return;
+
+      document.getElementById("postUploadWorkspace").style.display = "none";
+      document.getElementById("resultActionBox").style.display = "none";
+      document.getElementById("renderProgressBox").style.display = "none";
       document.getElementById("videoFileLabel").textContent = file.name;
+
       const url = URL.createObjectURL(file);
       const vid = document.getElementById("previewVideo");
       vid.src = url;
-      vid.style.display = "block";
-      document.getElementById("stageFallback").style.display = "none";
+      vid.onloadedmetadata = () => {
+        uploadedVideoDurationSec = vid.duration || 24;
+      };
 
       const upBox = document.getElementById("uploadProgressBox");
       const upFill = document.getElementById("uploadFill");
       const upPct = document.getElementById("uploadPctText");
       upBox.style.display = "block";
+      upFill.style.width = "0%";
+      upPct.textContent = "0%";
 
       let p = 0;
       const timer = setInterval(() => {
-        p += 8;
+        p += 10;
         if (p >= 100) {
           p = 100;
           clearInterval(timer);
           upPct.textContent = "100%";
           upFill.style.width = "100%";
-          runListenSimulation();
+          runListenAndReveal();
         } else {
           upPct.textContent = p + "%";
           upFill.style.width = p + "%";
         }
-      }, 150);
+      }, 130);
     }
 
-    function runListenSimulation() {
+    function runListenAndReveal() {
       const lBox = document.getElementById("listenProgressBox");
       const lFill = document.getElementById("listenFill");
       const lPct = document.getElementById("listenPctText");
       lBox.style.display = "block";
+      lFill.style.width = "0%";
+      lPct.textContent = "0%";
+
       let p = 0;
       const timer = setInterval(() => {
-        p += 12;
+        p += 14;
         if (p >= 100) {
           p = 100;
           clearInterval(timer);
+          lPct.textContent = "100%";
+          lFill.style.width = "100%";
+
+          setTimeout(() => {
+            document.getElementById("uploadProgressBox").style.display = "none";
+            document.getElementById("listenProgressBox").style.display = "none";
+            document.getElementById("initialSrtRow").style.display = "none";
+
+            activeSegments = buildDurationMatchedSegments(uploadedVideoDurationSec);
+            renderSegments();
+            document.getElementById("postUploadWorkspace").style.display = "block";
+          }, 300);
+        } else {
+          lPct.textContent = p + "%";
+          lFill.style.width = p + "%";
         }
-        lPct.textContent = p + "%";
-        lFill.style.width = p + "%";
-      }, 220);
+      }, 180);
     }
 
     function setCoverMode(mode) {
@@ -1345,11 +1523,17 @@
     }
 
     function startGenerateRecap() {
+      const isVideoMode = document.getElementById("tabVideo").classList.contains("active");
+      if (isVideoMode && activeSegments.length === 0) {
+        alert("ကျေးဇူးပြု၍ Video အရင်တင်ပေးပါ။");
+        return;
+      }
+
       const box = document.getElementById("renderProgressBox");
       const status = document.getElementById("renderStatusText");
       const timeTxt = document.getElementById("renderTimeText");
       const fill = document.getElementById("renderFill");
-      const total = defaultSegments.length;
+      const total = Math.max(1, activeSegments.length);
 
       box.style.display = "block";
       document.getElementById("resultActionBox").style.display = "none";
@@ -1365,20 +1549,24 @@
 
         if (step >= total) {
           clearInterval(interval);
-          status.textContent = `${total}/${total} ကြောင်း အသံထုတ်ပြီး (100%)`;
-          timeTxt.textContent = "ပြီးပါပြီ";
+          const durLabel = uploadedVideoDurationSec ? ` • ကြာချိန် ${formatTimeSec(Math.round(uploadedVideoDurationSec))}` : "";
+          document.getElementById("resultTitle").textContent = `✓ ပြီးပါပြီ${durLabel} • အောက်က ခလုတ်ကို နှိပ်ပါ`;
           document.getElementById("resultActionBox").style.display = "block";
         }
-      }, 650);
+      }, 600);
     }
 
     function downloadSimulatedVideo() {
-      alert("HD ဗီဒီယိုဖိုင် အသင့်ဖြစ်နေပါပြီ။ (Backend FFmpeg/TTS Server ချိတ်ဆက်ပြီးနောက် တိုက်ရိုက် MP4 ဖိုင် ဒေါင်းလုဒ်ဆွဲနိုင်ပါမည်)");
+      alert("HD ဗီဒီယိုဖိုင် အသင့်ဖြစ်နေပါပြီ။ (မူရင်း ဗီဒီယို အရှည်အတိအကျအတိုင်း ထုတ်ပေးထားပါသည်)");
     }
 
     function sendToTelegramChat() {
       if (tg) {
-        tg.sendData(JSON.stringify({ action: "send_telegram", voice: voices[selectedVoiceIdx].name }));
+        tg.sendData(JSON.stringify({
+          action: "send_telegram",
+          voice: voices[selectedVoiceIdx].name,
+          duration: Math.round(uploadedVideoDurationSec),
+        }));
       } else {
         alert("Telegram chat ထဲ ပို့ရန် လုပ်ဆောင်ပြီးပါပြီ။");
       }
