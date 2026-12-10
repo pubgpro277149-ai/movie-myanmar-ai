@@ -7,19 +7,17 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-main: #111218;
-      --bg-card: #181a24;
-      --bg-card-2: #1f2230;
-      --bg-input: #13151e;
-      --border-soft: rgba(255, 255, 255, 0.08);
-      --purple: #8b5cf6;
-      --purple-deep: #6d28d9;
-      --purple-glow: rgba(139, 92, 246, 0.35);
-      --cyan: #38bdf8;
+      --bg-main: #0e0d16;
+      --bg-card: #181626;
+      --bg-card-2: #221f36;
+      --bg-input: #12101d;
+      --border-soft: rgba(167, 139, 250, 0.14);
+      --border-active: #8b5cf6;
+      --grad-btn: linear-gradient(90deg, #7c5dfa 0%, #2dd4bf 100%);
+      --grad-glow: 0 4px 18px rgba(124, 93, 250, 0.35);
       --mint: #34d399;
       --gold: #fbbf24;
-      --pink: #f472b6;
-      --text-main: #f3f4f6;
+      --text-main: #f5f4fa;
       --text-muted: #9ca3af;
     }
 
@@ -62,23 +60,23 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6d28d9, #ec4899, #2dd4bf);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       color: #ffffff;
-      font-size: 17px;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+      font-size: 16px;
     }
 
     .brand-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       color: #ffffff;
+      line-height: 1.25;
     }
 
     .brand-sub {
@@ -87,8 +85,8 @@
     }
 
     .points-pill {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: #132824;
+      border: 1px solid rgba(52, 211, 153, 0.35);
       color: var(--mint);
       padding: 6px 12px;
       border-radius: 999px;
@@ -97,34 +95,38 @@
       white-space: nowrap;
     }
 
-    /* Hero & Wave Card */
+    /* Hero Card */
     .hero-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
-      padding: 14px;
+      padding: 16px 14px;
       margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 800;
       color: #ffffff;
       margin-bottom: 4px;
     }
 
+    .hero-title span {
+      color: #c4b5fd;
+    }
+
     .hero-desc {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       line-height: 1.5;
     }
 
     .wave-bar {
-      height: 56px;
-      border-radius: 12px;
+      height: 62px;
+      border-radius: 14px;
       background: var(--bg-input);
-      border: 1px solid var(--border-soft);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -136,45 +138,40 @@
     .wave-bar span {
       width: 4px;
       border-radius: 99px;
-      background: linear-gradient(to top, #3b82f6, #a855f7, #ec4899);
-      opacity: 0.9;
+      background: linear-gradient(to top, #38bdf8, #a855f7, #2dd4bf);
     }
 
     /* Mode Switch Tabs */
-    .mode-tabs {
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 8px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
     .mode-btn {
-      padding: 12px 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-card);
-      color: #e5e7eb;
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: #d1d5db;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .mode-btn.tts-active {
-      background: linear-gradient(135deg, #f59e0b, #8b5cf6);
+    .mode-btn.active {
+      background: var(--grad-btn);
       color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+      box-shadow: var(--grad-glow);
     }
 
-    .mode-btn.video-active {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #ffffff;
-      border-color: #a78bfa;
-      box-shadow: 0 4px 16px var(--purple-glow);
-    }
-
-    /* Card */
+    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -184,8 +181,8 @@
     }
 
     .section-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: #ffffff;
       margin-bottom: 8px;
       display: flex;
@@ -196,15 +193,15 @@
     .hint-text {
       font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 10px;
     }
 
     .upload-zone {
-      border: 1.5px dashed rgba(139, 92, 246, 0.55);
-      background: var(--bg-input);
+      border: 1.5px dashed rgba(45, 212, 191, 0.45);
+      background: rgba(25, 22, 42, 0.7);
       border-radius: 14px;
-      padding: 16px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
       margin-bottom: 10px;
@@ -212,9 +209,9 @@
     }
 
     .upload-zone-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #c4b5fd;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fde047;
       margin-bottom: 4px;
     }
 
@@ -232,9 +229,13 @@
       margin-top: 8px;
     }
 
+    .check-row u {
+      color: #5eead4;
+    }
+
     .progress-box {
       background: var(--bg-input);
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      border: 1px solid rgba(124, 93, 250, 0.3);
       border-radius: 12px;
       padding: 12px;
       margin-top: 10px;
@@ -243,16 +244,17 @@
 
     .progress-label {
       font-size: 12.5px;
-      color: #e9d5ff;
+      color: #f3f4f6;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
+      font-weight: 700;
     }
 
     .progress-track {
       width: 100%;
       height: 8px;
-      background: #242736;
+      background: #242138;
       border-radius: 99px;
       overflow: hidden;
     }
@@ -260,8 +262,8 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #7c3aed, #ec4899);
-      transition: width 0.25s ease;
+      background: var(--grad-btn);
+      transition: width 0.2s ease;
     }
 
     /* Stage */
@@ -269,7 +271,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #0c0e14;
+      background: #0b0a12;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border-soft);
@@ -287,19 +289,19 @@
 
     .cover-overlay {
       position: absolute;
-      left: 12%;
-      top: 58%;
-      width: 76%;
+      left: 14%;
+      top: 56%;
+      width: 72%;
       height: 22%;
-      border: 1.5px solid #a78bfa;
-      background: rgba(139, 92, 246, 0.25);
+      border: 1.5px solid #2dd4bf;
+      background: rgba(45, 212, 191, 0.22);
       backdrop-filter: blur(8px);
       border-radius: 8px;
       display: none;
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: #ffffff;
       cursor: move;
       user-select: none;
@@ -308,23 +310,23 @@
 
     .cover-overlay.cover-solid {
       backdrop-filter: none;
-      background: #111218;
+      background: #0e0d16;
     }
 
     .resize-handle {
       position: absolute;
-      right: -5px;
-      bottom: -5px;
-      width: 14px;
-      height: 14px;
+      right: -6px;
+      bottom: -6px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      background: #a78bfa;
-      border: 2px solid #111218;
+      background: #2dd4bf;
+      border: 2px solid #0e0d16;
       cursor: nwse-resize;
     }
 
     .sub-preview-box {
-      background: #10121a;
+      background: #12101d;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 14px 12px;
@@ -351,7 +353,10 @@
       color: var(--text-muted);
     }
 
-    .sub-label {
+    .sub-label-bar {
+      background: #221f36;
+      border-radius: 10px;
+      padding: 8px 10px;
       font-size: 12.5px;
       font-weight: 700;
       color: #e5e7eb;
@@ -359,8 +364,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
     .pill-grid-5 {
@@ -390,39 +394,43 @@
     .pill-btn {
       padding: 8px 6px;
       border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #232036;
       color: #e5e7eb;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
     }
 
     .pill-btn.active {
-      border-color: var(--purple);
-      background: rgba(139, 92, 246, 0.24);
+      background: var(--grad-btn);
       color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--grad-glow);
     }
 
     .style-pill {
-      padding: 9px 8px;
+      padding: 10px 8px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
+      background: #232036;
+      color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.08);
+      line-height: 1.35;
     }
 
     .style-pill.selected {
-      border-color: #c4b5fd;
+      border-color: #8b5cf6;
       box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
     }
 
     .segment-item {
       background: var(--bg-input);
-      border: 1px solid var(--border-soft);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 8px;
@@ -431,7 +439,7 @@
     .segment-time {
       font-size: 11.5px;
       font-weight: 700;
-      color: #a78bfa;
+      color: #38bdf8;
       margin-bottom: 4px;
     }
 
@@ -443,7 +451,7 @@
 
     textarea, input[type="text"] {
       width: 100%;
-      background: #0e1017;
+      background: #171524;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       padding: 9px 10px;
@@ -453,7 +461,7 @@
     }
 
     textarea:focus, input[type="text"]:focus {
-      border-color: var(--purple);
+      border-color: #8b5cf6;
     }
 
     .voice-grid {
@@ -463,8 +471,8 @@
     }
 
     .voice-card {
-      background: var(--bg-input);
-      border: 1.5px solid var(--border-soft);
+      background: #232036;
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 10px;
       cursor: pointer;
@@ -475,8 +483,8 @@
     }
 
     .voice-card.active {
-      border-color: var(--purple);
-      background: rgba(139, 92, 246, 0.18);
+      border-color: #8b5cf6;
+      background: #2a2542;
     }
 
     .voice-name {
@@ -497,8 +505,8 @@
       height: 30px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, #7c3aed, #8b5cf6);
-      color: #ffffff;
+      background: #3b3754;
+      color: #e5e7eb;
       font-weight: 800;
       font-size: 11px;
       cursor: pointer;
@@ -508,15 +516,21 @@
       justify-content: center;
     }
 
+    .play-circle.playing {
+      background: var(--grad-btn);
+      color: #ffffff;
+    }
+
     .preview-audio-btn {
       padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(139, 92, 246, 0.5);
-      background: rgba(139, 92, 246, 0.2);
+      border-radius: 8px;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: #2d2847;
       color: #e9d5ff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -524,26 +538,38 @@
       padding: 13px 16px;
       border: none;
       border-radius: 13px;
-      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      background: var(--grad-btn);
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 18px var(--purple-glow);
+      box-shadow: var(--grad-glow);
       margin-top: 8px;
     }
 
     .btn-secondary {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      background: rgba(139, 92, 246, 0.14);
-      color: #e9d5ff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #232036;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
+    }
+
+    .btn-link-danger {
+      background: none;
+      border: none;
+      color: #34d399;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-block;
     }
 
     .summary-bar {
@@ -561,8 +587,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #14161f;
-      border-top: 1px solid var(--border-soft);
+      background: #14121e;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-around;
       padding: 8px 4px 10px;
@@ -584,7 +610,7 @@
     }
 
     .nav-item.active {
-      color: #a78bfa;
+      color: #38bdf8;
     }
 
     .page-view { display: none; }
@@ -603,6 +629,13 @@
       font-weight: 800;
       font-size: 14px;
     }
+
+    .build-tag {
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
@@ -616,28 +649,28 @@
           <div class="brand-sub" id="greetingText">Hi, K S P</div>
         </div>
       </div>
-      <div class="points-pill" id="headerPoints">● 20 points</div>
+      <div class="points-pill" id="headerPoints">● 45.8 points</div>
     </div>
 
     <!-- STUDIO TAB -->
     <div id="view-studio" class="page-view active">
       <div class="hero-card">
-        <div class="hero-title">ကိုယ်ပိုင်အသံနဲ့ စကားပြောမယ်</div>
-        <div class="hero-desc">ဇာတ်လမ်း • အသံနားထောင် • ကျွမ်းကျင်အတွေး အသံထွက်လာမယ်</div>
+        <div class="hero-title">ကိုယ်ပိုင်အသံနဲ့ <span>စကားပြောစေမယ်</span></div>
+        <div class="hero-desc">စာရိုက် • အသံနမူနာတင် • စက္ကန့်ပိုင်းအတွင်း အသံထွက်လာမယ်</div>
         <div class="wave-bar" id="waveBars"></div>
       </div>
 
       <!-- Mode Switch -->
-      <div class="mode-tabs">
-        <button class="mode-btn" id="tabTts" onclick="switchMode('tts')">စာ → အသံ</button>
-        <button class="mode-btn video-active" id="tabVideo" onclick="switchMode('video')">🎬 Video → မြန်မာအသံ</button>
+      <div class="mode-card">
+        <button class="mode-btn" id="tabTts" onclick="switchMode('tts')">✍ စာ → အသံ</button>
+        <button class="mode-btn active" id="tabVideo" onclick="switchMode('video')">🎬 Video → မြန်မာအသံ</button>
       </div>
 
       <!-- TTS MODE -->
       <div id="section-tts" style="display: none;">
         <div class="card">
           <div class="section-title">
-            <span>Script (စာသား မှ ဇာတ်ထုပ်မယ်)</span>
+            <span>Script (စာသား မှ အသံထုတ်မယ်)</span>
             <button class="pill-btn" onclick="pasteSampleScript()">Paste</button>
           </div>
           <textarea id="ttsInput" rows="5" placeholder="ဒီနေရာမှာ စာရိုက်ပါ... (မြန်မာ / English)" oninput="updateTtsCost()"></textarea>
@@ -655,23 +688,23 @@
             <span>🎬 Video → မြန်မာအသံ</span>
           </div>
           <p class="hint-text">
-            English • 中文 • 한국어 • ထိုင်း စတဲ့ ဘာသာစကားနဲ့ video ကို တင်လိုက်ပါ။ AI က နားထောင်ပြီး မြန်မာ ဘာသာပြန် အသံနဲ့ စာတန်းကို ထုတ်ပေးပါတယ်။
+            English • 中文 • 한국어 • ထိုင်း စတဲ့ ဘာသာစကားမျိုးစုံ video ကို တင်လိုက်ရုံနဲ့ AI က နားထောင်ပြီး မြန်မာလို ဘာသာပြန်၊ အချိန်ကိုက်တိ အသံထုတ်ပေးပါတယ်။
           </p>
 
           <label class="upload-zone" for="videoFileInput">
             <div class="upload-zone-title">🎬 Video တင်ရန် နှိပ်ပါ</div>
-            <div class="upload-zone-sub" id="videoFileLabel">အများဆုံး ၅ မိနစ် • MP4 / MOV / MP3</div>
+            <div class="upload-zone-sub" id="videoFileLabel">အများဆုံး 5 မိနစ် • MP4 / MOV / MP3</div>
           </label>
           <input type="file" id="videoFileInput" accept="video/*,audio/*" style="display:none" onchange="onVideoSelected(event)" />
 
           <label class="check-row">
             <input type="checkbox" id="srtCheckbox" />
-            <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဖိုင် တင်မယ်</u> ? ဘာလဲ</span>
+            <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
           </label>
 
           <div class="progress-box" id="uploadProgressBox">
             <div class="progress-label">
-              <span id="uploadStatusText">Video တင်နေသည်...</span>
+              <span id="uploadStatusText">🎬 Video တင်နေသည်...</span>
               <span id="uploadPctText">0%</span>
             </div>
             <div class="progress-track">
@@ -706,8 +739,8 @@
           <div class="stage-box" id="videoStage">
             <video id="previewVideo" controls playsinline style="display:none;"></video>
             <div id="stageFallback" style="text-align:center; color:var(--text-muted); font-size:12px;">
-              THROUGH THE STRING<br/>
-              <span style="font-size:11px; color:#c4b5fd;">ဗီဒီယိုတင်ပြီးနောက် Box ကို ဆွဲရွှေ့နိုင်ပါသည်</span>
+              THE UNKNOWN STORIES<br/>
+              <span style="font-size:11px; color:#5eead4;">✎ စာတန်း - ဆွဲရွှေ့ ပါ</span>
             </div>
             <div class="cover-overlay" id="coverBox">
               <span id="coverBoxLabel">BLUR</span>
@@ -717,12 +750,14 @@
 
           <!-- Subtitle Preview -->
           <div class="sub-preview-box">
-            <div class="sub-preview-text" id="liveSubPreview">ဒီနေ့ ကြည့်မယ့် ဇာတ်လမ်းလေးက တကယ် ကောင်းပါတယ်နော်</div>
+            <div class="sub-preview-text" id="liveSubPreview">ဒီနေ့ ကြည့်ရမယ့် ဇာတ်လမ်းလေးက တကယ် ကောင်းပါတယ်နော်</div>
             <div class="sub-preview-note">↑ ထွက်လာမယ့် စာတန်း ပုံစံ နမူနာ</div>
           </div>
 
           <!-- Subtitle Size -->
-          <div class="sub-label">စာတန်း အရွယ်အစား: <span id="fontSizeVal">ပုံမှန်</span></div>
+          <div class="sub-label-bar">
+            <span>စာတန်း အရွယ်အစား: <span id="fontSizeVal">ပုံမှန်</span></span>
+          </div>
           <div class="pill-grid-5" id="sizeGroup">
             <button class="pill-btn" data-val="13px" data-label="အသေး 0.8x" onclick="pickOption('size', this)">အသေး<br/>0.8x</button>
             <button class="pill-btn" data-val="14.5px" data-label="0.9x" onclick="pickOption('size', this)">0.9x</button>
@@ -732,7 +767,9 @@
           </div>
 
           <!-- Letter / Word Spacing -->
-          <div class="sub-label">စာ ၂ ကြောင်းကြား အကွာ: <span id="spacingVal">ပုံမှန်</span></div>
+          <div class="sub-label-bar">
+            <span>စာ ၂ ကြောင်းကြား အကွာ: <span id="spacingVal">ပုံမှန်</span></span>
+          </div>
           <div class="pill-grid-5" id="spacingGroup">
             <button class="pill-btn" data-val="-0.5px" data-label="ကျဉ်း 0.65x" onclick="pickOption('spacing', this)">ကျဉ်း<br/>0.65x</button>
             <button class="pill-btn" data-val="0px" data-label="0.8x" onclick="pickOption('spacing', this)">0.8x</button>
@@ -742,7 +779,9 @@
           </div>
 
           <!-- Video Aspect Ratio -->
-          <div class="sub-label">Video အချိုးအစား (ratio)</div>
+          <div class="sub-label-bar">
+            <span>Video အချိုးအစား (ratio)</span>
+          </div>
           <div class="pill-grid-4" id="ratioGroup">
             <button class="pill-btn active" onclick="pickOption('ratio', this)">မူရင်း</button>
             <button class="pill-btn" onclick="pickOption('ratio', this)">9:16<br/>TikTok</button>
@@ -751,7 +790,9 @@
           </div>
 
           <!-- Resolution -->
-          <div class="sub-label">Resolution (ကြည်လင်ပြတ်သားမှု)</div>
+          <div class="sub-label-bar">
+            <span>Resolution (ကြည်လင်ပြတ်သားမှု)</span>
+          </div>
           <div class="pill-grid-5" id="resGroup">
             <button class="pill-btn active" onclick="pickOption('res', this)">မူရင်း</button>
             <button class="pill-btn" onclick="pickOption('res', this)">360p</button>
@@ -761,41 +802,47 @@
           </div>
 
           <!-- Subtitle On/Off -->
-          <div class="sub-label">စာတန်း (subtitle) ထည့်လား?</div>
+          <div class="sub-label-bar">
+            <span>စာတန်း (subtitle) ထည့်မလား?</span>
+          </div>
           <div class="pill-grid-2">
             <button class="pill-btn active" id="subOnBtn" onclick="toggleSubtitle(true)">✓ စာတန်းထည့်မယ်</button>
-            <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (မြန်မာအသံ)</button>
+            <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
           </div>
 
           <!-- Font Family -->
-          <div class="sub-label">စာတန်း ဖောင့် စတိုင်</div>
+          <div class="sub-label-bar">
+            <span>စာတန်း ဖောင့် စတိုင်</span>
+          </div>
           <div class="pill-grid-3">
             <button class="pill-btn active" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
-            <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">Padauk</button>
-            <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">Serif</button>
+            <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
+            <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
           </div>
 
           <!-- Style Presets -->
-          <div class="sub-label">စာတန်း အရောင်စတိုင် — ပြောတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</div>
+          <div class="sub-label-bar">
+            <span>စာတန်း အရောင်စတိုင် — ပြောနေတဲ့ စကားလုံးက အရောင်ပြောင်းသွားမယ်</span>
+          </div>
           <div class="pill-grid-2" id="stylePresetGrid"></div>
         </div>
 
         <!-- Transcript Segments Editor -->
         <div class="card">
-          <div class="section-title">
-            <span>မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
+          <div class="sub-label-bar" style="margin-top:0;">
+            <span>✎ မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
           </div>
           <div id="segmentsContainer"></div>
 
           <div class="summary-bar">
-            <span id="segmentSummary">6 ကြောင်း</span>
-            <span id="segmentCostSummary">15.3 points</span>
+            <span id="segmentSummary">8 ကြောင်း</span>
+            <span id="segmentCostSummary">25.6 points</span>
           </div>
 
-          <button class="btn-primary" onclick="confirmTranscript()">✓ မယ်ပြီး အသံတင်မယ်</button>
+          <button class="btn-link-danger" type="button" onclick="resetTranscript()">✕ ဖယ်ပြီး အသစ်တင်မယ်</button>
           <label class="check-row">
             <input type="checkbox" />
-            <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဖိုင် တင်မယ်</u> ? ဘာလဲ</span>
+            <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
           </label>
         </div>
       </div>
@@ -803,54 +850,60 @@
       <!-- VOICE SELECTION CARD -->
       <div class="card">
         <div class="section-title">
-          <span>Voice</span>
+          <span>🎙 Voice</span>
         </div>
-        <p class="hint-text">အသံပေါ် နှိပ်ပြီး ကိုယ်ပိုင် sample ဇာတ်ပုံ → နှိပ်ပြီး နား နားထောင်ကြည့်နိုင်ပါတယ်</p>
+        <p class="hint-text">အသံရွေးပါ ဒါမှမဟုတ် ကိုယ်ပိုင် sample တင်ပါ — ▶ နှိပ်ပြီး နမူနာ နားထောင်ကြည့်နိုင်ပါတယ်</p>
 
         <div class="voice-grid" id="voiceGrid"></div>
 
         <label class="upload-zone" style="margin-top:10px; padding:12px;" for="cloneFileInput">
-          <div class="upload-zone-title" style="font-size:13px;">ကိုယ်ပိုင်အသံ clone — voice sample (5-15s)</div>
+          <div class="upload-zone-title" style="font-size:13px;">⬆ ကိုယ်ပိုင်အသံ clone — voice sample (5-15s)</div>
           <div class="upload-zone-sub" id="cloneFileLabel">တင်ရန် နှိပ်ပါ</div>
         </label>
         <input type="file" id="cloneFileInput" accept="audio/*" style="display:none" onchange="onCloneSelected(event)" />
 
-        <div class="sub-label">
-          <span>အသံ အမြန်နှုန်း: <span id="speedVal">1x</span></span>
+        <div class="sub-label-bar">
+          <span>🎚 အသံ အမြန်နှုန်း: <span id="speedVal">1x</span></span>
           <button class="preview-audio-btn" id="speedPreviewBtn" type="button" onclick="toggleSpeedPreview()">▶ နားထောင်ကြည့်မယ်</button>
         </div>
         <div class="pill-grid-5" id="speedGroup">
-          <button class="pill-btn" data-speed="0.8" onclick="pickSpeed(this)">0.8x</button>
+          <button class="pill-btn" data-speed="0.8" onclick="pickSpeed(this)">0.8x<br/><small>နှေး</small></button>
           <button class="pill-btn" data-speed="0.9" onclick="pickSpeed(this)">0.9x</button>
-          <button class="pill-btn active" data-speed="1" onclick="pickSpeed(this)">1x</button>
+          <button class="pill-btn active" data-speed="1" onclick="pickSpeed(this)">1x<br/><small>ပုံမှန်</small></button>
           <button class="pill-btn" data-speed="1.1" onclick="pickSpeed(this)">1.1x</button>
           <button class="pill-btn" data-speed="1.25" onclick="pickSpeed(this)">1.25x</button>
         </div>
-        <p class="hint-text" style="margin-top:8px;">အသံအမြန်နှုန်း မပြောင်းလိုပါက အမြန်နှုန်း ကိုင်မပြောင်းပါနှင့်။ Video/SRT က စာကြောင်းက သူ့အချိန်ကိုက် စာတန်းနှင့် အသံထွက် ထပ်ပြောင်းပါတယ်။</p>
+        <p class="hint-text" style="margin-top:8px;">အသံအနိမ့်အမြင့် မပြောင်းပါဘူး။ အမြန်နှုန်းပဲ ပြောင်းပါတယ်။ Video/SRT မှာ စာကြောင်းက သူ့အချိန်ထက် ကျော်နေရင် အလိုအလျောက် ထပ်မြန်ပေးပါတယ်။</p>
 
         <button class="btn-primary" onclick="startGenerateRecap()">🎬 Recap Video ထုတ်မယ်</button>
 
         <div class="progress-box" id="renderProgressBox">
+          <div class="section-title" style="font-size:12px; color:#c4b5fd; margin-bottom:6px;">🎬 RECAP VIDEO</div>
           <div class="progress-label">
-            <span id="renderStatusText">စတင်နေသည်...</span>
-            <span id="renderPctText">0%</span>
+            <span id="renderStatusText">0/8 ကြောင်း အသံထုတ်ပြီး (1%)</span>
+            <span id="renderTimeText">~ 0:06 ခန့် ကျန်</span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" id="renderFill"></div>
+            <div class="progress-fill" id="renderFill" style="width: 1%;"></div>
           </div>
           <p class="hint-text" id="renderTipText" style="margin-top:8px; margin-bottom:0;">
-            Render က မိန်းအနည်းငယ် ကြာနိုင်ပါတယ် — app ပိတ်ထားလည်း server မှာ ဆက်လုပ်ပါတယ်...
+            💡 Render က မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ် — app ပိတ်ထားလည်း server မှာ ဆက်လုပ်နေပါတယ်။ ပြန်ဖွင့်ရင် ဒီမှာ ပြန်မြင်ရပါမယ်။ ပြီးရင် — ⬇ HD = resolution မလျှော့ဘဲ အပြည့် (link က ၃ ရက်ခံပါတယ်) • ✈ = Telegram chat ထဲ ပို့ (ဖိုင် 50MB ကျော်ရင် chat ထဲက ဓားရှင်းကို လျှော့ပေး၊ HD ခလုတ်ပါ ပါမယ်)
           </p>
         </div>
 
-        <div id="resultActionBox" style="display:none; margin-top:12px;">
-          <div class="summary-bar">
-            <span id="resultTitle">✓ ပြီးပြီ! — 15.3 points</span>
-            <span id="resultMeta">HD • 17MB</span>
+        <div class="card" id="resultActionBox" style="display:none; margin-top:12px; background:#151322; border-color:rgba(52,211,153,0.35);">
+          <div class="section-title" style="font-size:12px; color:#c4b5fd;">🎬 RECAP VIDEO</div>
+          <div class="progress-track" style="margin-bottom:10px;">
+            <div class="progress-fill" style="width: 100%;"></div>
           </div>
-          <button class="btn-primary" onclick="downloadSimulatedVideo()">⬇ HD ဒေါင်း (အရည်အသွေးအပြည့်) ယူမယ်</button>
+          <div class="summary-bar" style="color:#ffffff;">
+            <span id="resultTitle">✓ ပြီးပါပြီ — 25.8 points • HD 25MB • အောက်က ခလုတ်ကို နှိပ်ပါ</span>
+          </div>
+          <button class="btn-primary" onclick="downloadSimulatedVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
           <button class="btn-secondary" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
+
+        <div class="build-tag">build 58</div>
       </div>
     </div>
 
@@ -895,7 +948,7 @@
   <!-- Bottom Navigation -->
   <div class="bottom-nav">
     <button class="nav-item active" id="nav-studio" onclick="switchPage('studio')">
-      <span>🎬</span>
+      <span>🎙</span>
       <span>Studio</span>
     </button>
     <button class="nav-item" id="nav-plans" onclick="switchPage('plans')">
@@ -924,7 +977,7 @@
     }
 
     const waveEl = document.getElementById("waveBars");
-    const heights = [20, 38, 16, 46, 26, 50, 18, 36, 44, 14, 34, 48, 22, 32, 42, 20, 36, 16, 44, 24];
+    const heights = [18, 34, 14, 46, 24, 52, 16, 38, 44, 14, 34, 50, 20, 32, 44, 18, 36, 14, 46, 22, 30, 42, 16];
     heights.forEach((h) => {
       const bar = document.createElement("span");
       bar.style.height = h + "px";
@@ -932,48 +985,44 @@
     });
 
     const styles = [
-      { name: "Clean", bg: "#1c2030", color: "#f3f4f6" },
-      { name: "Bold Pop", bg: "#13293d", color: "#38bdf8" },
-      { name: "Soft Glow", bg: "#1a2538", color: "#7dd3fc" },
-      { name: "Box", bg: "#222638", color: "#ffffff" },
-      { name: "Punch", bg: "#4c1d24", color: "#fda4af" },
-      { name: "Calm", bg: "#162b36", color: "#bae6fd" },
-      { name: "Rounded", bg: "#1c2838", color: "#6ee7b7" },
-      { name: "Candy", bg: "#4a1936", color: "#f9a8d4" },
-      { name: "Sunny", bg: "#3b2f13", color: "#fde047" },
-      { name: "Night", bg: "#131b2e", color: "#93c5fd" },
+      { name: "Clean", highlight: "#facc15" },
+      { name: "Bold Pop", highlight: "#3b82f6" },
+      { name: "Soft Glow", highlight: "#22c55e" },
+      { name: "Box", highlight: "#f3f4f6" },
+      { name: "Punch", highlight: "#ef4444" },
+      { name: "Calm", highlight: "#e5e7eb" },
+      { name: "Rounded", highlight: "#10b981" },
+      { name: "Candy", highlight: "#ec4899" },
+      { name: "Sunny", highlight: "#eab308" },
+      { name: "Night", highlight: "#a855f7" },
     ];
 
     const styleGrid = document.getElementById("stylePresetGrid");
     styles.forEach((st, idx) => {
       const btn = document.createElement("button");
       btn.className = "style-pill" + (idx === 0 ? " selected" : "");
-      btn.style.background = st.bg;
-      btn.style.color = st.color;
-      btn.textContent = `ဒီနေ့ စာတန်း ပေါ်မယ် ${st.name}`;
+      btn.type = "button";
+      btn.innerHTML = `ဒီနေ့ <span style="background:${st.highlight}; color:${st.highlight === "#f3f4f6" || st.highlight === "#e5e7eb" ? "#111" : "#fff"}; padding:1px 6px; border-radius:5px;">စာတန်း</span> ပေါ်မယ်<br/><span style="font-size:10.5px; color:#9ca3af;">${st.name}</span>`;
       btn.onclick = () => {
         document.querySelectorAll(".style-pill").forEach((b) => b.classList.remove("selected"));
         btn.classList.add("selected");
         const prev = document.getElementById("liveSubPreview");
-        prev.style.color = st.color;
-        prev.style.background = st.bg;
-        prev.style.padding = "6px 10px";
-        prev.style.borderRadius = "8px";
+        prev.style.color = st.highlight;
       };
       styleGrid.appendChild(btn);
     });
 
     const voices = [
-      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", freq: 145, phrase: "မင်္ဂလာပါဗျ။ ဘောလုံးသတင်း အစီအစဉ်မှ ကြိုဆိုပါတယ်။" },
-      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", freq: 165, phrase: "ဒီပွဲက အရမ်းစိတ်လှုပ်ရှားဖို့ ကောင်းပါတယ်ဗျာ။" },
-      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", freq: 185, phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းပါ။" },
-      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", freq: 155, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ ကြည့်ရအောင်။" },
-      { name: "ဟာသ", sub: "Comedy", freq: 230, phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်ရတယ်။" },
-      { name: "ဟာသ ဇာတ်လမ်း ဇာတ်ဆက်သူ", sub: "Comedy story", freq: 210, phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် တွေ့ဆုံခဲ့ကြတာပေါ့။" },
-      { name: "အမျိုးသမီး", sub: "Ai voice", freq: 255, phrase: "မင်္ဂလာပါရှင်၊ ကျွန်မက Movie Myanmar Ai ပါ။" },
-      { name: "အမျိုးသား", sub: "Ai voice", freq: 135, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု ဇာတ်လမ်းကို စတင်ပါတော့မယ်။" },
-      { name: "ကလေး", sub: "Ai voice", freq: 310, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
-      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", freq: 175, phrase: "ဒီနည်းပညာလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
+      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", freq: 145, phrase: "မင်္ဂလာပါဗျ။ ဘောလုံးသတင်း အစီအစဉ်မှ ကြိုဆိုပါတယ်။" },
+      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", freq: 165, phrase: "ဒီပွဲက အရမ်းစိတ်လှုပ်ရှားဖို့ ကောင်းပါတယ်ဗျာ။" },
+      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", freq: 185, phrase: "ရှေးရှေးတုန်းက တောအုပ်လေးထဲမှာ ဖြစ်ပျက်ခဲ့တဲ့ ဇာတ်လမ်းပါ။" },
+      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", freq: 155, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းက ဘာဖြစ်လာမလဲဆိုတာ ကြည့်ရအောင်။" },
+      { name: "ဟာသ ပြောသူ", sub: "Comedy", icon: "😂", freq: 230, phrase: "ဟားဟား ကြည့်စမ်းပါဦးဗျာ တကယ်ကို ရယ်ရတယ်။" },
+      { name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ", sub: "Comedy story", icon: "🎭", freq: 210, phrase: "အဲ့ဒီလိုနဲ့ သူတို့နှစ်ယောက် တွေ့ဆုံခဲ့ကြတာပေါ့။" },
+      { name: "အမျိုးသမီး", sub: "Ai voice", icon: "👩", freq: 255, phrase: "မင်္ဂလာပါရှင်၊ ကျွန်မက Movie Myanmar Ai ပါ။" },
+      { name: "အမျိုးသား", sub: "Ai voice", icon: "👨", freq: 135, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု ဇာတ်လမ်းကို စတင်ပါတော့မယ်။" },
+      { name: "ကလေး", sub: "Ai voice", icon: "🧒", freq: 310, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
+      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", icon: "🎓", freq: 175, phrase: "ဒီနည်းပညာလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
     ];
 
     let selectedVoiceIdx = 0;
@@ -994,26 +1043,25 @@
       }
       playingVoiceIdx = null;
       playingSpeed = false;
-      document.querySelectorAll(".play-circle").forEach((b) => (b.textContent = "▶"));
+      document.querySelectorAll(".play-circle").forEach((b) => {
+        b.textContent = "▶";
+        b.classList.remove("playing");
+      });
       document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
     }
 
-    function playToneSample(baseFreq, speedFactor, onDone) {
+    function playToneSample(baseFreq, speedFactor) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        if (onDone) onDone();
-        return;
-      }
+      if (!AudioContextClass) return;
       audioCtx = new AudioContextClass();
-      const notes = [1, 1.15, 0.95, 1.22, 1.05, 0.9];
-      const stepMs = Math.max(140, Math.round(280 / speedFactor));
+      const notes = [1, 1.12, 0.96, 1.18, 1.04, 0.92, 1.08];
+      const stepMs = Math.max(130, Math.round(270 / speedFactor));
       let idx = 0;
 
       function playNextNote() {
         if (!audioCtx) return;
         if (idx >= notes.length) {
           stopAudioSample();
-          if (onDone) onDone();
           return;
         }
         const osc = audioCtx.createOscillator();
@@ -1042,9 +1090,11 @@
       const v = voices[idx];
       playingVoiceIdx = idx;
       const btns = document.querySelectorAll(".play-circle");
-      if (btns[idx]) btns[idx].textContent = "❚❚";
+      if (btns[idx]) {
+        btns[idx].textContent = "❚❚";
+        btns[idx].classList.add("playing");
+      }
       document.getElementById("liveSubPreview").textContent = v.phrase;
-
       playToneSample(v.freq, currentSpeed);
     }
 
@@ -1064,9 +1114,12 @@
       const card = document.createElement("div");
       card.className = "voice-card" + (i === 0 ? " active" : "");
       card.innerHTML = `
-        <div>
-          <div class="voice-name">${v.name}</div>
-          <div class="voice-tag">${v.sub}</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:18px;">${v.icon}</span>
+          <div>
+            <div class="voice-name">${v.name}</div>
+            <div class="voice-tag">${v.sub}</div>
+          </div>
         </div>
         <button class="play-circle" type="button" onclick="event.stopPropagation(); toggleVoiceSample(${i})">▶</button>
       `;
@@ -1079,12 +1132,14 @@
     });
 
     const defaultSegments = [
-      { time: "0:00 - 0:03", orig: "The man hung the rifle upside down from a tree,", mm: "သူက သေနတ်ကို သစ်ပင်မှာ ဇောက်ထိုး ချိတ်ဆွဲထားပြီး၊" },
-      { time: "0:03 - 0:05", orig: "and used a stick to keep the trigger pressed.", mm: "မောင်းတံကို ဆက်တိုက် ဖိထားဖို့ သစ်ကိုင်းတစ်ခု ထောက်ထားလိုက်တယ်။" },
-      { time: "0:05 - 0:09", orig: "Then he tied several matchsticks to a string and set them on fire.", mm: "ပြီးတော့ မီးခြစ်ဆံတွေကို ကြိုးနဲ့ချည်ပြီး မီးညှိလိုက်တယ်။" },
-      { time: "0:09 - 0:11", orig: "Within moments, the flames burned through the string,", mm: "မကြာခင်မှာပဲ ကြိုးပြတ်သွားပြီး၊" },
-      { time: "0:11 - 0:14", orig: "causing the rifle to fire continuously on its own.", mm: "သေနတ်က အလိုအလျောက် ဆက်တိုက်ပစ်နေတော့တယ်။" },
-      { time: "0:14 - 0:17", orig: "Hearing the gunfire, a group of enemy soldiers rushed toward the sound.", mm: "သေနတ်သံကြားလို့ ရန်သူတွေ ပြေးလာကြတယ်။" },
+      { time: "0:00 - 0:03", orig: "The man hung the rifle upside down from a tree,", mm: "သူက သေနတ်ကို သစ်ပင်မှာ ပြောင်းပြန်ချိတ်ပြီး:" },
+      { time: "0:03 - 0:05", orig: "and used a stick to keep the trigger pressed.", mm: "မောင်းခလုတ်ကို တုတ်နဲ့ ထောက်ထားလိုက်တယ်၊" },
+      { time: "0:05 - 0:09", orig: "Then he tied several matchsticks to a string and set them on fire.", mm: "ပြီးတော့ မီးခြစ်ဆံတွေကို ကြိုးနဲ့ချည်ပြီး မီးရှို့လိုက်တယ်။" },
+      { time: "0:09 - 0:11", orig: "Within moments, the flames burned through the string,", mm: "အဲ့ဒီနောက် ကြိုးပြတ်သွားပြီး:" },
+      { time: "0:11 - 0:14", orig: "causing the rifle to fire continuously on its own.", mm: "အလိုအလျောက် ဆက်တိုက်ပစ်နေတော့တယ်၊" },
+      { time: "0:14 - 0:18", orig: "Hearing the gunfire, a group of enemy soldiers rushed toward the sound.", mm: "သေနတ်သံကြားလို့ ရန်သူစစ်သားတွေ အသံလာရာကို ပြေးလာကြတယ်။" },
+      { time: "0:18 - 0:20", orig: "Angus had been waiting for exactly this opportunity.", mm: "အန်ဂတ်စ် ကလည်း ဒီအခွင့်အရေးကို စောင့်နေတာပါ ။" },
+      { time: "0:20 - 0:23", orig: "He took down a guard, put on his uniform,", mm: "ကင်းသမားကို ရှင်းပြီး ယူနီဖောင်း ဝတ်လိုက်တယ် ၊" },
     ];
 
     function renderSegments() {
@@ -1111,17 +1166,15 @@
       }
     }
 
-    function confirmTranscript() {
-      const totalChars = defaultSegments.reduce((sum, s) => sum + s.mm.trim().length, 0);
-      const cost = (totalChars * 0.05).toFixed(2);
-      alert(`စာတန်း ${defaultSegments.length} ကြောင်း အတည်ပြုပြီးပါပြီ။\nခန့်မှန်း points: ${cost}`);
+    function resetTranscript() {
+      renderSegments();
+      document.getElementById("resultActionBox").style.display = "none";
+      document.getElementById("renderProgressBox").style.display = "none";
     }
 
     function switchMode(mode) {
-      const tBtn = document.getElementById("tabTts");
-      const vBtn = document.getElementById("tabVideo");
-      tBtn.className = "mode-btn" + (mode === "tts" ? " tts-active" : "");
-      vBtn.className = "mode-btn" + (mode === "video" ? " video-active" : "");
+      document.getElementById("tabTts").classList.toggle("active", mode === "tts");
+      document.getElementById("tabVideo").classList.toggle("active", mode === "video");
       document.getElementById("section-tts").style.display = mode === "tts" ? "block" : "none";
       document.getElementById("section-video").style.display = mode === "video" ? "block" : "none";
     }
@@ -1155,7 +1208,7 @@
 
       let p = 0;
       const timer = setInterval(() => {
-        p += 11;
+        p += 8;
         if (p >= 100) {
           p = 100;
           clearInterval(timer);
@@ -1166,7 +1219,7 @@
           upPct.textContent = p + "%";
           upFill.style.width = p + "%";
         }
-      }, 140);
+      }, 150);
     }
 
     function runListenSimulation() {
@@ -1176,7 +1229,7 @@
       lBox.style.display = "block";
       let p = 0;
       const timer = setInterval(() => {
-        p += 15;
+        p += 12;
         if (p >= 100) {
           p = 100;
           clearInterval(timer);
@@ -1294,38 +1347,40 @@
     function startGenerateRecap() {
       const box = document.getElementById("renderProgressBox");
       const status = document.getElementById("renderStatusText");
-      const pct = document.getElementById("renderPctText");
+      const timeTxt = document.getElementById("renderTimeText");
       const fill = document.getElementById("renderFill");
       const total = defaultSegments.length;
 
       box.style.display = "block";
       document.getElementById("resultActionBox").style.display = "none";
 
-      let step = 1;
+      let step = 0;
       const interval = setInterval(() => {
+        step++;
         const p = Math.min(100, Math.round((step / total) * 100));
-        status.textContent = `${step}/${total} ကြောင်း အသံထုတ်ပြီး`;
-        pct.textContent = `${p}%`;
+        const remSec = Math.max(0, (total - step) * 2);
+        status.textContent = `${step}/${total} ကြောင်း အသံထုတ်ပြီး (${p}%)`;
+        timeTxt.textContent = `~ 0:${String(remSec).padStart(2, "0")} ခန့် ကျန်`;
         fill.style.width = `${p}%`;
 
         if (step >= total) {
           clearInterval(interval);
-          status.textContent = "ပြီးပြီ!";
+          status.textContent = `${total}/${total} ကြောင်း အသံထုတ်ပြီး (100%)`;
+          timeTxt.textContent = "ပြီးပါပြီ";
           document.getElementById("resultActionBox").style.display = "block";
         }
-        step++;
       }, 650);
     }
 
     function downloadSimulatedVideo() {
-      alert("Recap Video ဖိုင် အသင့်ဖြစ်နေပါပြီ။ (Backend FFmpeg/TTS Engine ချိတ်ဆက်ပြီးနောက် တိုက်ရိုက် MP4 ဖိုင် ထွက်လာပါမည်)");
+      alert("HD ဗီဒီယိုဖိုင် အသင့်ဖြစ်နေပါပြီ။ (Backend FFmpeg/TTS Server ချိတ်ဆက်ပြီးနောက် တိုက်ရိုက် MP4 ဖိုင် ဒေါင်းလုဒ်ဆွဲနိုင်ပါမည်)");
     }
 
     function sendToTelegramChat() {
       if (tg) {
-        tg.sendData(JSON.stringify({ action: "export_recap", voice: voices[selectedVoiceIdx].name }));
+        tg.sendData(JSON.stringify({ action: "send_telegram", voice: voices[selectedVoiceIdx].name }));
       } else {
-        alert("Telegram Bot Chat ထဲသို့ ပို့ရန် တောင်းဆိုပြီးပါပြီ။");
+        alert("Telegram chat ထဲ ပို့ရန် လုပ်ဆောင်ပြီးပါပြီ။");
       }
     }
 
