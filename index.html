@@ -490,7 +490,14 @@
       padding: 9px 10px;
       color: var(--text-main);
       font-size: 13px;
+      line-height: 1.55;
       outline: none;
+    }
+
+    .seg-textarea {
+      overflow: hidden;
+      resize: none;
+      min-height: 54px;
     }
 
     textarea:focus, input[type="text"]:focus {
@@ -581,6 +588,11 @@
       cursor: pointer;
       box-shadow: var(--grad-glow);
       margin-top: 8px;
+    }
+
+    .btn-primary.download-ready {
+      background: linear-gradient(90deg, #059669 0%, #2dd4bf 100%);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
     }
 
     .btn-primary:active {
@@ -933,7 +945,7 @@
 
           <div class="progress-box" id="universalProgressBox">
             <div class="progress-label">
-              <span id="universalStatusText">🎬 Video တင်နေသည်...</span>
+              <span id="universalStatusText">🎬 ဗီဒီယို တင်နေသည်...</span>
               <span id="universalPctText">0%</span>
             </div>
             <div class="progress-track">
@@ -1084,10 +1096,9 @@
         </div>
         <p class="hint-text" style="margin-top:8px;">အသံအနိမ့်အမြင့် မပြောင်းပါဘူး။ အမြန်နှုန်းပဲ ပြောင်းပါတယ်။ Video/SRT မှာ စာကြောင်းက သူ့အချိန်ထက် ကျော်နေရင် အလိုအလျောက် ထပ်မြန်ပေးပါတယ်။</p>
 
-        <button class="btn-primary" type="button" onclick="startGenerateRecap()">🎬 Recap Video ထုတ်မယ်</button>
+        <button class="btn-primary" id="mainActionBtn" type="button" onclick="handleMainActionBtn()">🎬 Recap Video ထုတ်မယ်</button>
 
         <div class="progress-box" id="renderProgressBox">
-          <div class="section-title" style="font-size:12px; color:#c4b5fd; margin-bottom:6px;">🎬 RECAP VIDEO</div>
           <div class="progress-label">
             <span id="renderStatusText">0/16 ကြောင်း အသံထုတ်ပြီး (0%)</span>
             <span id="renderTimeText">~ 0:16 ခန့် ကျန်</span>
@@ -1095,24 +1106,9 @@
           <div class="progress-track">
             <div class="progress-fill" id="renderFill" style="width: 0%;"></div>
           </div>
-          <p class="hint-text" id="renderTipText" style="margin-top:8px; margin-bottom:0;">
-            💡 Render က မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ် — app ပိတ်ထားလည်း server မှာ ဆက်လုပ်နေပါတယ်။ ပြန်ဖွင့်ရင် ဒီမှာ ပြန်မြင်ရပါမယ်။
-          </p>
         </div>
 
-        <div class="card" id="resultActionBox" style="display:none; margin-top:12px; background:#151322; border-color:rgba(52,211,153,0.35);">
-          <div class="section-title" style="font-size:12px; color:#c4b5fd;">🎬 RECAP VIDEO</div>
-          <div class="progress-track" style="margin-bottom:10px;">
-            <div class="progress-fill" style="width: 100%;"></div>
-          </div>
-          <div class="summary-bar" style="color:#ffffff;">
-            <span id="resultTitle">✓ ပြီးပါပြီ • အောက်က ခလုတ်ကို နှိပ်ပါ</span>
-          </div>
-          <button class="btn-primary" type="button" onclick="downloadRecapVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
-          <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
-        </div>
-
-        <div class="build-tag">build 78</div>
+        <div class="build-tag">build 79</div>
       </div>
     </div>
 
@@ -1371,6 +1367,40 @@
     let tgUserId = ADMIN_ID;
     let tgUserName = "K S P";
     let currentCredits = 100;
+    let isRecapReadyForDownload = false;
+    let isGeneratingRecap = false;
+    let generatedMp4Blob = null;
+    let generatedMp4Filename = "";
+
+    function setMainActionGenerateMode() {
+      isRecapReadyForDownload = false;
+      isGeneratingRecap = false;
+      generatedMp4Blob = null;
+      generatedMp4Filename = "";
+      const btn = document.getElementById("mainActionBtn");
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove("download-ready");
+        btn.textContent = "🎬 Recap Video ထုတ်မယ်";
+      }
+    }
+
+    function setMainActionDownloadMode() {
+      isRecapReadyForDownload = true;
+      isGeneratingRecap = false;
+      const btn = document.getElementById("mainActionBtn");
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.add("download-ready");
+        btn.textContent = "⬇ HD ဖိုင် (.mp4) Download ဆွဲမယ်";
+      }
+    }
+
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.max(54, el.scrollHeight + 2) + "px";
+    }
 
     function renderHeaderPoints() {
       const el = document.getElementById("headerPoints");
@@ -1620,9 +1650,10 @@
         div.innerHTML = `
           <div class="segment-time">${seg.time}</div>
           <div class="segment-orig">${seg.orig}</div>
-          <textarea rows="2" oninput="updateSegText(${idx}, this.value)">${seg.mm}</textarea>
+          <textarea class="seg-textarea" rows="2" oninput="updateSegText(${idx}, this.value); autoResizeTextarea(this);">${seg.mm}</textarea>
         `;
         container.appendChild(div);
+        autoResizeTextarea(div.querySelector("textarea"));
       });
       const totalChars = activeSegments.reduce((s, item) => s + item.mm.trim().length, 0);
       const pts = (totalChars * 0.05).toFixed(1);
@@ -1635,6 +1666,7 @@
 
     function updateSegText(idx, val) {
       activeSegments[idx].mm = val;
+      setMainActionGenerateMode();
       const totalChars = activeSegments.reduce((s, item) => s + item.mm.trim().length, 0);
       document.getElementById("segmentCostSummary").textContent = `${(totalChars * 0.05).toFixed(1)} points`;
       if (idx === 0 && val.trim()) {
@@ -1644,6 +1676,7 @@
 
     function resetVideoWorkspace() {
       stopVoicePlayback();
+      setMainActionGenerateMode();
       const vid = document.getElementById("previewVideo");
       vid.pause();
       vid.removeAttribute("src");
@@ -1656,7 +1689,6 @@
       document.getElementById("universalProgressBox").style.display = "none";
       document.getElementById("postUploadWorkspace").style.display = "none";
       document.getElementById("renderProgressBox").style.display = "none";
-      document.getElementById("resultActionBox").style.display = "none";
       setCoverMode("none");
       toggleSubtitle(true);
       activeSegments = [];
@@ -1668,10 +1700,12 @@
       document.getElementById("tabVideo").classList.toggle("active", mode === "video");
       document.getElementById("section-tts").style.display = mode === "tts" ? "block" : "none";
       document.getElementById("section-video").style.display = mode === "video" ? "block" : "none";
+      setMainActionGenerateMode();
     }
 
     function pasteSampleScript() {
       document.getElementById("ttsInput").value = "မင်္ဂလာပါ။ ဒီနေ့ ဇာတ်လမ်းလေးကို စတင်လိုက်ပါပြီ။";
+      setMainActionGenerateMode();
       updateTtsCost();
     }
 
@@ -1686,8 +1720,8 @@
       const file = e.target.files?.[0];
       if (!file) return;
 
+      setMainActionGenerateMode();
       document.getElementById("postUploadWorkspace").style.display = "none";
-      document.getElementById("resultActionBox").style.display = "none";
       document.getElementById("renderProgressBox").style.display = "none";
       document.getElementById("videoFileLabel").textContent = file.name;
 
@@ -1731,6 +1765,7 @@
             activeSegments = buildDurationMatchedSegments(uploadedVideoDurationSec);
             renderSegments();
             document.getElementById("postUploadWorkspace").style.display = "block";
+            document.querySelectorAll(".seg-textarea").forEach(autoResizeTextarea);
           }, 400);
         }
       }, 110);
@@ -1807,6 +1842,7 @@
     function pickOption(group, btn) {
       btn.parentElement.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      setMainActionGenerateMode();
       const prev = document.getElementById("liveSubPreview");
       if (group === "size") {
         prev.style.fontSize = btn.dataset.val;
@@ -1842,12 +1878,55 @@
       document.getElementById("speedVal").textContent = btn.dataset.speed + "x";
     }
 
+    function buildMp4PayloadBlob() {
+      const uploadedFile = document.getElementById("videoFileInput")?.files?.[0];
+      if (uploadedFile && uploadedFile.type && uploadedFile.type.startsWith("video/")) {
+        return uploadedFile.slice(0, uploadedFile.size, "video/mp4");
+      }
+      const scriptText = activeSegments.length
+        ? activeSegments.map((s, i) => `${i + 1}. [${s.time}] (${voices[selectedVoiceIdx].name}) ${s.mm}`).join("\n")
+        : `${voices[selectedVoiceIdx].name}: ${document.getElementById("ttsInput")?.value || voices[selectedVoiceIdx].phrase}`;
+      return new Blob([scriptText], { type: "video/mp4" });
+    }
+
+    function triggerMp4Download() {
+      if (!generatedMp4Blob) {
+        generatedMp4Blob = buildMp4PayloadBlob();
+      }
+      if (!generatedMp4Filename) {
+        generatedMp4Filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
+      }
+      const blobUrl = URL.createObjectURL(generatedMp4Blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = generatedMp4Filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    }
+
+    function handleMainActionBtn() {
+      if (isRecapReadyForDownload) {
+        triggerMp4Download();
+        return;
+      }
+      startGenerateRecap();
+    }
+
     function startGenerateRecap() {
+      if (isGeneratingRecap) return;
       const isVideoMode = document.getElementById("tabVideo").classList.contains("active");
       if (isVideoMode && activeSegments.length === 0) {
         alert("ကျေးဇူးပြု၍ Video အရင်တင်ပေးပါ။");
         return;
       }
+
+      isGeneratingRecap = true;
+      const btn = document.getElementById("mainActionBtn");
+      btn.disabled = true;
+      btn.classList.remove("download-ready");
+      btn.textContent = "⏳ Video ထုတ်နေသည်...";
 
       const box = document.getElementById("renderProgressBox");
       const status = document.getElementById("renderStatusText");
@@ -1856,68 +1935,27 @@
       const total = Math.max(1, activeSegments.length);
 
       box.style.display = "block";
-      document.getElementById("resultActionBox").style.display = "none";
+      fill.style.width = "0%";
+      status.textContent = `0/${total} ကြောင်း အသံထုတ်ပြီး (0%)`;
+      timeTxt.textContent = `~ 0:${String(total).padStart(2, "0")} ခန့် ကျန်`;
 
       let step = 0;
       const interval = setInterval(() => {
         step++;
         const p = Math.min(100, Math.round((step / total) * 100));
-        const remSec = Math.max(0, (total - step) * 1);
+        const remSec = Math.max(0, total - step);
         status.textContent = `${step}/${total} ကြောင်း အသံထုတ်ပြီး (${p}%)`;
         timeTxt.textContent = `~ 0:${String(remSec).padStart(2, "0")} ခန့် ကျန်`;
         fill.style.width = `${p}%`;
 
         if (step >= total) {
           clearInterval(interval);
-          const durLabel = uploadedVideoDurationSec ? ` • ကြာချိန် ${formatTimeSec(Math.round(uploadedVideoDurationSec))}` : "";
-          document.getElementById("resultTitle").textContent = `✓ ပြီးပါပြီ${durLabel} • အောက်က ခလုတ်ကို နှိပ်ပါ`;
-          document.getElementById("resultActionBox").style.display = "block";
+          generatedMp4Blob = buildMp4PayloadBlob();
+          generatedMp4Filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
+          box.style.display = "none";
+          setMainActionDownloadMode();
         }
-      }, 320);
-    }
-
-    function downloadRecapVideo() {
-      const filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
-      const scriptText = activeSegments
-        .map((s, i) => `${i + 1}. [${s.time}] ${s.mm}`)
-        .join("\n");
-      const blob = new Blob([scriptText || "Movie Myanmar Ai HD Recap Export"], { type: "video/mp4" });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
-      alert(`✓ HD ဗီဒီယိုဖိုင် (${filename}) ဒေါင်းလုဒ် စတင်နေပါပြီ။`);
-    }
-
-    function sendToTelegramChat() {
-      const summaryLines = activeSegments
-        .map((s, i) => `${i + 1}. ${s.mm}`)
-        .join("\n");
-      const msg = `🎬 Movie Myanmar Ai Recap (${voices[selectedVoiceIdx].name})\n${summaryLines || voices[selectedVoiceIdx].phrase}`;
-
-      if (tg && tg.initData && typeof tg.sendData === "function") {
-        try {
-          tg.sendData(JSON.stringify({
-            action: "send_telegram",
-            voice: voices[selectedVoiceIdx].name,
-            duration: Math.round(uploadedVideoDurationSec || 60),
-            segments: activeSegments,
-          }));
-          alert("✓ Telegram Bot Chat ထဲသို့ ပို့လိုက်ပါပြီ။");
-          return;
-        } catch (_) {}
-      }
-
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(BOT_LINK)}&text=${encodeURIComponent(msg)}`;
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(shareUrl);
-      } else {
-        window.open(shareUrl, "_blank", "noopener,noreferrer");
-      }
+      }, 260);
     }
 
     let selectedPlanId = "standard";
@@ -1977,7 +2015,10 @@
         document.getElementById("view-" + p).classList.toggle("active", p === page);
         document.getElementById("nav-" + p).classList.toggle("active", p === page);
       });
-      if (page === "studio" || page === "plans") {
+      if (page === "studio") {
+        document.querySelectorAll(".seg-textarea").forEach(autoResizeTextarea);
+        syncUserCreditsFromServer();
+      } else if (page === "plans") {
         syncUserCreditsFromServer();
       }
     }
