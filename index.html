@@ -469,47 +469,11 @@
       margin-bottom: 8px;
     }
 
-    .segment-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 5px;
-      flex-wrap: wrap;
-    }
-
     .segment-time {
       font-size: 11.5px;
       font-weight: 700;
       color: #38bdf8;
-    }
-
-    .speaker-toggle-group {
-      display: inline-flex;
-      gap: 5px;
-    }
-
-    .spk-btn {
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #221f36;
-      color: #d1d5db;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .spk-btn.active-male {
-      background: rgba(56, 189, 248, 0.24);
-      border-color: #38bdf8;
-      color: #bae6fd;
-    }
-
-    .spk-btn.active-female {
-      background: rgba(236, 72, 153, 0.24);
-      border-color: #f472b6;
-      color: #fbcfe8;
+      margin-bottom: 4px;
     }
 
     .segment-orig {
@@ -1074,12 +1038,8 @@
 
           <div class="card">
             <div class="sub-label-bar" style="margin-top:0;">
-              <span>✎ မြန်မာစာတန်း နှင့် အသံခွဲခြင်း (သီဟ / နီလာ)</span>
-              <button class="preview-audio-btn" type="button" onclick="autoAlternateSpeakers()">⚡ Auto ခွဲမယ်</button>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="hint-text" style="margin:0;">စကားပြောခန်းအလိုက် အသံခွဲရန် နှိပ်ပါ</span>
-              <span id="videoDurationTag" style="color:#5eead4; font-size:11px; font-weight:700;"></span>
+              <span>✎ မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
+              <span id="videoDurationTag" style="color:#5eead4; font-size:11px;"></span>
             </div>
             <div id="segmentsContainer"></div>
 
@@ -1129,8 +1089,8 @@
         <div class="progress-box" id="renderProgressBox">
           <div class="section-title" style="font-size:12px; color:#c4b5fd; margin-bottom:6px;">🎬 RECAP VIDEO</div>
           <div class="progress-label">
-            <span id="renderStatusText">0/6 ကြောင်း အသံထုတ်ပြီး (0%)</span>
-            <span id="renderTimeText">~ 0:06 ခန့် ကျန်</span>
+            <span id="renderStatusText">0/16 ကြောင်း အသံထုတ်ပြီး (0%)</span>
+            <span id="renderTimeText">~ 0:16 ခန့် ကျန်</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="renderFill" style="width: 0%;"></div>
@@ -1152,7 +1112,7 @@
           <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 77</div>
+        <div class="build-tag">build 78</div>
       </div>
     </div>
 
@@ -1513,8 +1473,8 @@
       { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", voice: "my-MM-ThihaNeural", rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
       { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", voice: "my-MM-NilarNeural", rate: 0.92, phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။" },
       { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", voice: "my-MM-ThihaNeural", rate: 0.98, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။" },
-      { name: "အမျိုးသမီး (နီလာ)", sub: "Female • my-MM-NilarNeural", icon: "👩", voice: "my-MM-NilarNeural", rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ နီလာ့အသံနဲ့ စကားပြောခန်း စတင်ပါပြီ။" },
-      { name: "အမျိုးသား (သီဟ)", sub: "Male • my-MM-ThihaNeural", icon: "👨", voice: "my-MM-ThihaNeural", rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ သီဟ့အသံနဲ့ ပြန်ဖြေပေးပါမယ်။" },
+      { name: "အမျိုးသမီး", sub: "နီလာ • Ai voice", icon: "👩", voice: "my-MM-NilarNeural", rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ နီလာ့အသံနဲ့ စတင်ပါပြီ။" },
+      { name: "အမျိုးသား", sub: "သီဟ • Ai voice", icon: "👨", voice: "my-MM-ThihaNeural", rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ သီဟ့အသံနဲ့ စတင်ပါပြီ။" },
     ];
 
     let selectedVoiceIdx = 0;
@@ -1617,61 +1577,48 @@
     }
 
     function buildDurationMatchedSegments(durationSec) {
-      const totalSec = Math.max(4, Math.round(durationSec || 24));
+      const totalSec = Math.max(8, Math.round(durationSec || 60));
       document.getElementById("videoDurationTag").textContent = `ကြာချိန်: ${formatTimeSec(totalSec)} အတိအကျ`;
 
-      const dialoguePairs = [
-        { speaker: "male", orig: "Are you sure the plan is ready for tonight?", mm: "ဒီညအတွက် အစီအစဉ်က အဆင်သင့် ဖြစ်ပြီလား။" },
-        { speaker: "female", orig: "Yes, everything is set and waiting for your signal.", mm: "ဟုတ်ကဲ့၊ အားလုံး အဆင်သင့် ဖြစ်နေပါပြီ။" },
-        { speaker: "male", orig: "Good, then let's move quietly before anyone notices.", mm: "ကောင်းပြီ၊ ဘယ်သူမှ သတိမထားမိခင် တိတ်တိတ်လေး သွားကြမယ်။" },
-        { speaker: "female", orig: "Wait—did you hear that sound behind the door?", mm: "ခဏနေဦး— တံခါးနောက်က အသံကို ကြားလိုက်လား။" },
-        { speaker: "male", orig: "Stay calm, I will check what is happening right now.", mm: "စိတ်အေးအေးထား၊ ဘာဖြစ်နေလဲ အခုပဲ ကြည့်လိုက်မယ်။" },
-        { speaker: "female", orig: "Be careful out there, we cannot afford a mistake.", mm: "သတိထားသွားနော်၊ အမှားအယွင်း ဖြစ်လို့ မရဘူး။" },
+      const fullRecapLines = [
+        { orig: "The short film opens with a quiet morning in the neighborhood.", mm: "ဇာတ်လမ်းတိုလေးရဲ့ အစမှာ ရပ်ကွက်ထဲက တိတ်ဆိတ်တဲ့ မနက်ခင်းတစ်ခုကို စပြထားတယ်။" },
+        { orig: "He packs his bag carefully before stepping out of the house.", mm: "အိမ်ပြင်မထွက်ခင် သူ့လွယ်အိတ်ကို သေသေချာချာ ထည့်နေပါတယ်။" },
+        { orig: "Everyone believes he is just going on a regular trip.", mm: "သူက ပုံမှန် ခရီးတစ်ခု ထွက်သွားတယ်လို့ပဲ လူတိုင်းက ထင်ထားကြတယ်။" },
+        { orig: "Yet the notebook inside holds clues nobody has noticed yet.", mm: "ဒါပေမဲ့ အိတ်ထဲက မှတ်စုစာအုပ်ထဲမှာ ဘယ်သူမှ သတိမထားမိသေးတဲ့ အချက်တွေ ရှိနေတယ်။" },
+        { orig: "At the station, a stranger watches him closely from a distance.", mm: "ဘူတာရုံမှာ လူစိမ်းတစ်ယောက်က သူ့ကို အဝေးကနေ သေချာ စောင့်ကြည့်နေတယ်။" },
+        { orig: "A sudden call changes the direction of his entire plan.", mm: "ရုတ်တရက် ဝင်လာတဲ့ ဖုန်းခေါ်ဆိုမှုတစ်ခုက သူ့အစီအစဉ်တစ်ခုလုံးကို ပြောင်းလဲသွားစေတယ်။" },
+        { orig: "He turns back toward the narrow alley near the old market.", mm: "သူက ဈေးဟောင်းနားက လမ်းသွယ်ကျဉ်းလေးဘက်ကို ပြန်လှည့်သွားတယ်။" },
+        { orig: "Footsteps echo behind him as the pace of the scene quickens.", mm: "ဇာတ်ဝင်ခန်းက ပိုမြန်လာပြီး သူ့နောက်က ခြေသံတွေ ထွက်ပေါ်လာတယ်။" },
+        { orig: "He slides behind a wooden stall to stay out of sight.", mm: "မြင်ကွင်းကနေ လွတ်အောင် သစ်သားဆိုင်ခန်းနောက်မှာ ဝင်ပုန်းလိုက်တယ်။" },
+        { orig: "A small key slips from his pocket onto the dusty floor.", mm: "သူ့အိတ်ကပ်ထဲက သော့သေးသေးလေးတစ်ချောင်း ဖုန်ထူနေတဲ့ ကြမ်းပြင်ပေါ် ကျသွားတယ်။" },
+        { orig: "Before anyone spots it, he picks it up with a calm expression.", mm: "ဘယ်သူမှ မမြင်ခင် သူက တည်ငြိမ်တဲ့ မျက်နှာနဲ့ ပြန်ကောက်ယူလိုက်တယ်။" },
+        { orig: "Now he understands why the message warned him not to trust them.", mm: "အခုမှပဲ သူတို့ကို မယုံဖို့ သတိပေးခဲ့တဲ့ စာရဲ့ အဓိပ္ပာယ်ကို သူ နားလည်သွားတယ်။" },
+        { orig: "He unlocks the back room and finds the missing document.", mm: "နောက်ခန်းတံခါးကို ဖွင့်လိုက်ပြီး ပျောက်နေတဲ့ စာရွက်စာတမ်းကို ရှာတွေ့သွားတယ်။" },
+        { orig: "Outside, sirens begin to sound somewhere down the street.", mm: "အပြင်ဘက် လမ်းတစ်နေရာမှာ ဥသြဆွဲသံတွေ စကြားလာရတယ်။" },
+        { orig: "He takes a deep breath and prepares for the final confrontation.", mm: "သူ အသက်ပြင်းပြင်းရှူပြီး နောက်ဆုံး ရင်ဆိုင်မှုအတွက် ပြင်ဆင်လိုက်တယ်။" },
+        { orig: "The scene closes with a single look that leaves everyone wondering.", mm: "အားလုံးကို စဉ်းစားစရာ ကျန်ခဲ့စေမယ့် အကြည့်တစ်ချက်နဲ့ ဇာတ်လမ်းကို အဆုံးသတ်ထားတယ်။" },
       ];
 
-      const stepSec = Math.max(2.5, totalSec / dialoguePairs.length);
-      return dialoguePairs.map((item, idx) => {
+      const stepSec = Math.max(2.0, totalSec / fullRecapLines.length);
+      return fullRecapLines.map((item, idx) => {
         const start = idx * stepSec;
         const end = Math.min(totalSec, (idx + 1) * stepSec);
         return {
           time: `${formatTimeSec(start)} - ${formatTimeSec(end)}`,
-          speaker: item.speaker,
           orig: item.orig,
           mm: item.mm,
         };
       });
     }
 
-    function setSegmentSpeaker(idx, spk) {
-      if (!activeSegments[idx]) return;
-      activeSegments[idx].speaker = spk;
-      renderSegments();
-    }
-
-    function autoAlternateSpeakers() {
-      if (!activeSegments.length) return;
-      activeSegments = activeSegments.map((seg, idx) => ({
-        ...seg,
-        speaker: idx % 2 === 0 ? "male" : "female",
-      }));
-      renderSegments();
-    }
-
     function renderSegments() {
       const container = document.getElementById("segmentsContainer");
       container.innerHTML = "";
       activeSegments.forEach((seg, idx) => {
-        const isMale = seg.speaker === "male";
         const div = document.createElement("div");
         div.className = "segment-item";
         div.innerHTML = `
-          <div class="segment-head">
-            <div class="segment-time">${seg.time}</div>
-            <div class="speaker-toggle-group">
-              <button class="spk-btn ${isMale ? "active-male" : ""}" type="button" onclick="setSegmentSpeaker(${idx}, 'male')">👨 သီဟ (ကျား)</button>
-              <button class="spk-btn ${!isMale ? "active-female" : ""}" type="button" onclick="setSegmentSpeaker(${idx}, 'female')">👩 နီလာ (မ)</button>
-            </div>
-          </div>
+          <div class="segment-time">${seg.time}</div>
           <div class="segment-orig">${seg.orig}</div>
           <textarea rows="2" oninput="updateSegText(${idx}, this.value)">${seg.mm}</textarea>
         `;
@@ -1748,7 +1695,7 @@
       const vid = document.getElementById("previewVideo");
       vid.src = url;
       vid.onloadedmetadata = () => {
-        uploadedVideoDurationSec = vid.duration || 24;
+        uploadedVideoDurationSec = vid.duration || 60;
       };
 
       const progBox = document.getElementById("universalProgressBox");
@@ -1771,12 +1718,12 @@
         } else if (p < 100) {
           progPct.textContent = p + "%";
           progFill.style.width = p + "%";
-          progTxt.textContent = "🎙 AI နားထောင်ပြီး မိန်းကလေး/ယောက်ျားလေး script ခွဲနေသည်...";
+          progTxt.textContent = "🎙 AI နားထောင်ပြီး ဇာတ်ကြောင်း script စာသားထုတ်နေသည်...";
         } else {
           clearInterval(interval);
           progPct.textContent = "100%";
           progFill.style.width = "100%";
-          progTxt.textContent = "✅ Script တိကျစွာ ရရှိပါပြီ";
+          progTxt.textContent = "✅ Script အပြည့်အစုံ ရရှိပါပြီ";
 
           setTimeout(() => {
             progBox.style.display = "none";
@@ -1914,11 +1861,9 @@
       let step = 0;
       const interval = setInterval(() => {
         step++;
-        const segObj = activeSegments[step - 1];
-        const voiceLabel = segObj?.speaker === "male" ? "သီဟ (ကျား)" : "နီလာ (မ)";
         const p = Math.min(100, Math.round((step / total) * 100));
-        const remSec = Math.max(0, (total - step) * 2);
-        status.textContent = `${step}/${total} ကြောင်း • ${voiceLabel} (${p}%)`;
+        const remSec = Math.max(0, (total - step) * 1);
+        status.textContent = `${step}/${total} ကြောင်း အသံထုတ်ပြီး (${p}%)`;
         timeTxt.textContent = `~ 0:${String(remSec).padStart(2, "0")} ခန့် ကျန်`;
         fill.style.width = `${p}%`;
 
@@ -1928,13 +1873,13 @@
           document.getElementById("resultTitle").textContent = `✓ ပြီးပါပြီ${durLabel} • အောက်က ခလုတ်ကို နှိပ်ပါ`;
           document.getElementById("resultActionBox").style.display = "block";
         }
-      }, 550);
+      }, 320);
     }
 
     function downloadRecapVideo() {
       const filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
       const scriptText = activeSegments
-        .map((s, i) => `${i + 1}. [${s.time}] (${s.speaker === "male" ? "Thiha/Male" : "Nilar/Female"}) ${s.mm}`)
+        .map((s, i) => `${i + 1}. [${s.time}] ${s.mm}`)
         .join("\n");
       const blob = new Blob([scriptText || "Movie Myanmar Ai HD Recap Export"], { type: "video/mp4" });
       const blobUrl = URL.createObjectURL(blob);
@@ -1950,15 +1895,16 @@
 
     function sendToTelegramChat() {
       const summaryLines = activeSegments
-        .map((s, i) => `${i + 1}. [${s.speaker === "male" ? "သီဟ" : "နီလာ"}] ${s.mm}`)
+        .map((s, i) => `${i + 1}. ${s.mm}`)
         .join("\n");
-      const msg = `🎬 Movie Myanmar Ai Recap (${formatTimeSec(Math.round(uploadedVideoDurationSec || 24))})\n${summaryLines || voices[selectedVoiceIdx].name}`;
+      const msg = `🎬 Movie Myanmar Ai Recap (${voices[selectedVoiceIdx].name})\n${summaryLines || voices[selectedVoiceIdx].phrase}`;
 
       if (tg && tg.initData && typeof tg.sendData === "function") {
         try {
           tg.sendData(JSON.stringify({
             action: "send_telegram",
-            duration: Math.round(uploadedVideoDurationSec || 24),
+            voice: voices[selectedVoiceIdx].name,
+            duration: Math.round(uploadedVideoDurationSec || 60),
             segments: activeSegments,
           }));
           alert("✓ Telegram Bot Chat ထဲသို့ ပို့လိုက်ပါပြီ။");
