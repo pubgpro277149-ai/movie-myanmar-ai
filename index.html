@@ -1074,7 +1074,7 @@
 
           <div class="card">
             <div class="sub-label-bar" style="margin-top:0;">
-              <span>✎ မြန်မာစာတန်း နှင့် အသံခွဲခြင်း (ယောက်ျားလေး / မိန်းကလေး)</span>
+              <span>✎ မြန်မာစာတန်း နှင့် အသံခွဲခြင်း (သီဟ / နီလာ)</span>
               <button class="preview-audio-btn" type="button" onclick="autoAlternateSpeakers()">⚡ Auto ခွဲမယ်</button>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -1099,9 +1099,9 @@
 
       <div class="card">
         <div class="section-title">
-          <span>🎙 Voice (တွဲရက်အသံ / ပုံသေအသံ)</span>
+          <span>🎙 Voice</span>
         </div>
-        <p class="hint-text">စကားပြောခန်းတွေမှာ ယောက်ျားလေး/မိန်းကလေး အသံခွဲထုတ်မယ်ဆိုရင် အောက်က အသံနှစ်ခုကို ရွေးထားပါ — ▶ နှိပ်ပြီး နားထောင်ကြည့်နိုင်ပါတယ်</p>
+        <p class="hint-text">အသံရွေးပါ ဒါမှမဟုတ် ကိုယ်ပိုင် sample တင်ပါ — ▶ နှိပ်ပြီး နမူနာ စကားပြောသံ နားထောင်ကြည့်နိုင်ပါတယ်</p>
 
         <div class="voice-grid" id="voiceGrid"></div>
 
@@ -1152,7 +1152,7 @@
           <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 76</div>
+        <div class="build-tag">build 77</div>
       </div>
     </div>
 
@@ -1508,10 +1508,13 @@
       styleGrid.appendChild(btn);
     });
 
-    // Core male (Thiha) and female (Nilar) voices for dialogue pairing
     const voices = [
-      { id: "female", name: "အမျိုးသမီး (နီလာ)", sub: "Female • my-MM-NilarNeural", icon: "👩", voice: "my-MM-NilarNeural", rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ နီလာ့အသံနဲ့ စကားပြောခန်း စတင်ပါပြီ။" },
-      { id: "male", name: "အမျိုးသား (သီဟ)", sub: "Male • my-MM-ThihaNeural", icon: "👨", voice: "my-MM-ThihaNeural", rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ သီဟ့အသံနဲ့ ပြန်ဖြေပေးပါမယ်။" },
+      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", voice: "my-MM-ThihaNeural", rate: 1.05, phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။" },
+      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", voice: "my-MM-ThihaNeural", rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
+      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", voice: "my-MM-NilarNeural", rate: 0.92, phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။" },
+      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", voice: "my-MM-ThihaNeural", rate: 0.98, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။" },
+      { name: "အမျိုးသမီး (နီလာ)", sub: "Female • my-MM-NilarNeural", icon: "👩", voice: "my-MM-NilarNeural", rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ နီလာ့အသံနဲ့ စကားပြောခန်း စတင်ပါပြီ။" },
+      { name: "အမျိုးသား (သီဟ)", sub: "Male • my-MM-ThihaNeural", icon: "👨", voice: "my-MM-ThihaNeural", rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ သီဟ့အသံနဲ့ ပြန်ဖြေပေးပါမယ်။" },
     ];
 
     let selectedVoiceIdx = 0;
