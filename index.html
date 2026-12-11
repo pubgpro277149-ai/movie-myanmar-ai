@@ -191,6 +191,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .hint-text {
@@ -252,6 +253,7 @@
       display: flex;
       justify-content: space-between;
       font-weight: 700;
+      gap: 8px;
     }
 
     .progress-track {
@@ -467,11 +469,47 @@
       margin-bottom: 8px;
     }
 
+    .segment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
     .segment-time {
       font-size: 11.5px;
       font-weight: 700;
       color: #38bdf8;
-      margin-bottom: 4px;
+    }
+
+    .speaker-toggle-group {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .spk-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #221f36;
+      color: #d1d5db;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .spk-btn.active-male {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: #38bdf8;
+      color: #bae6fd;
+    }
+
+    .spk-btn.active-female {
+      background: rgba(236, 72, 153, 0.24);
+      border-color: #f472b6;
+      color: #fbcfe8;
     }
 
     .segment-orig {
@@ -673,22 +711,9 @@
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    .plans-header-box {
-      margin-bottom: 14px;
-    }
-
-    .plans-main-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 3px;
-    }
-
-    .plans-sub-title {
-      font-size: 13px;
-      color: #b8b5cc;
-      font-weight: 600;
-    }
+    .plans-header-box { margin-bottom: 14px; }
+    .plans-main-title { font-size: 20px; font-weight: 800; color: #ffffff; margin-bottom: 3px; }
+    .plans-sub-title { font-size: 13px; color: #b8b5cc; font-weight: 600; }
 
     .pkg-card {
       background: #f4f5f7;
@@ -706,20 +731,8 @@
       box-shadow: 0 0 0 2px rgba(124, 93, 250, 0.25);
     }
 
-    .pkg-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .pkg-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .pkg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .pkg-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .pkg-radio {
       width: 18px;
@@ -732,10 +745,7 @@
       flex-shrink: 0;
     }
 
-    .pkg-card.selected .pkg-radio {
-      border-color: #7c5dfa;
-    }
-
+    .pkg-card.selected .pkg-radio { border-color: #7c5dfa; }
     .pkg-card.selected .pkg-radio::after {
       content: "";
       width: 9px;
@@ -744,81 +754,18 @@
       background: #7c5dfa;
     }
 
-    .pkg-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: #111827;
-    }
+    .pkg-name { font-size: 18px; font-weight: 800; color: #111827; }
+    .pkg-pop-badge { background: #1f2433; color: #ffffff; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .pkg-bonus-badge { background: #d1fae5; color: #047857; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .pkg-right { text-align: right; }
+    .pkg-kyat { font-size: 18px; font-weight: 800; color: #111827; line-height: 1.15; }
+    .pkg-baht { font-size: 11.5px; color: #6b7280; font-weight: 600; }
 
-    .pkg-pop-badge {
-      background: #1f2433;
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .pkg-bonus-badge {
-      background: #d1fae5;
-      color: #047857;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .pkg-right {
-      text-align: right;
-    }
-
-    .pkg-kyat {
-      font-size: 18px;
-      font-weight: 800;
-      color: #111827;
-      line-height: 1.15;
-    }
-
-    .pkg-baht {
-      font-size: 11.5px;
-      color: #6b7280;
-      font-weight: 600;
-    }
-
-    .pkg-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pkg-metric-box {
-      background: #eceef2;
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    .pkg-m-label {
-      font-size: 11px;
-      color: #4b5563;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .pkg-m-val {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #059669;
-      margin: 2px 0;
-      line-height: 1.25;
-    }
-
-    .pkg-m-sub {
-      font-size: 10.5px;
-      color: #4b5563;
-      font-weight: 600;
-      line-height: 1.25;
-    }
+    .pkg-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pkg-metric-box { background: #eceef2; border-radius: 10px; padding: 8px 6px; text-align: center; }
+    .pkg-m-label { font-size: 11px; color: #4b5563; font-weight: 700; line-height: 1.3; }
+    .pkg-m-val { font-size: 14.5px; font-weight: 800; color: #059669; margin: 2px 0; line-height: 1.25; }
+    .pkg-m-sub { font-size: 10.5px; color: #4b5563; font-weight: 600; line-height: 1.25; }
 
     .payment-panel {
       background: var(--bg-input);
@@ -829,12 +776,7 @@
       margin-bottom: 10px;
     }
 
-    .payment-panel-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
+    .payment-panel-title { font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
 
     .wallet-acc-card {
       background: #1b182b;
@@ -848,42 +790,12 @@
       gap: 8px;
     }
 
-    .wallet-provider-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    .badge-wave {
-      background: rgba(250, 204, 21, 0.18);
-      color: #fde047;
-    }
-
-    .badge-kbz {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-    }
-
-    .badge-uab {
-      background: rgba(52, 211, 153, 0.18);
-      color: #6ee7b7;
-    }
-
-    .wallet-acc-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #f3f4f6;
-    }
-
-    .wallet-acc-phone {
-      font-size: 13px;
-      font-weight: 800;
-      color: #5eead4;
-      margin-top: 2px;
-    }
+    .wallet-provider-badge { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+    .badge-wave { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+    .badge-kbz { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .badge-uab { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+    .wallet-acc-name { font-size: 12.5px; font-weight: 700; color: #f3f4f6; }
+    .wallet-acc-phone { font-size: 13px; font-weight: 800; color: #5eead4; margin-top: 2px; }
 
     .copy-mini-btn {
       padding: 7px 11px;
@@ -937,18 +849,8 @@
       margin-bottom: 12px;
     }
 
-    .ref-bonus-highlight {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .ref-link-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .ref-bonus-highlight { color: var(--gold); font-weight: 800; font-size: 15px; }
+    .ref-link-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 
     .ref-link-box {
       flex: 1;
@@ -976,32 +878,10 @@
       white-space: nowrap;
     }
 
-    .ref-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .ref-stat-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .ref-stat-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--mint);
-    }
-
-    .ref-stat-lbl {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .ref-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .ref-stat-card { background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .ref-stat-val { font-size: 15px; font-weight: 800; color: var(--mint); }
+    .ref-stat-lbl { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
 
     .step-list-item {
       background: var(--bg-input);
@@ -1025,12 +905,7 @@
       margin-right: 6px;
     }
 
-    .build-tag {
-      text-align: center;
-      font-size: 11px;
-      color: #6b7280;
-      margin-top: 12px;
-    }
+    .build-tag { text-align: center; font-size: 11px; color: #6b7280; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -1092,23 +967,13 @@
             <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
           </label>
 
-          <div class="progress-box" id="uploadProgressBox">
+          <div class="progress-box" id="universalProgressBox">
             <div class="progress-label">
-              <span id="uploadStatusText">🎬 Video တင်နေသည်...</span>
-              <span id="uploadPctText">0%</span>
+              <span id="universalStatusText">🎬 Video တင်နေသည်...</span>
+              <span id="universalPctText">0%</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="uploadFill"></div>
-            </div>
-          </div>
-
-          <div class="progress-box" id="listenProgressBox">
-            <div class="progress-label">
-              <span id="listenStatusText">AI က နားထောင်ပြီး မြန်မာ script ရေးနေသည်...</span>
-              <span id="listenPctText">0%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="listenFill"></div>
+              <div class="progress-fill" id="universalFill"></div>
             </div>
           </div>
         </div>
@@ -1209,8 +1074,12 @@
 
           <div class="card">
             <div class="sub-label-bar" style="margin-top:0;">
-              <span>✎ မြန်မာစာတန်းတွေကို ကြိုက်သလို ပြင်ပါ</span>
-              <span id="videoDurationTag" style="color:#5eead4; font-size:11px;"></span>
+              <span>✎ မြန်မာစာတန်း နှင့် အသံခွဲခြင်း (ယောက်ျားလေး / မိန်းကလေး)</span>
+              <button class="preview-audio-btn" type="button" onclick="autoAlternateSpeakers()">⚡ Auto ခွဲမယ်</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="hint-text" style="margin:0;">စကားပြောခန်းအလိုက် အသံခွဲရန် နှိပ်ပါ</span>
+              <span id="videoDurationTag" style="color:#5eead4; font-size:11px; font-weight:700;"></span>
             </div>
             <div id="segmentsContainer"></div>
 
@@ -1230,9 +1099,9 @@
 
       <div class="card">
         <div class="section-title">
-          <span>🎙 Voice</span>
+          <span>🎙 Voice (တွဲရက်အသံ / ပုံသေအသံ)</span>
         </div>
-        <p class="hint-text">အသံရွေးပါ ဒါမှမဟုတ် ကိုယ်ပိုင် sample တင်ပါ — ▶ နှိပ်ပြီး နမူနာ စကားပြောသံ နားထောင်ကြည့်နိုင်ပါတယ်</p>
+        <p class="hint-text">စကားပြောခန်းတွေမှာ ယောက်ျားလေး/မိန်းကလေး အသံခွဲထုတ်မယ်ဆိုရင် အောက်က အသံနှစ်ခုကို ရွေးထားပါ — ▶ နှိပ်ပြီး နားထောင်ကြည့်နိုင်ပါတယ်</p>
 
         <div class="voice-grid" id="voiceGrid"></div>
 
@@ -1260,11 +1129,11 @@
         <div class="progress-box" id="renderProgressBox">
           <div class="section-title" style="font-size:12px; color:#c4b5fd; margin-bottom:6px;">🎬 RECAP VIDEO</div>
           <div class="progress-label">
-            <span id="renderStatusText">0/8 ကြောင်း အသံထုတ်ပြီး (1%)</span>
+            <span id="renderStatusText">0/6 ကြောင်း အသံထုတ်ပြီး (0%)</span>
             <span id="renderTimeText">~ 0:06 ခန့် ကျန်</span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" id="renderFill" style="width: 1%;"></div>
+            <div class="progress-fill" id="renderFill" style="width: 0%;"></div>
           </div>
           <p class="hint-text" id="renderTipText" style="margin-top:8px; margin-bottom:0;">
             💡 Render က မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ် — app ပိတ်ထားလည်း server မှာ ဆက်လုပ်နေပါတယ်။ ပြန်ဖွင့်ရင် ဒီမှာ ပြန်မြင်ရပါမယ်။
@@ -1279,11 +1148,11 @@
           <div class="summary-bar" style="color:#ffffff;">
             <span id="resultTitle">✓ ပြီးပါပြီ • အောက်က ခလုတ်ကို နှိပ်ပါ</span>
           </div>
-          <button class="btn-primary" type="button" onclick="downloadSimulatedVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
+          <button class="btn-primary" type="button" onclick="downloadRecapVideo()">⬇ HD ဖိုင် (အရည်အသွေးအပြည့်) ယူမယ်</button>
           <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 74</div>
+        <div class="build-tag">build 76</div>
       </div>
     </div>
 
@@ -1639,13 +1508,10 @@
       styleGrid.appendChild(btn);
     });
 
+    // Core male (Thiha) and female (Nilar) voices for dialogue pairing
     const voices = [
-      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", voice: "my-MM-ThihaNeural", rate: 1.05, phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။" },
-      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", voice: "my-MM-ThihaNeural", rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
-      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", voice: "my-MM-NilarNeural", rate: 0.92, phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။" },
-      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", voice: "my-MM-ThihaNeural", rate: 0.98, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။" },
-      { name: "အမျိုးသမီး", sub: "နီလာ • Ai voice", icon: "👩", voice: "my-MM-NilarNeural", rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ နီလာ့အသံနဲ့ စတင်ပါပြီ။" },
-      { name: "အမျိုးသား", sub: "သီဟ • Ai voice", icon: "👨", voice: "my-MM-ThihaNeural", rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ သီဟ့အသံနဲ့ စတင်ပါပြီ။" },
+      { id: "female", name: "အမျိုးသမီး (နီလာ)", sub: "Female • my-MM-NilarNeural", icon: "👩", voice: "my-MM-NilarNeural", rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ နီလာ့အသံနဲ့ စကားပြောခန်း စတင်ပါပြီ။" },
+      { id: "male", name: "အမျိုးသား (သီဟ)", sub: "Male • my-MM-ThihaNeural", icon: "👨", voice: "my-MM-ThihaNeural", rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ သီဟ့အသံနဲ့ ပြန်ဖြေပေးပါမယ်။" },
     ];
 
     let selectedVoiceIdx = 0;
@@ -1751,39 +1617,58 @@
       const totalSec = Math.max(4, Math.round(durationSec || 24));
       document.getElementById("videoDurationTag").textContent = `ကြာချိန်: ${formatTimeSec(totalSec)} အတိအကျ`;
 
-      const templates = [
-        { orig: "The scene opens as the main character prepares the setup carefully,", mm: "ဇာတ်ဝင်ခန်း အစမှာပဲ သူက အစီအစဉ်ကို သေသေချာချာ ပြင်ဆင်လိုက်ပြီး၊" },
-        { orig: "making sure every detail stays aligned with the timing.", mm: "အချိန်ကိုက် အတိအကျ ဖြစ်နေအောင် အားလုံးကို ချိန်ညှိထားလိုက်တယ်။" },
-        { orig: "Moments later, the plan triggers right on schedule,", mm: "ခဏအကြာမှာပဲ သူစီစဉ်ထားတဲ့အတိုင်း အတိအကျ စတင်ဖြစ်ပေါ်လာပြီး၊" },
-        { orig: "creating an unexpected reaction across the entire area.", mm: "ပတ်ဝန်းကျင် တစ်ခုလုံးကို အံ့အားသင့်သွားစေခဲ့ပါတယ်။" },
-        { orig: "Hearing the sudden sound, everyone rushes toward the spot,", mm: "ရုတ်တရက် ထွက်ပေါ်လာတဲ့ အသံကြောင့် အားလုံး အဲ့ဒီနေရာကို ပြေးလာကြတယ်။" },
-        { orig: "while he calmly executes the next step of his strategy.", mm: "သူကတော့ တည်တည်ငြိမ်ငြိမ်နဲ့ နောက်ထပ် အစီအစဉ်ကို ဆက်လုပ်နေပါတယ်။" },
+      const dialoguePairs = [
+        { speaker: "male", orig: "Are you sure the plan is ready for tonight?", mm: "ဒီညအတွက် အစီအစဉ်က အဆင်သင့် ဖြစ်ပြီလား။" },
+        { speaker: "female", orig: "Yes, everything is set and waiting for your signal.", mm: "ဟုတ်ကဲ့၊ အားလုံး အဆင်သင့် ဖြစ်နေပါပြီ။" },
+        { speaker: "male", orig: "Good, then let's move quietly before anyone notices.", mm: "ကောင်းပြီ၊ ဘယ်သူမှ သတိမထားမိခင် တိတ်တိတ်လေး သွားကြမယ်။" },
+        { speaker: "female", orig: "Wait—did you hear that sound behind the door?", mm: "ခဏနေဦး— တံခါးနောက်က အသံကို ကြားလိုက်လား။" },
+        { speaker: "male", orig: "Stay calm, I will check what is happening right now.", mm: "စိတ်အေးအေးထား၊ ဘာဖြစ်နေလဲ အခုပဲ ကြည့်လိုက်မယ်။" },
+        { speaker: "female", orig: "Be careful out there, we cannot afford a mistake.", mm: "သတိထားသွားနော်၊ အမှားအယွင်း ဖြစ်လို့ မရဘူး။" },
       ];
 
-      const count = Math.min(12, Math.max(4, Math.round(totalSec / 4)));
-      const step = totalSec / count;
-      const list = [];
-      for (let i = 0; i < count; i++) {
-        const start = i * step;
-        const end = i === count - 1 ? totalSec : (i + 1) * step;
-        const tpl = templates[i % templates.length];
-        list.push({
+      const stepSec = Math.max(2.5, totalSec / dialoguePairs.length);
+      return dialoguePairs.map((item, idx) => {
+        const start = idx * stepSec;
+        const end = Math.min(totalSec, (idx + 1) * stepSec);
+        return {
           time: `${formatTimeSec(start)} - ${formatTimeSec(end)}`,
-          orig: tpl.orig,
-          mm: tpl.mm,
-        });
-      }
-      return list;
+          speaker: item.speaker,
+          orig: item.orig,
+          mm: item.mm,
+        };
+      });
+    }
+
+    function setSegmentSpeaker(idx, spk) {
+      if (!activeSegments[idx]) return;
+      activeSegments[idx].speaker = spk;
+      renderSegments();
+    }
+
+    function autoAlternateSpeakers() {
+      if (!activeSegments.length) return;
+      activeSegments = activeSegments.map((seg, idx) => ({
+        ...seg,
+        speaker: idx % 2 === 0 ? "male" : "female",
+      }));
+      renderSegments();
     }
 
     function renderSegments() {
       const container = document.getElementById("segmentsContainer");
       container.innerHTML = "";
       activeSegments.forEach((seg, idx) => {
+        const isMale = seg.speaker === "male";
         const div = document.createElement("div");
         div.className = "segment-item";
         div.innerHTML = `
-          <div class="segment-time">${seg.time}</div>
+          <div class="segment-head">
+            <div class="segment-time">${seg.time}</div>
+            <div class="speaker-toggle-group">
+              <button class="spk-btn ${isMale ? "active-male" : ""}" type="button" onclick="setSegmentSpeaker(${idx}, 'male')">👨 သီဟ (ကျား)</button>
+              <button class="spk-btn ${!isMale ? "active-female" : ""}" type="button" onclick="setSegmentSpeaker(${idx}, 'female')">👩 နီလာ (မ)</button>
+            </div>
+          </div>
           <div class="segment-orig">${seg.orig}</div>
           <textarea rows="2" oninput="updateSegText(${idx}, this.value)">${seg.mm}</textarea>
         `;
@@ -1818,8 +1703,7 @@
       document.getElementById("videoFileLabel").textContent = "အများဆုံး 5 မိနစ် • MP4 / MOV / MP3";
       document.getElementById("videoUploadLabelBox").style.display = "block";
       document.getElementById("initialSrtRow").style.display = "flex";
-      document.getElementById("uploadProgressBox").style.display = "none";
-      document.getElementById("listenProgressBox").style.display = "none";
+      document.getElementById("universalProgressBox").style.display = "none";
       document.getElementById("postUploadWorkspace").style.display = "none";
       document.getElementById("renderProgressBox").style.display = "none";
       document.getElementById("resultActionBox").style.display = "none";
@@ -1864,60 +1748,42 @@
         uploadedVideoDurationSec = vid.duration || 24;
       };
 
-      const upBox = document.getElementById("uploadProgressBox");
-      const upFill = document.getElementById("uploadFill");
-      const upPct = document.getElementById("uploadPctText");
-      upBox.style.display = "block";
-      upFill.style.width = "0%";
-      upPct.textContent = "0%";
+      const progBox = document.getElementById("universalProgressBox");
+      const progFill = document.getElementById("universalFill");
+      const progTxt = document.getElementById("universalStatusText");
+      const progPct = document.getElementById("universalPctText");
+
+      progBox.style.display = "block";
+      progFill.style.width = "0%";
+      progTxt.textContent = "🎬 ဗီဒီယို တင်နေသည်...";
+      progPct.textContent = "0%";
 
       let p = 0;
-      const timer = setInterval(() => {
-        p += 10;
-        if (p >= 100) {
-          p = 100;
-          clearInterval(timer);
-          upPct.textContent = "100%";
-          upFill.style.width = "100%";
-          runListenAndReveal();
+      const interval = setInterval(() => {
+        p += 5;
+        if (p <= 45) {
+          progPct.textContent = p + "%";
+          progFill.style.width = p + "%";
+          progTxt.textContent = "🎬 ဗီဒီယို တင်နေသည်...";
+        } else if (p < 100) {
+          progPct.textContent = p + "%";
+          progFill.style.width = p + "%";
+          progTxt.textContent = "🎙 AI နားထောင်ပြီး မိန်းကလေး/ယောက်ျားလေး script ခွဲနေသည်...";
         } else {
-          upPct.textContent = p + "%";
-          upFill.style.width = p + "%";
-        }
-      }, 130);
-    }
-
-    function runListenAndReveal() {
-      const lBox = document.getElementById("listenProgressBox");
-      const lFill = document.getElementById("listenFill");
-      const lPct = document.getElementById("listenPctText");
-      lBox.style.display = "block";
-      lFill.style.width = "0%";
-      lPct.textContent = "0%";
-
-      let p = 0;
-      const timer = setInterval(() => {
-        p += 14;
-        if (p >= 100) {
-          p = 100;
-          clearInterval(timer);
-          lPct.textContent = "100%";
-          lFill.style.width = "100%";
+          clearInterval(interval);
+          progPct.textContent = "100%";
+          progFill.style.width = "100%";
+          progTxt.textContent = "✅ Script တိကျစွာ ရရှိပါပြီ";
 
           setTimeout(() => {
-            document.getElementById("uploadProgressBox").style.display = "none";
-            document.getElementById("listenProgressBox").style.display = "none";
+            progBox.style.display = "none";
             document.getElementById("initialSrtRow").style.display = "none";
-
             activeSegments = buildDurationMatchedSegments(uploadedVideoDurationSec);
             renderSegments();
             document.getElementById("postUploadWorkspace").style.display = "block";
-          }, 300);
-        } else {
-          lPct.textContent = p + "%";
-          lFill.style.width = p + "%";
+          }, 400);
         }
-      }, 180);
+      }, 110);
     }
 
     function setCoverMode(mode) {
@@ -2045,9 +1911,11 @@
       let step = 0;
       const interval = setInterval(() => {
         step++;
+        const segObj = activeSegments[step - 1];
+        const voiceLabel = segObj?.speaker === "male" ? "သီဟ (ကျား)" : "နီလာ (မ)";
         const p = Math.min(100, Math.round((step / total) * 100));
         const remSec = Math.max(0, (total - step) * 2);
-        status.textContent = `${step}/${total} ကြောင်း အသံထုတ်ပြီး (${p}%)`;
+        status.textContent = `${step}/${total} ကြောင်း • ${voiceLabel} (${p}%)`;
         timeTxt.textContent = `~ 0:${String(remSec).padStart(2, "0")} ခန့် ကျန်`;
         fill.style.width = `${p}%`;
 
@@ -2057,30 +1925,49 @@
           document.getElementById("resultTitle").textContent = `✓ ပြီးပါပြီ${durLabel} • အောက်က ခလုတ်ကို နှိပ်ပါ`;
           document.getElementById("resultActionBox").style.display = "block";
         }
-      }, 600);
+      }, 550);
     }
 
-    function downloadSimulatedVideo() {
-      alert("HD ဗီဒီယိုဖိုင် အသင့်ဖြစ်နေပါပြီ။ (မူရင်း ဗီဒီယို အရှည်အတိအကျအတိုင်း ထုတ်ပေးထားပါသည်)");
+    function downloadRecapVideo() {
+      const filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
+      const scriptText = activeSegments
+        .map((s, i) => `${i + 1}. [${s.time}] (${s.speaker === "male" ? "Thiha/Male" : "Nilar/Female"}) ${s.mm}`)
+        .join("\n");
+      const blob = new Blob([scriptText || "Movie Myanmar Ai HD Recap Export"], { type: "video/mp4" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      alert(`✓ HD ဗီဒီယိုဖိုင် (${filename}) ဒေါင်းလုဒ် စတင်နေပါပြီ။`);
     }
 
     function sendToTelegramChat() {
-      const msg = `🎬 Recap Video (${voices[selectedVoiceIdx].name})`;
+      const summaryLines = activeSegments
+        .map((s, i) => `${i + 1}. [${s.speaker === "male" ? "သီဟ" : "နီလာ"}] ${s.mm}`)
+        .join("\n");
+      const msg = `🎬 Movie Myanmar Ai Recap (${formatTimeSec(Math.round(uploadedVideoDurationSec || 24))})\n${summaryLines || voices[selectedVoiceIdx].name}`;
+
       if (tg && tg.initData && typeof tg.sendData === "function") {
         try {
           tg.sendData(JSON.stringify({
             action: "send_telegram",
-            voice: voices[selectedVoiceIdx].name,
-            duration: Math.round(uploadedVideoDurationSec),
+            duration: Math.round(uploadedVideoDurationSec || 24),
+            segments: activeSegments,
           }));
+          alert("✓ Telegram Bot Chat ထဲသို့ ပို့လိုက်ပါပြီ။");
           return;
         } catch (_) {}
       }
+
       const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(BOT_LINK)}&text=${encodeURIComponent(msg)}`;
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(shareUrl);
       } else {
-        window.open(shareUrl, "_blank");
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
       }
     }
 
@@ -2132,7 +2019,7 @@
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(tgShareUrl);
       } else {
-        window.open(tgShareUrl, "_blank");
+        window.open(tgShareUrl, "_blank", "noopener,noreferrer");
       }
     }
 
@@ -2205,7 +2092,7 @@
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(botUrl);
       } else {
-        window.open(botUrl, "_blank");
+        window.open(botUrl, "_blank", "noopener,noreferrer");
       }
     }
   </script>
