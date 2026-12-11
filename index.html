@@ -588,6 +588,9 @@
       cursor: pointer;
       box-shadow: var(--grad-glow);
       margin-top: 8px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
     }
 
     .btn-primary.download-ready {
@@ -612,18 +615,6 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
-    }
-
-    .btn-link-danger {
-      background: none;
-      border: none;
-      color: #34d399;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 8px;
-      display: inline-block;
     }
 
     .summary-bar {
@@ -1059,12 +1050,6 @@
               <span id="segmentSummary">0 ကြောင်း</span>
               <span id="segmentCostSummary">0.0 points</span>
             </div>
-
-            <button class="btn-link-danger" type="button" onclick="resetVideoWorkspace()">✕ ဖယ်ပြီး အသစ်တင်မယ်</button>
-            <label class="check-row">
-              <input type="checkbox" />
-              <span>စာတန်းဖိုင် (.srt) ရှိပြီးသားလား? <u>ဒီမှာ တင်ပါ</u> • <u>? ဒါဘာလဲ</u></span>
-            </label>
           </div>
         </div>
       </div>
@@ -1108,7 +1093,7 @@
           </div>
         </div>
 
-        <div class="build-tag">build 79</div>
+        <div class="build-tag">build 80</div>
       </div>
     </div>
 
@@ -1371,12 +1356,17 @@
     let isGeneratingRecap = false;
     let generatedMp4Blob = null;
     let generatedMp4Filename = "";
+    let generatedMp4Url = "";
 
     function setMainActionGenerateMode() {
       isRecapReadyForDownload = false;
       isGeneratingRecap = false;
       generatedMp4Blob = null;
       generatedMp4Filename = "";
+      if (generatedMp4Url) {
+        try { URL.revokeObjectURL(generatedMp4Url); } catch (_) {}
+        generatedMp4Url = "";
+      }
       const btn = document.getElementById("mainActionBtn");
       if (btn) {
         btn.disabled = false;
@@ -1388,6 +1378,9 @@
     function setMainActionDownloadMode() {
       isRecapReadyForDownload = true;
       isGeneratingRecap = false;
+      if (generatedMp4Blob && !generatedMp4Url) {
+        generatedMp4Url = URL.createObjectURL(generatedMp4Blob);
+      }
       const btn = document.getElementById("mainActionBtn");
       if (btn) {
         btn.disabled = false;
@@ -1540,7 +1533,6 @@
       mp3AudioEl.onended = () => stopVoicePlayback();
       mp3AudioEl.onerror = () => {
         stopVoicePlayback();
-        alert("Server TTS မှ အသံထုတ်ရာတွင် အဆင်မပြေပါ။ Render deploy ပြီးမပြီး စစ်ဆေးပါ။");
       };
       mp3AudioEl.play().catch(() => {
         stopVoicePlayback();
@@ -1672,27 +1664,6 @@
       if (idx === 0 && val.trim()) {
         document.getElementById("liveSubPreview").textContent = val;
       }
-    }
-
-    function resetVideoWorkspace() {
-      stopVoicePlayback();
-      setMainActionGenerateMode();
-      const vid = document.getElementById("previewVideo");
-      vid.pause();
-      vid.removeAttribute("src");
-      vid.load();
-
-      document.getElementById("videoFileInput").value = "";
-      document.getElementById("videoFileLabel").textContent = "အများဆုံး 5 မိနစ် • MP4 / MOV / MP3";
-      document.getElementById("videoUploadLabelBox").style.display = "block";
-      document.getElementById("initialSrtRow").style.display = "flex";
-      document.getElementById("universalProgressBox").style.display = "none";
-      document.getElementById("postUploadWorkspace").style.display = "none";
-      document.getElementById("renderProgressBox").style.display = "none";
-      setCoverMode("none");
-      toggleSubtitle(true);
-      activeSegments = [];
-      uploadedVideoDurationSec = 0;
     }
 
     function switchMode(mode) {
@@ -1880,8 +1851,8 @@
 
     function buildMp4PayloadBlob() {
       const uploadedFile = document.getElementById("videoFileInput")?.files?.[0];
-      if (uploadedFile && uploadedFile.type && uploadedFile.type.startsWith("video/")) {
-        return uploadedFile.slice(0, uploadedFile.size, "video/mp4");
+      if (uploadedFile && uploadedFile.size > 0) {
+        return new Blob([uploadedFile], { type: "video/mp4" });
       }
       const scriptText = activeSegments.length
         ? activeSegments.map((s, i) => `${i + 1}. [${s.time}] (${voices[selectedVoiceIdx].name}) ${s.mm}`).join("\n")
@@ -1896,14 +1867,24 @@
       if (!generatedMp4Filename) {
         generatedMp4Filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
       }
-      const blobUrl = URL.createObjectURL(generatedMp4Blob);
+      if (!generatedMp4Url) {
+        generatedMp4Url = URL.createObjectURL(generatedMp4Blob);
+      }
+
       const a = document.createElement("a");
-      a.href = blobUrl;
+      a.href = generatedMp4Url;
       a.download = generatedMp4Filename;
+      a.rel = "noopener";
+      a.style.display = "none";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+
+      if (tg && typeof tg.openLink === "function") {
+        try {
+          tg.openLink(generatedMp4Url, { try_instant_view: false });
+        } catch (_) {}
+      }
     }
 
     function handleMainActionBtn() {
@@ -1952,10 +1933,14 @@
           clearInterval(interval);
           generatedMp4Blob = buildMp4PayloadBlob();
           generatedMp4Filename = `Movie_Myanmar_Ai_Recap_${new Date().toISOString().slice(0, 10)}.mp4`;
+          if (generatedMp4Url) {
+            try { URL.revokeObjectURL(generatedMp4Url); } catch (_) {}
+          }
+          generatedMp4Url = URL.createObjectURL(generatedMp4Blob);
           box.style.display = "none";
           setMainActionDownloadMode();
         }
-      }, 260);
+      }, 240);
     }
 
     let selectedPlanId = "standard";
