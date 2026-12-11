@@ -1042,7 +1042,7 @@
           <div class="brand-sub" id="greetingText">Hi, K S P</div>
         </div>
       </div>
-      <div class="points-pill" id="headerPoints">● 45.8 points</div>
+      <div class="points-pill" id="headerPoints">● 100 points</div>
     </div>
 
     <div id="view-studio" class="page-view active">
@@ -1282,7 +1282,7 @@
           <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 70</div>
+        <div class="build-tag">build 71</div>
       </div>
     </div>
 
@@ -1535,11 +1535,46 @@
     const BOT_USERNAME = "MovieMyanmarAi9_Bot";
     const BOT_LINK = "https://t.me/MovieMyanmarAi9_Bot";
     const ADMIN_ID = "1638781080";
-    // Backend server endpoint that forwards receipt image to Telegram Bot API
-    const RECEIPT_UPLOAD_API_URL = "https://movie-myanmar-bot-server.onrender.com/api/upload-receipt";
+    const SERVER_BASE_URL = "https://movie-myanmar-bot-server.onrender.com";
+    const RECEIPT_UPLOAD_API_URL = `${SERVER_BASE_URL}/api/upload-receipt`;
 
     let tgUserId = ADMIN_ID;
     let tgUserName = "K S P";
+    let currentCredits = 100;
+
+    function renderHeaderPoints() {
+      const el = document.getElementById("headerPoints");
+      if (el) {
+        const formatted = Number.isInteger(currentCredits)
+          ? currentCredits.toLocaleString()
+          : currentCredits.toFixed(1);
+        el.textContent = `● ${formatted} points`;
+      }
+    }
+
+    async function syncUserCreditsFromServer() {
+      const storageKey = `mma_welcome_seen_${tgUserId}`;
+      const localCached = localStorage.getItem(`mma_credits_${tgUserId}`);
+      if (localCached !== null) {
+        currentCredits = parseFloat(localCached) || 0;
+        renderHeaderPoints();
+      } else if (!localStorage.getItem(storageKey)) {
+        currentCredits = 100;
+        renderHeaderPoints();
+      }
+
+      try {
+        const url = `${SERVER_BASE_URL}/api/user-credit?user_id=${encodeURIComponent(tgUserId)}&user_name=${encodeURIComponent(tgUserName)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (res.ok && data.ok && typeof data.credits === "number") {
+          currentCredits = data.credits;
+          localStorage.setItem(storageKey, "1");
+          localStorage.setItem(`mma_credits_${tgUserId}`, String(currentCredits));
+          renderHeaderPoints();
+        }
+      } catch (_) {}
+    }
 
     if (tg) {
       try {
@@ -1555,6 +1590,9 @@
         tgUserId = String(u.id);
       }
     }
+
+    renderHeaderPoints();
+    syncUserCreditsFromServer();
 
     const referralUrl = `${BOT_LINK}?start=ref_${tgUserId}`;
     document.getElementById("referralLinkText").textContent = referralUrl;
@@ -1642,122 +1680,47 @@
       document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
     }
 
-    function tryPlayAudioUrl(url, playbackRateVal, onSuccessStart, onFail) {
-      const audio = new Audio(url);
-      audio.playbackRate = playbackRateVal;
-      currentAudioEl = audio;
-
-      let started = false;
-      const guard = setTimeout(() => {
-        if (!started) {
-          audio.pause();
-          onFail();
-        }
-      }, 2400);
-
-      audio.onplaying = () => {
-        started = true;
-        clearTimeout(guard);
-        if (onSuccessStart) onSuccessStart();
-      };
-
-      audio.onended = () => {
-        clearTimeout(guard);
-        stopVoicePlayback();
-      };
-
-      audio.onerror = () => {
-        clearTimeout(guard);
-        onFail();
-      };
-
-      audio.play().catch(() => {
-        clearTimeout(guard);
-        onFail();
-      });
-    }
-
     function playBurmeseSpeechForVoice(voiceObj, speedFactor) {
       const rate = Math.max(0.65, Math.min(1.6, speedFactor * (voiceObj.rate || 1.0)));
-      const ratePct = Math.round((rate - 1) * 100);
-      const rateParam = (ratePct >= 0 ? "+" : "") + ratePct + "%";
-      const edgeUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(voiceObj.phrase)}&voice=${voiceObj.voiceId}&rate=${encodeURIComponent(rateParam)}`;
 
-      tryPlayAudioUrl(edgeUrl, rate, null, () => {
-        if ("speechSynthesis" in window) {
+      if ("speechSynthesis" in window) {
+        try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(voiceObj.phrase);
-          utter.lang = "my-MM";
+          const voicesList = window.speechSynthesis.getVoices() || [];
+          const mmVoice = voicesList.find((v) => v.lang && v.lang.toLowerCase().includes("my"));
+          const fallbackVoice = mmVoice || voicesList.find((v) => v.lang && v.lang.toLowerCase().includes("en")) || voicesList[0];
+
+          const speakText = mmVoice ? voiceObj.phrase : `${voiceObj.name}. ${voiceObj.sub}.`;
+          const utter = new SpeechSynthesisUtterance(speakText);
+          utter.lang = mmVoice ? mmVoice.lang : (fallbackVoice?.lang || "en-US");
+          if (fallbackVoice) utter.voice = fallbackVoice;
           utter.rate = rate;
           utter.pitch = voiceObj.pitch;
-          const mmVoice = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().includes("my"));
-          if (mmVoice) utter.voice = mmVoice;
 
-          let ended = false;
-          const done = () => {
-            if (ended) return;
-            ended = true;
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
             stopVoicePlayback();
           };
-          utter.onend = done;
-          utter.onerror = () => playSoftSpeechCadence(voiceObj, rate);
+
+          utter.onend = finish;
+          utter.onerror = () => finish();
+
           window.speechSynthesis.speak(utter);
-          speechTimer = setTimeout(done, 3400);
-        } else {
-          playSoftSpeechCadence(voiceObj, rate);
-        }
-      });
-    }
-
-    function playSoftSpeechCadence(voiceObj, rateVal) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) {
-        stopVoicePlayback();
-        return;
+          speechTimer = setTimeout(finish, 4500);
+          return;
+        } catch (_) {}
       }
-      try {
-        const ctx = new AudioCtx();
-        const baseFreq = 165 * voiceObj.pitch;
-        const step = 0.22 / rateVal;
-        const syllables = 6;
 
-        for (let i = 0; i < syllables; i++) {
-          const t0 = ctx.currentTime + i * step;
-          const osc = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const gain = ctx.createGain();
-
-          osc.type = "triangle";
-          const pitchWave = [1.0, 1.15, 0.92, 1.1, 0.96, 0.85][i % 6];
-          osc.frequency.setValueAtTime(baseFreq * pitchWave, t0);
-
-          filter.type = "bandpass";
-          filter.frequency.setValueAtTime(620 * voiceObj.pitch, t0);
-          filter.Q.setValueAtTime(1.8, t0);
-
-          gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.linearRampToValueAtTime(0.11, t0 + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + step * 0.85);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(t0);
-          osc.stop(t0 + step * 0.9);
-        }
-
-        speechTimer = setTimeout(() => {
-          ctx.close().catch(() => {});
-          stopVoicePlayback();
-        }, Math.ceil(syllables * step * 1000) + 120);
-      } catch (err) {
-        stopVoicePlayback();
-      }
+      stopVoicePlayback();
     }
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
     }
 
     function toggleVoiceSample(idx) {
@@ -2213,6 +2176,9 @@
         document.getElementById("view-" + p).classList.toggle("active", p === page);
         document.getElementById("nav-" + p).classList.toggle("active", p === page);
       });
+      if (page === "studio" || page === "plans") {
+        syncUserCreditsFromServer();
+      }
     }
 
     async function openBotTopup() {
