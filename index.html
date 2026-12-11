@@ -532,12 +532,12 @@
     }
 
     .play-circle {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      border: none;
-      background: #3b3754;
-      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #4b4668;
+      color: #ffffff;
       font-weight: 800;
       font-size: 11px;
       cursor: pointer;
@@ -550,6 +550,7 @@
     .play-circle.playing {
       background: var(--grad-btn);
       color: #ffffff;
+      border-color: #5eead4;
     }
 
     .preview-audio-btn {
@@ -1282,7 +1283,7 @@
           <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 71</div>
+        <div class="build-tag">build 72</div>
       </div>
     </div>
 
@@ -1638,38 +1639,80 @@
       styleGrid.appendChild(btn);
     });
 
+    function createToneWavDataUri(freqStart, freqEnd, rateVal) {
+      const sampleRate = 22050;
+      const duration = Math.max(0.9, Math.min(2.2, 1.5 / (rateVal || 1)));
+      const numSamples = Math.floor(sampleRate * duration);
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, numSamples * 2, true);
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const progress = i / numSamples;
+        const phrasePulse = 0.55 + 0.45 * Math.sin(2 * Math.PI * 3.2 * t);
+        const env = Math.min(1, progress * 12) * Math.min(1, (1 - progress) * 10);
+        const freq = freqStart + (freqEnd - freqStart) * progress;
+        const sample = Math.sin(2 * Math.PI * freq * t) * 0.35 * phrasePulse * env;
+        const intVal = Math.max(-32768, Math.min(32767, Math.floor(sample * 32767)));
+        view.setInt16(44 + i * 2, intVal, true);
+      }
+
+      let binary = "";
+      const bytes = new Uint8Array(buffer);
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return "data:audio/wav;base64," + btoa(binary);
+    }
+
     const voices = [
-      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", voiceId: "my-MM-ThihaNeural", pitch: 1.0, rate: 1.05, phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။" },
-      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", voiceId: "my-MM-ThihaNeural", pitch: 1.12, rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
-      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", voiceId: "my-MM-NilarNeural", pitch: 0.96, rate: 0.92, phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။" },
-      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", voiceId: "my-MM-ThihaNeural", pitch: 0.94, rate: 0.98, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။" },
-      { name: "ဟာသ ပြောသူ", sub: "Comedy", icon: "😂", voiceId: "my-MM-ThihaNeural", pitch: 1.2, rate: 1.14, phrase: "ဟားဟား၊ အဲ့ဒါတော့ တကယ်ရယ်ရတယ်ဗျာ။" },
-      { name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ", sub: "Comedy story", icon: "🎭", voiceId: "my-MM-NilarNeural", pitch: 1.12, rate: 1.06, phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်နော်။" },
-      { name: "အမျိုးသမီး", sub: "Ai voice", icon: "👩", voiceId: "my-MM-NilarNeural", pitch: 1.06, rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ အဆင်သင့် ဖြစ်ပါပြီ။" },
-      { name: "အမျိုးသား", sub: "Ai voice", icon: "👨", voiceId: "my-MM-ThihaNeural", pitch: 0.96, rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု စတင်ပါပြီ။" },
-      { name: "ကလေး", sub: "Ai voice", icon: "🧒", voiceId: "my-MM-NilarNeural", pitch: 1.38, rate: 1.1, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
-      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", icon: "🎓", voiceId: "my-MM-NilarNeural", pitch: 1.0, rate: 0.98, phrase: "ဒီဗဟုသုတလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
+      { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", f1: 185, f2: 240, rate: 1.05, phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။" },
+      { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", f1: 220, f2: 290, rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
+      { name: "ပုံပြင်ပြောသူ", sub: "Storytelling", icon: "📖", f1: 170, f2: 205, rate: 0.92, phrase: "ရှေးရှေးတုန်းကပေါ့၊ ပုံပြင်လေး တစ်ပုဒ် စပြောပါမယ်။" },
+      { name: "ဇာတ်လမ်း ပြောသူ", sub: "Narration", icon: "🎬", f1: 165, f2: 195, rate: 0.98, phrase: "သူ့ရဲ့ နောက်ထပ်ခြေလှမ်းကို ကြည့်လိုက်ရအောင်။" },
+      { name: "ဟာသ ပြောသူ", sub: "Comedy", icon: "😂", f1: 240, f2: 320, rate: 1.14, phrase: "ဟားဟား၊ အဲ့ဒါတော့ တကယ်ရယ်ရတယ်ဗျာ။" },
+      { name: "ဟာသ ဇာတ်လမ်း တင်ဆက်သူ", sub: "Comedy story", icon: "🎭", f1: 215, f2: 275, rate: 1.06, phrase: "အဲ့လိုနဲ့ ဟာသဇာတ်လမ်းလေး စလိုက်ရအောင်နော်။" },
+      { name: "အမျိုးသမီး", sub: "Ai voice", icon: "👩", f1: 230, f2: 270, rate: 1.0, phrase: "မင်္ဂလာပါရှင်၊ အဆင်သင့် ဖြစ်ပါပြီ။" },
+      { name: "အမျိုးသား", sub: "Ai voice", icon: "👨", f1: 155, f2: 185, rate: 1.0, phrase: "မင်္ဂလာပါ ခင်ဗျ၊ အခု စတင်ပါပြီ။" },
+      { name: "ကလေး", sub: "Ai voice", icon: "🧒", f1: 290, f2: 360, rate: 1.1, phrase: "ဟေး... အရမ်းပျော်ဖို့ ကောင်းတယ်နော်။" },
+      { name: "ပညာပေး ဇာတ်လမ်းတင်ဆက်သူ", sub: "NEW", icon: "🎓", f1: 195, f2: 230, rate: 0.98, phrase: "ဒီဗဟုသုတလေးက နေ့စဉ်ဘဝမှာ အရမ်းအသုံးဝင်ပါတယ်။" },
     ];
 
     let selectedVoiceIdx = 0;
     let playingVoiceIdx = null;
     let playingSpeed = false;
     let currentSpeed = 1.0;
-    let currentAudioEl = null;
-    let speechTimer = null;
+    let audioPlayer = null;
+    let fallbackTimer = null;
 
     function stopVoicePlayback() {
-      if (speechTimer) {
-        clearTimeout(speechTimer);
-        speechTimer = null;
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
       }
-      if (currentAudioEl) {
-        currentAudioEl.pause();
-        currentAudioEl.currentTime = 0;
-        currentAudioEl = null;
+      if (audioPlayer) {
+        try {
+          audioPlayer.pause();
+          audioPlayer.currentTime = 0;
+        } catch (_) {}
       }
       if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+        try { window.speechSynthesis.cancel(); } catch (_) {}
       }
       playingVoiceIdx = null;
       playingSpeed = false;
@@ -1680,47 +1723,48 @@
       document.getElementById("speedPreviewBtn").textContent = "▶ နားထောင်ကြည့်မယ်";
     }
 
-    function playBurmeseSpeechForVoice(voiceObj, speedFactor) {
+    function playVoicePreview(voiceObj, speedFactor) {
       const rate = Math.max(0.65, Math.min(1.6, speedFactor * (voiceObj.rate || 1.0)));
+
+      if (!audioPlayer) {
+        audioPlayer = new Audio();
+        audioPlayer.preload = "auto";
+      }
+
+      audioPlayer.onended = () => stopVoicePlayback();
+      audioPlayer.onerror = () => stopVoicePlayback();
+
+      try {
+        audioPlayer.src = createToneWavDataUri(voiceObj.f1, voiceObj.f2, rate);
+        audioPlayer.playbackRate = rate;
+        const p = audioPlayer.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      } catch (_) {}
 
       if ("speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
-          const voicesList = window.speechSynthesis.getVoices() || [];
-          const mmVoice = voicesList.find((v) => v.lang && v.lang.toLowerCase().includes("my"));
-          const fallbackVoice = mmVoice || voicesList.find((v) => v.lang && v.lang.toLowerCase().includes("en")) || voicesList[0];
-
-          const speakText = mmVoice ? voiceObj.phrase : `${voiceObj.name}. ${voiceObj.sub}.`;
-          const utter = new SpeechSynthesisUtterance(speakText);
-          utter.lang = mmVoice ? mmVoice.lang : (fallbackVoice?.lang || "en-US");
-          if (fallbackVoice) utter.voice = fallbackVoice;
+          const list = window.speechSynthesis.getVoices() || [];
+          const mmVoice = list.find((v) => v.lang && v.lang.toLowerCase().includes("my"));
+          const utter = new SpeechSynthesisUtterance(mmVoice ? voiceObj.phrase : voiceObj.sub);
+          if (mmVoice) {
+            utter.voice = mmVoice;
+            utter.lang = mmVoice.lang;
+          }
           utter.rate = rate;
-          utter.pitch = voiceObj.pitch;
-
-          let finished = false;
-          const finish = () => {
-            if (finished) return;
-            finished = true;
-            stopVoicePlayback();
-          };
-
-          utter.onend = finish;
-          utter.onerror = () => finish();
-
           window.speechSynthesis.speak(utter);
-          speechTimer = setTimeout(finish, 4500);
-          return;
         } catch (_) {}
       }
 
-      stopVoicePlayback();
+      fallbackTimer = setTimeout(() => {
+        stopVoicePlayback();
+      }, Math.ceil(1600 / rate));
     }
 
     if ("speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
+      try { window.speechSynthesis.getVoices(); } catch (_) {}
     }
 
     function toggleVoiceSample(idx) {
@@ -1737,7 +1781,7 @@
       }
       const prevEl = document.getElementById("liveSubPreview");
       if (prevEl) prevEl.textContent = v.phrase;
-      playBurmeseSpeechForVoice(v, currentSpeed);
+      playVoicePreview(v, currentSpeed);
     }
 
     function toggleSpeedPreview() {
@@ -1748,7 +1792,7 @@
       playingSpeed = true;
       document.getElementById("speedPreviewBtn").textContent = "❚❚ ရပ်မယ်";
       const v = voices[selectedVoiceIdx];
-      playBurmeseSpeechForVoice(v, currentSpeed);
+      playVoicePreview(v, currentSpeed);
     }
 
     const voiceGrid = document.getElementById("voiceGrid");
