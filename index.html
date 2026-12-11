@@ -40,7 +40,6 @@
       padding: 12px 12px 24px;
     }
 
-    /* Top Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -94,7 +93,6 @@
       white-space: nowrap;
     }
 
-    /* Hero Card */
     .hero-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -121,7 +119,6 @@
       line-height: 1.5;
     }
 
-    /* Continuous Live Wave Visualizer */
     .wave-bar {
       height: 62px;
       border-radius: 14px;
@@ -149,7 +146,6 @@
       100% { transform: scaleY(0.45); opacity: 0.8; }
     }
 
-    /* Mode Switch Tabs */
     .mode-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -179,7 +175,6 @@
       box-shadow: var(--grad-glow);
     }
 
-    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -626,7 +621,6 @@
       margin: 8px 0;
     }
 
-    /* Wallet-Inspired Bottom Navigation Buttons */
     .bottom-nav {
       position: fixed;
       bottom: 8px;
@@ -678,7 +672,6 @@
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    /* Plans Top Header */
     .plans-header-box {
       margin-bottom: 14px;
     }
@@ -696,7 +689,6 @@
       font-weight: 600;
     }
 
-    /* Credit Packages Card Design */
     .pkg-card {
       background: #f4f5f7;
       color: #1f2937;
@@ -827,7 +819,6 @@
       line-height: 1.25;
     }
 
-    /* Payment Accounts & Receipt Upload Box */
     .payment-panel {
       background: var(--bg-input);
       border: 1.5px solid rgba(167, 139, 250, 0.24);
@@ -929,11 +920,14 @@
       margin-top: 8px;
       font-size: 12px;
       color: #6ee7b7;
-      line-height: 1.5;
+      line-height: 1.55;
       display: none;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 10px;
+      padding: 10px;
     }
 
-    /* Earn & Referral Styling */
     .ref-banner {
       background: linear-gradient(135deg, rgba(124, 93, 250, 0.2), rgba(45, 212, 191, 0.14));
       border: 1px solid rgba(52, 211, 153, 0.35);
@@ -1040,7 +1034,6 @@
 </head>
 <body>
   <div class="app-wrap">
-    <!-- Top Header -->
     <div class="top-bar">
       <div class="brand-box">
         <div class="brand-icon">M</div>
@@ -1052,7 +1045,6 @@
       <div class="points-pill" id="headerPoints">● 45.8 points</div>
     </div>
 
-    <!-- STUDIO TAB -->
     <div id="view-studio" class="page-view active">
       <div class="hero-card">
         <div class="hero-title">ကိုယ်ပိုင်အသံနဲ့ <span>စကားပြောစေမယ်</span></div>
@@ -1060,18 +1052,16 @@
         <div class="wave-bar" id="waveBars"></div>
       </div>
 
-      <!-- Mode Switch -->
       <div class="mode-card">
-        <button class="mode-btn" id="tabTts" onclick="switchMode('tts')">✍ စာ → အသံ</button>
-        <button class="mode-btn active" id="tabVideo" onclick="switchMode('video')">🎬 Video → မြန်မာအသံ</button>
+        <button class="mode-btn" id="tabTts" type="button" onclick="switchMode('tts')">✍ စာ → အသံ</button>
+        <button class="mode-btn active" id="tabVideo" type="button" onclick="switchMode('video')">🎬 Video → မြန်မာအသံ</button>
       </div>
 
-      <!-- TTS MODE -->
       <div id="section-tts" style="display: none;">
         <div class="card">
           <div class="section-title">
             <span>Script (စာသား မှ အသံထုတ်မယ်)</span>
-            <button class="pill-btn" onclick="pasteSampleScript()">Paste</button>
+            <button class="pill-btn" type="button" onclick="pasteSampleScript()">Paste</button>
           </div>
           <textarea id="ttsInput" rows="5" placeholder="ဒီနေရာမှာ စာရိုက်ပါ... (မြန်မာ / English)" oninput="updateTtsCost()"></textarea>
           <div class="summary-bar">
@@ -1081,7 +1071,6 @@
         </div>
       </div>
 
-      <!-- VIDEO -> MYANMAR MODE -->
       <div id="section-video">
         <div class="card" id="uploadCard">
           <div class="section-title">
@@ -1123,7 +1112,6 @@
           </div>
         </div>
 
-        <!-- HIDDEN UNTIL VIDEO IS UPLOADED & ANALYZED -->
         <div id="postUploadWorkspace">
           <div class="card">
             <div class="section-title">
@@ -1132,9 +1120,9 @@
             <p class="hint-text">(မလိုရင် "ဖုံးမထားဘူး")</p>
 
             <div class="pill-grid-3" style="margin-bottom: 10px;">
-              <button class="pill-btn active" id="coverNoneBtn" onclick="setCoverMode('none')">ဖုံးမထားဘူး</button>
-              <button class="pill-btn" id="coverBlurBtn" onclick="setCoverMode('blur')">Blur</button>
-              <button class="pill-btn" id="coverSolidBtn" onclick="setCoverMode('cover')">Cover</button>
+              <button class="pill-btn active" id="coverNoneBtn" type="button" onclick="setCoverMode('none')">ဖုံးမထားဘူး</button>
+              <button class="pill-btn" id="coverBlurBtn" type="button" onclick="setCoverMode('blur')">Blur</button>
+              <button class="pill-btn" id="coverSolidBtn" type="button" onclick="setCoverMode('cover')">Cover</button>
             </div>
 
             <div class="stage-box" id="videoStage">
@@ -1154,51 +1142,51 @@
               <span>စာတန်း အရွယ်အစား: <span id="fontSizeVal">ပုံမှန်</span></span>
             </div>
             <div class="pill-grid-5" id="sizeGroup">
-              <button class="pill-btn" data-val="13px" data-label="အသေး 0.8x" onclick="pickOption('size', this)">အသေး<br/>0.8x</button>
-              <button class="pill-btn" data-val="14.5px" data-label="0.9x" onclick="pickOption('size', this)">0.9x</button>
-              <button class="pill-btn active" data-val="16px" data-label="ပုံမှန်" onclick="pickOption('size', this)">ပုံမှန်</button>
-              <button class="pill-btn" data-val="18.5px" data-label="1.15x" onclick="pickOption('size', this)">1.15x</button>
-              <button class="pill-btn" data-val="21px" data-label="အကြီး 1.3x" onclick="pickOption('size', this)">အကြီး<br/>1.3x</button>
+              <button class="pill-btn" type="button" data-val="13px" data-label="အသေး 0.8x" onclick="pickOption('size', this)">အသေး<br/>0.8x</button>
+              <button class="pill-btn" type="button" data-val="14.5px" data-label="0.9x" onclick="pickOption('size', this)">0.9x</button>
+              <button class="pill-btn active" type="button" data-val="16px" data-label="ပုံမှန်" onclick="pickOption('size', this)">ပုံမှန်</button>
+              <button class="pill-btn" type="button" data-val="18.5px" data-label="1.15x" onclick="pickOption('size', this)">1.15x</button>
+              <button class="pill-btn" type="button" data-val="21px" data-label="အကြီး 1.3x" onclick="pickOption('size', this)">အကြီး<br/>1.3x</button>
             </div>
 
             <div class="sub-label-bar">
               <span>စာ ၂ ကြောင်းကြား အကွာ: <span id="spacingVal">ပုံမှန်</span></span>
             </div>
             <div class="pill-grid-5" id="spacingGroup">
-              <button class="pill-btn" data-val="-0.5px" data-label="ကျဉ်း 0.65x" onclick="pickOption('spacing', this)">ကျဉ်း<br/>0.65x</button>
-              <button class="pill-btn" data-val="0px" data-label="0.8x" onclick="pickOption('spacing', this)">0.8x</button>
-              <button class="pill-btn active" data-val="0.5px" data-label="ပုံမှန်" onclick="pickOption('spacing', this)">ပုံမှန်</button>
-              <button class="pill-btn" data-val="1.5px" data-label="1.2x" onclick="pickOption('spacing', this)">1.2x</button>
-              <button class="pill-btn" data-val="2.5px" data-label="ကျယ် 1.4x" onclick="pickOption('spacing', this)">ကျယ်<br/>1.4x</button>
+              <button class="pill-btn" type="button" data-val="-0.5px" data-label="ကျဉ်း 0.65x" onclick="pickOption('spacing', this)">ကျဉ်း<br/>0.65x</button>
+              <button class="pill-btn" type="button" data-val="0px" data-label="0.8x" onclick="pickOption('spacing', this)">0.8x</button>
+              <button class="pill-btn active" type="button" data-val="0.5px" data-label="ပုံမှန်" onclick="pickOption('spacing', this)">ပုံမှန်</button>
+              <button class="pill-btn" type="button" data-val="1.5px" data-label="1.2x" onclick="pickOption('spacing', this)">1.2x</button>
+              <button class="pill-btn" type="button" data-val="2.5px" data-label="ကျယ် 1.4x" onclick="pickOption('spacing', this)">ကျယ်<br/>1.4x</button>
             </div>
 
             <div class="sub-label-bar">
               <span>Video အချိုးအစား (ratio)</span>
             </div>
             <div class="pill-grid-4" id="ratioGroup">
-              <button class="pill-btn active" onclick="pickOption('ratio', this)">မူရင်း</button>
-              <button class="pill-btn" onclick="pickOption('ratio', this)">9:16<br/>TikTok</button>
-              <button class="pill-btn" onclick="pickOption('ratio', this)">1:1</button>
-              <button class="pill-btn" onclick="pickOption('ratio', this)">16:9</button>
+              <button class="pill-btn active" type="button" onclick="pickOption('ratio', this)">မူရင်း</button>
+              <button class="pill-btn" type="button" onclick="pickOption('ratio', this)">9:16<br/>TikTok</button>
+              <button class="pill-btn" type="button" onclick="pickOption('ratio', this)">1:1</button>
+              <button class="pill-btn" type="button" onclick="pickOption('ratio', this)">16:9</button>
             </div>
 
             <div class="sub-label-bar">
               <span>Resolution (ကြည်လင်ပြတ်သားမှု)</span>
             </div>
             <div class="pill-grid-5" id="resGroup">
-              <button class="pill-btn active" onclick="pickOption('res', this)">မူရင်း</button>
-              <button class="pill-btn" onclick="pickOption('res', this)">360p</button>
-              <button class="pill-btn" onclick="pickOption('res', this)">480p</button>
-              <button class="pill-btn" onclick="pickOption('res', this)">720p</button>
-              <button class="pill-btn" onclick="pickOption('res', this)">1080p</button>
+              <button class="pill-btn active" type="button" onclick="pickOption('res', this)">မူရင်း</button>
+              <button class="pill-btn" type="button" onclick="pickOption('res', this)">360p</button>
+              <button class="pill-btn" type="button" onclick="pickOption('res', this)">480p</button>
+              <button class="pill-btn" type="button" onclick="pickOption('res', this)">720p</button>
+              <button class="pill-btn" type="button" onclick="pickOption('res', this)">1080p</button>
             </div>
 
             <div class="sub-label-bar">
               <span>စာတန်း (subtitle) ထည့်မလား?</span>
             </div>
             <div class="pill-grid-2">
-              <button class="pill-btn active" id="subOnBtn" onclick="toggleSubtitle(true)">✓ စာတန်းထည့်မယ်</button>
-              <button class="pill-btn" id="subOffBtn" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
+              <button class="pill-btn active" id="subOnBtn" type="button" onclick="toggleSubtitle(true)">✓ စာတန်းထည့်မယ်</button>
+              <button class="pill-btn" id="subOffBtn" type="button" onclick="toggleSubtitle(false)">✕ မထည့်ဘူး (ပိုမြန်တယ်)</button>
             </div>
 
             <div id="subtitleStylingPanel">
@@ -1206,9 +1194,9 @@
                 <span>စာတန်း ဖောင့် စတိုင်</span>
               </div>
               <div class="pill-grid-3">
-                <button class="pill-btn active" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
-                <button class="pill-btn" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
-                <button class="pill-btn" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
+                <button class="pill-btn active" type="button" data-font='"Pyidaungsu", sans-serif' onclick="pickFont(this)">မြန်မာ ရိုးရိုး</button>
+                <button class="pill-btn" type="button" data-font='"Padauk", sans-serif' onclick="pickFont(this)">မြန်မာ Padauk</button>
+                <button class="pill-btn" type="button" data-font='Georgia, "Noto Serif Myanmar", serif' onclick="pickFont(this)">မြန်မာ Serif</button>
               </div>
 
               <div class="sub-label-bar">
@@ -1239,7 +1227,6 @@
         </div>
       </div>
 
-      <!-- VOICE SELECTION CARD -->
       <div class="card">
         <div class="section-title">
           <span>🎙 Voice</span>
@@ -1259,11 +1246,11 @@
           <button class="preview-audio-btn" id="speedPreviewBtn" type="button" onclick="toggleSpeedPreview()">▶ နားထောင်ကြည့်မယ်</button>
         </div>
         <div class="pill-grid-5" id="speedGroup">
-          <button class="pill-btn" data-speed="0.8" onclick="pickSpeed(this)">0.8x<br/><small>နှေး</small></button>
-          <button class="pill-btn" data-speed="0.9" onclick="pickSpeed(this)">0.9x</button>
-          <button class="pill-btn active" data-speed="1" onclick="pickSpeed(this)">1x<br/><small>ပုံမှန်</small></button>
-          <button class="pill-btn" data-speed="1.1" onclick="pickSpeed(this)">1.1x</button>
-          <button class="pill-btn" data-speed="1.25" onclick="pickSpeed(this)">1.25x</button>
+          <button class="pill-btn" type="button" data-speed="0.8" onclick="pickSpeed(this)">0.8x<br/><small>နှေး</small></button>
+          <button class="pill-btn" type="button" data-speed="0.9" onclick="pickSpeed(this)">0.9x</button>
+          <button class="pill-btn active" type="button" data-speed="1" onclick="pickSpeed(this)">1x<br/><small>ပုံမှန်</small></button>
+          <button class="pill-btn" type="button" data-speed="1.1" onclick="pickSpeed(this)">1.1x</button>
+          <button class="pill-btn" type="button" data-speed="1.25" onclick="pickSpeed(this)">1.25x</button>
         </div>
         <p class="hint-text" style="margin-top:8px;">အသံအနိမ့်အမြင့် မပြောင်းပါဘူး။ အမြန်နှုန်းပဲ ပြောင်းပါတယ်။ Video/SRT မှာ စာကြောင်းက သူ့အချိန်ထက် ကျော်နေရင် အလိုအလျောက် ထပ်မြန်ပေးပါတယ်။</p>
 
@@ -1279,7 +1266,7 @@
             <div class="progress-fill" id="renderFill" style="width: 1%;"></div>
           </div>
           <p class="hint-text" id="renderTipText" style="margin-top:8px; margin-bottom:0;">
-            💡 Render က မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ် — app ပိတ်ထားလည်း server မှာ ဆက်လုပ်နေပါတယ်။ ပြန်ဖွင့်ရင် ဒီမှာ ပြန်မြင်ရပါမယ်။ ပြီးရင် — ⬇ HD = resolution မလျှော့ဘဲ အပြည့် (link က ၃ ရက်ခံပါတယ်) • ✈ = Telegram chat ထဲ ပို့ (ဖိုင် 50MB ကျော်ရင် chat ထဲက ဓားရှင်းကို လျှော့ပေး၊ HD ခလုတ်ပါ ပါမယ်)
+            💡 Render က မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ် — app ပိတ်ထားလည်း server မှာ ဆက်လုပ်နေပါတယ်။ ပြန်ဖွင့်ရင် ဒီမှာ ပြန်မြင်ရပါမယ်။
           </p>
         </div>
 
@@ -1295,11 +1282,10 @@
           <button class="btn-secondary" type="button" onclick="sendToTelegramChat()">✈ Telegram chat ထဲ ပို့မယ်</button>
         </div>
 
-        <div class="build-tag">build 67</div>
+        <div class="build-tag">build 69</div>
       </div>
     </div>
 
-    <!-- PLANS TAB -->
     <div id="view-plans" class="page-view">
       <div class="card" style="background: #141220; border-color: rgba(167,139,250,0.18);">
         <div class="plans-header-box">
@@ -1400,7 +1386,6 @@
           </div>
         </div>
 
-        <!-- WavePay / KBZPay / UABPay + Copy + Receipt Picker -->
         <div class="payment-panel">
           <div class="payment-panel-title">ငွေလွှဲရန် အကောင့်များ (WavePay / KBZPay / UABPay)</div>
 
@@ -1444,7 +1429,6 @@
       </div>
     </div>
 
-    <!-- PROFILE TAB -->
     <div id="view-profile" class="page-view">
       <div class="card">
         <div class="section-title"><span>Profile</span></div>
@@ -1453,7 +1437,6 @@
       </div>
     </div>
 
-    <!-- EARN & REFERRAL TAB -->
     <div id="view-earn" class="page-view">
       <div class="card">
         <div class="section-title">
@@ -1469,7 +1452,7 @@
             🎁 ဖိတ်ခေါ်သူ Bonus: <span class="ref-bonus-highlight">+300 Credit</span> (မိတ်ဆွေ Credit ဖြည့်သွင်းပြီး အတည်ပြုချိန်)
           </div>
           <div class="ref-link-row">
-            <div class="ref-link-box" id="referralLinkText">https://t.me/MovieMyanmarAi9_Bot?start=ref_KSP</div>
+            <div class="ref-link-box" id="referralLinkText">https://t.me/MovieMyanmarAi9_Bot?start=ref_1638781080</div>
             <button class="copy-btn" type="button" onclick="copyReferralLink()">Copy Link</button>
           </div>
           <button class="btn-secondary" type="button" style="margin-top:8px;" onclick="shareReferralLink()">✈ မိတ်ဆွေထံ Link ပို့မယ် (@MovieMyanmarAi9_Bot)</button>
@@ -1511,7 +1494,6 @@
     </div>
   </div>
 
-  <!-- Wallet Line-Art Bottom Navigation -->
   <div class="bottom-nav">
     <button class="nav-item active" id="nav-studio" type="button" onclick="switchPage('studio')">
       <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1551,7 +1533,13 @@
   <script>
     const tg = window.Telegram?.WebApp;
     const BOT_USERNAME = "MovieMyanmarAi9_Bot";
-    let refCodeId = "KSP";
+    const BOT_LINK = "https://t.me/MovieMyanmarAi9_Bot";
+    const ADMIN_ID = "1638781080";
+    // Backend server endpoint that forwards receipt image to Telegram Bot API
+    const RECEIPT_UPLOAD_API_URL = "";
+
+    let tgUserId = ADMIN_ID;
+    let tgUserName = "K S P";
 
     if (tg) {
       try {
@@ -1560,17 +1548,17 @@
       } catch (_) {}
       const u = tg.initDataUnsafe?.user;
       if (u?.first_name) {
+        tgUserName = u.first_name;
         document.getElementById("greetingText").textContent = `Hi, ${u.first_name}`;
       }
       if (u?.id) {
-        refCodeId = String(u.id);
+        tgUserId = String(u.id);
       }
     }
 
-    const referralUrl = `https://t.me/${BOT_USERNAME}?start=ref_${refCodeId}`;
+    const referralUrl = `${BOT_LINK}?start=ref_${tgUserId}`;
     document.getElementById("referralLinkText").textContent = referralUrl;
 
-    // Continuous Live Wave Visualizer
     const waveEl = document.getElementById("waveBars");
     const heights = [22, 42, 18, 52, 30, 56, 20, 44, 50, 18, 40, 54, 26, 38, 48, 24, 42, 18, 52, 28, 36, 46, 22];
     heights.forEach((h, idx) => {
@@ -1580,7 +1568,6 @@
       waveEl.appendChild(bar);
     });
 
-    // Style Presets: Clean uses sweeping yellow highlight on "စာတန်း"
     const styles = [
       { name: "Clean", highlight: "#facc15", sweepYellow: true },
       { name: "Bold Pop", highlight: "#3b82f6", sweepYellow: false },
@@ -1613,7 +1600,6 @@
       styleGrid.appendChild(btn);
     });
 
-    // 10 Voice Presets
     const voices = [
       { name: "ဘောလုံး သတင်း တင်ဆက်သူ", sub: "Football News", icon: "⚽", voiceId: "my-MM-ThihaNeural", pitch: 1.0, rate: 1.05, phrase: "မင်္ဂလာပါဗျ၊ ဘောလုံးသတင်း အစီအစဉ်ကနေ ကြိုဆိုပါတယ်။" },
       { name: "ဘောလုံး ဝေဖန်သူ", sub: "Commentary", icon: "🎙", voiceId: "my-MM-ThihaNeural", pitch: 1.12, rate: 1.15, phrase: "ဂိုးသွင်းလိုက်ပြီဗျာ၊ တကယ်ကို ရှယ်ကန်ချက်ပါပဲ။" },
@@ -2162,7 +2148,7 @@
           return;
         } catch (_) {}
       }
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent("https://t.me/" + BOT_USERNAME)}&text=${encodeURIComponent(msg)}`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(BOT_LINK)}&text=${encodeURIComponent(msg)}`;
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(shareUrl);
       } else {
@@ -2171,12 +2157,13 @@
     }
 
     let selectedPlanId = "standard";
+    let receiptFileObj = null;
     let receiptFileName = "";
 
-    const planDetailsMap = {
-      starter: "Starter (10,000 ကျပ် / 10,000 Credit)",
-      standard: "Standard (30,000 ကျပ် / 34,500 Credit)",
-      pro: "Pro (50,000 ကျပ် / 60,000 Credit)",
+    const planCatalog = {
+      starter: { label: "Starter", kyat: 10000, credit: 10000 },
+      standard: { label: "Standard", kyat: 30000, credit: 34500 },
+      pro: { label: "Pro", kyat: 50000, credit: 60000 },
     };
 
     function selectPackage(planId) {
@@ -2196,6 +2183,7 @@
     function onReceiptSelected(e) {
       const f = e.target.files?.[0];
       if (!f) return;
+      receiptFileObj = f;
       receiptFileName = f.name;
       document.getElementById("receiptFileLabel").textContent = `ရွေးထားသော ပြေစာ: ${f.name}`;
       const imgEl = document.getElementById("receiptPreviewImg");
@@ -2227,32 +2215,62 @@
       });
     }
 
-    function openBotTopup() {
-      const planLabel = planDetailsMap[selectedPlanId] || selectedPlanId;
-      const receiptLabel = receiptFileName ? receiptFileName : "ပြေစာပုံ မရွေးရသေးပါ";
-      const summaryText = `ငွေလွှဲပြေစာ ပို့လိုပါသည်\nPackage: ${planLabel}\nဖုန်းနံပါတ်: 09409700002\nပြေစာဖိုင်: ${receiptLabel}`;
+    async function openBotTopup() {
+      const planInfo = planCatalog[selectedPlanId] || planCatalog.standard;
+      const statusNote = document.getElementById("topupStatusNote");
+      const btn = document.getElementById("sendReceiptBotBtn");
 
+      if (!receiptFileObj) {
+        alert("ကျေးဇူးပြု၍ ငွေလွှဲပြေစာပုံကို အရင် ရွေးချယ်ပေးပါ။");
+        return;
+      }
+
+      const startParam = tg?.initDataUnsafe?.start_param || "";
+      const referrerId = startParam.startsWith("ref_") ? startParam.replace("ref_", "") : "";
+
+      if (RECEIPT_UPLOAD_API_URL) {
+        btn.disabled = true;
+        btn.textContent = "ပြေစာပုံ Bot ဆီ ပို့နေသည်...";
+        try {
+          const formData = new FormData();
+          formData.append("receipt", receiptFileObj, receiptFileName);
+          formData.append("user_id", tgUserId);
+          formData.append("user_name", tgUserName);
+          formData.append("plan_id", selectedPlanId);
+          formData.append("plan_label", planInfo.label);
+          formData.append("credit_amount", String(planInfo.credit));
+          formData.append("kyat_amount", String(planInfo.kyat));
+          formData.append("phone", "09409700002");
+          formData.append("admin_id", ADMIN_ID);
+          formData.append("referrer_id", referrerId);
+
+          const res = await fetch(RECEIPT_UPLOAD_API_URL, {
+            method: "POST",
+            body: formData,
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (res.ok && data.ok !== false) {
+            statusNote.style.display = "block";
+            statusNote.textContent = `✓ ပြေစာပုံ (${receiptFileName}) ကို @${BOT_USERNAME} (Admin: ${ADMIN_ID}) ထံ ပို့ပြီးပါပြီ။ ပိုင်ရှင်ဘက်မှ မှန်ကန်ကြောင်း စစ်ဆေးပြီး အမှန်ခြစ် (✓) နှိပ်သည်နှင့် +${planInfo.credit.toLocaleString()} Credit ဝင်လာပါမည်။`;
+            btn.disabled = false;
+            btn.textContent = "Bot ထဲတွင် ငွေလွှဲပြေစာ ပို့မယ်";
+            return;
+          }
+        } catch (_) {}
+        btn.disabled = false;
+        btn.textContent = "Bot ထဲတွင် ငွေလွှဲပြေစာ ပို့မယ်";
+      }
+
+      const summaryText = `ငွေလွှဲပြေစာ ပို့မည်\nBot: @${BOT_USERNAME}\nAdmin ID: ${ADMIN_ID}\nUser: ${tgUserName} (${tgUserId})\nPackage: ${planInfo.label} (${planInfo.kyat.toLocaleString()} ကျပ် / ${planInfo.credit.toLocaleString()} Credit)\nဖုန်း: 09409700002\nပြေစာဖိုင်: ${receiptFileName}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summaryText).catch(() => {});
       }
 
-      const statusNote = document.getElementById("topupStatusNote");
       statusNote.style.display = "block";
-      statusNote.textContent = `✓ ${planLabel} (${receiptLabel}) အချက်အလက်ကို ကူးယူပြီး @${BOT_USERNAME} ကို ဖွင့်နေပါသည် — Bot chat ထဲတွင် ပြေစာပုံကို တိုက်ရိုက် ပို့ပေးပါ။`;
+      statusNote.textContent = `✓ ${planInfo.label} (${receiptFileName}) အချက်အလက်ကို ကူးယူပြီး @${BOT_USERNAME} ကို ဖွင့်နေပါသည် — Bot chat ထဲတွင် ပြေစာပုံကို ပို့ပေးပြီး ပိုင်ရှင်ဘက်မှ အမှန်ခြစ် (✓) နှိပ်သည်နှင့် Credit ဝင်ပါမည်။`;
 
-      const botUrl = `https://t.me/${BOT_USERNAME}?text=${encodeURIComponent(summaryText)}`;
-
-      if (tg && tg.initData && typeof tg.sendData === "function") {
-        try {
-          tg.sendData(JSON.stringify({
-            action: "topup_plan",
-            plan: selectedPlanId,
-            phone: "09409700002",
-            receipt: receiptFileName || null,
-          }));
-        } catch (_) {}
-      }
-
+      const botUrl = `${BOT_LINK}?text=${encodeURIComponent(summaryText)}`;
       if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(botUrl);
       } else {
